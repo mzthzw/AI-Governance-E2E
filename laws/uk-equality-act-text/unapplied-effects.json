@@ -1,0 +1,112 @@
+[
+ {
+  "Type": "words repealed",
+  "AffectedProvisions": "s. 104(7)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+  "AffectingProvisions": "s. 105(1)(2)"
+ },
+ {
+  "Type": "words omitted",
+  "AffectedProvisions": "Sch. 19 Pt. 1",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2012/7",
+  "AffectingProvisions": "Sch. 14 para. 116"
+ },
+ {
+  "Type": "omitted",
+  "AffectedProvisions": "Sch. 26 para. 23",
+  "AffectingURI": "http://www.legislation.gov.uk/id/asc/2022/1",
+  "AffectingProvisions": "Sch. 4 para. 26(2)"
+ },
+ {
+  "Type": "words substituted",
+  "AffectedProvisions": "s. 138(8)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2013/22",
+  "AffectingProvisions": "Sch. 9 para. 52",
+  "Comments": "Section has been repealed - Section has been repealed"
+ },
+ {
+  "Type": "words substituted",
+  "AffectedProvisions": "Sch. 20 para. 12(5)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2013/22",
+  "AffectingProvisions": "Sch. 9 para. 52",
+  "Comments": "Sch has been repealed - Sch has been repealed"
+ },
+ {
+  "Type": "words substituted",
+  "AffectedProvisions": "s. 140AA(1)(b)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2019/305",
+  "AffectingProvisions": "reg. 5(2)(b)",
+  "Comments": "IP completion day"
+ },
+ {
+  "Type": "words substituted",
+  "AffectedProvisions": "s. 155(2)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2019/560",
+  "AffectingProvisions": "reg. 3(2)(a)",
+  "Comments": "IP completion day"
+ },
+ {
+  "Type": "words substituted",
+  "AffectedProvisions": "s. 155(3)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2019/560",
+  "AffectingProvisions": "reg. 3(2)(b)",
+  "Comments": "IP completion day"
+ },
+ {
+  "Type": "words inserted",
+  "AffectedProvisions": "Sch. 19 Pt. 1",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2015/2",
+  "AffectingProvisions": "Sch. 3 para. 17"
+ },
+ {
+  "Type": "omitted",
+  "AffectedProvisions": "Sch. 26 para. 36",
+  "AffectingURI": "http://www.legislation.gov.uk/id/anaw/2018/2",
+  "AffectingProvisions": "Sch. 1 para. 6(o)",
+  "Comments": "treat as whole extent but add \"(E.W.)\" in annotation"
+ },
+ {
+  "Type": "omitted",
+  "AffectedProvisions": "Sch. 26 para. 37",
+  "AffectingURI": "http://www.legislation.gov.uk/id/anaw/2018/2",
+  "AffectingProvisions": "Sch. 1 para. 6(o)",
+  "Comments": "treat as whole extent but add \"(E.W.)\" in annotation"
+ },
+ {
+  "Type": "words inserted",
+  "AffectedProvisions": "Sch. 19 Pt. 1",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2021/10",
+  "AffectingProvisions": "Sch. 6 para. 6"
+ },
+ {
+  "Type": "words inserted",
+  "AffectedProvisions": "Sch. 19 Pt. 1",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2025/28",
+  "AffectingProvisions": "Sch. 2 para. 24"
+ },
+ {
+  "Type": "inserted",
+  "AffectedProvisions": "s. 78(3A)(3B)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2025/36",
+  "AffectingProvisions": "s. 34(2)"
+ },
+ {
+  "Type": "inserted",
+  "AffectedProvisions": "s. 153(1A)(1B)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2025/36",
+  "AffectingProvisions": "s. 34(3)"
+ },
+ {
+  "Type": "inserted",
+  "AffectedProvisions": "s. 154(3A)(3B)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2025/36",
+  "AffectingProvisions": "s. 34(4)"
+ },
+ {
+  "Type": "repealed",
+  "AffectedProvisions": "s. 80(7)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2014/3229",
+  "AffectingProvisions": "Sch. 5 para. 19(3)",
+  "Comments": "Sub-para already repealed - Sub-para already repealed"
+ }
+]

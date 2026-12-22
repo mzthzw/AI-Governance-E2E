@@ -1,0 +1,53 @@
+# Triage of 47 CFR 64.1200, Delivery restrictions (FCC rules under the TCPA; eCFR as of
+# 25 Nov 2026). Format: laws/README.md. In force as shown in the eCFR. The FCC's 2024
+# Declaratory Ruling (FCC 24-17) treats AI-generated voices as "artificial or prerecorded
+# voice" under paragraph (a). The revocation-of-consent rules in (a)(10)-(12) took effect in
+# 2025; the FCC delayed parts of the "revoke all" requirement (paragraph (a)(10) as applied to
+# unrelated calls) by order, and those delays are not visible in the CFR text: check the
+# current FCC orders. Paragraphs (g)-(h) and (k)-(s) bind carriers, voice service providers,
+# mobile wireless providers and the DNC registry administrator only.
+# Triggers: 'telephone-outreach' (the system places calls or texts), plus 'voice' for the
+# artificial-voice duties of (b) and 'direct-marketing' for telephone solicitation in (c)-(d).
+# Paragraph (a) stays a reviewer decision for text-only or human-voice outreach (autodialer?).
+instrument: us-tcpa-rule-text
+rules:
+  root: {kind: reference}
+
+  sec-64.1200: {kind: reference, note: "The duties are triaged per paragraph: (a)-(d) bind callers and telemarketers; the rest binds carriers and providers."}
+  sec-64.1200.a:
+    kind: prohibition
+    requires: [telephone-outreach]
+    decide: reviewer
+    controls: [DAT-01, ADM-03]
+    provisions: [us-federal/tcpa]
+    note: "Autodialed or artificial/prerecorded (incl. AI) voice calls and texts to mobile numbers need prior express consent, and prior express written consent if they include advertising or telemarketing; artificial-voice calls to residential lines need consent; interactive opt-out on telemarketing robocalls; honour revocation by any reasonable means within 10 business days (a)(10)-(11); junk fax rules (a)(4). Applies to AI-voice calls; for text-only or human-voice outreach decide whether an autodialer is used."
+  sec-64.1200.b:
+    kind: obligation
+    requires: [telephone-outreach, voice]
+    controls: [TRN-01]
+    provisions: [us-federal/tcpa]
+    note: "Artificial or prerecorded voice messages must identify the business at the start, give a telephone number during or after the message, and provide an automated opt-out for telemarketing."
+  sec-64.1200.c:
+    kind: prohibition
+    requires: [telephone-outreach, direct-marketing]
+    controls: [ADM-03, DAT-01]
+    note: "No telephone solicitations before 8 a.m. or after 9 p.m. local time or to numbers on the national do-not-call registry (safe harbour for compliant procedures)."
+  sec-64.1200.d:
+    kind: obligation
+    requires: [telephone-outreach, direct-marketing]
+    controls: [ADM-03, GOV-06, LOG-01]
+    note: "Telemarketers must keep a company-specific do-not-call list, written policy, trained personnel, caller identification, and honour requests within 10 business days."
+  sec-64.1200.e: {kind: scope}
+  sec-64.1200.f: {kind: definitions, note: "Incl. 'prior express written consent' (f)(9), 'telemarketing', 'established business relationship'."}
+  sec-64.1200.g: {kind: reference, note: "Common carriers only."}
+  sec-64.1200.h: {kind: authorities}
+  sec-64.1200.i-j: {kind: reference, note: "Reserved."}
+  sec-64.1200.k: {kind: reference, note: "Call blocking by voice service providers."}
+  sec-64.1200.l: {kind: reference, note: "Reassigned numbers database: reporting carriers."}
+  sec-64.1200.m: {kind: scope, note: "Safe harbour for calls to reassigned numbers checked against the reassigned numbers database; relevant to agents placing calls at scale."}
+  sec-64.1200.n: {kind: reference, note: "Voice service providers."}
+  sec-64.1200.o: {kind: reference, note: "Voice service providers."}
+  sec-64.1200.p: {kind: reference, note: "Mobile wireless providers."}
+  sec-64.1200.q: {kind: reference, note: "Reserved."}
+  sec-64.1200.r: {kind: reference, note: "Mobile wireless providers."}
+  sec-64.1200.s: {kind: reference, note: "Mobile wireless providers."}

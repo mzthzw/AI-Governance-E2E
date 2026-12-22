@@ -1,0 +1,125 @@
+# Triage of the Federal Trade Commission Act, 15 U.S.C. 41–58 (US Code release point 119-149,
+# OLRC). Format: laws/README.md.
+# Section 5 (s. 45(a)) is the core AI exposure: unfair or deceptive acts or practices in or
+# affecting commerce (deceptive AI capability claims, undisclosed data uses, unfair design,
+# algorithmic disgorgement as a remedy under ss. 45(b), 53(b), 57b). It binds any person in
+# commerce, except banks, savings and loans, federal credit unions, common carriers, air
+# carriers and Packers and Stockyards Act entities (s. 45(a)(2)); those carve-outs are a
+# reviewer point only for regulated financial institutions. FTC trade regulation rules made
+# under s. 57a (e.g. the Impersonation Rule, 16 CFR part 461; the Rule on Consumer Reviews and
+# Testimonials, 16 CFR part 465) are not imported here.
+# Sections 45b–45g are codified in this subchapter but were enacted as separate Acts (Consumer
+# Review Fairness Act, BOTS Act, Opioid Addiction Recovery Fraud Prevention Act, INFORM
+# Consumers Act, Romance Scam Prevention Act); the FTC enforces them as s. 5 rule violations.
+instrument: us-ftc-act-text
+rules:
+  root: {kind: reference}
+
+  s-41: {kind: authorities}
+  s-42: {kind: authorities}
+  s-43: {kind: authorities}
+  s-44: {kind: definitions, note: "'Commerce', 'corporation' (includes for-profit entities only; non-profits are generally outside s. 5 jurisdiction)."}
+
+  s-45:
+    kind: enforcement
+    note: "Cease-and-desist proceedings, review, civil penalties for order violations and for knowing violations of trade regulation rules (s. 45(m)); the substantive prohibition is s. 45(a)."
+  s-45.a:
+    kind: prohibition
+    applies_if: [consumer-facing, personal-data, uses-llm, generates-text-public, generates-media, pricing, personalisation]
+    controls: [SAF-02, DAT-01, TRN-05, TRN-04]
+    provisions: [us-federal/ftc-5]
+    note: "Unfair or deceptive acts or practices: substantiate every AI capability, accuracy and 'human-like' claim; no undisclosed or retroactive changes to data use (e.g. training on customer data); no unfair harms from AI outputs consumers cannot avoid. Banks, savings and loans, federal credit unions and common carriers are carved out of FTC jurisdiction (s. 45(a)(2)) but remain subject to their own regulators' UDAP/UDAAP authority."
+
+  s-45a:
+    kind: prohibition
+    applies_if: [direct-marketing, generates-text-public]
+    decide: reviewer
+    controls: [SAF-02]
+    note: "'Made in USA' labelling (FTC rule, 16 CFR 323): only if the system writes or places marketing that claims US origin for products."
+  s-45b:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    controls: [SAF-02]
+    note: "Consumer Review Fairness Act: form contracts (terms of service) must not restrict or penalise honest consumer reviews or claim IP in them."
+  s-45b.a: {kind: definitions}
+  s-45b.d: {kind: enforcement}
+  s-45b.e: {kind: enforcement}
+  s-45b.f: {kind: authorities}
+  s-45b.g: {kind: scope}
+  s-45b.h: {kind: scope}
+  s-45b.i: {kind: final}
+  s-45c:
+    kind: prohibition
+    requires: [agentic]
+    applies_if: [tools, code-execution]
+    decide: reviewer
+    controls: [AGT-01, AGT-02]
+    note: "BOTS Act: no circumventing ticket-sale access controls or purchase limits; relevant only if the agent can buy event tickets or automate purchases on ticket sites."
+  s-45c.b: {kind: enforcement}
+  s-45c.c: {kind: enforcement}
+  s-45d:
+    kind: prohibition
+    requires: [healthcare]
+    decide: reviewer
+    controls: [SAF-02, SAF-03]
+    note: "Unfair or deceptive practices for substance use disorder treatment services and products."
+  s-45e: {kind: authorities}
+  s-45f:
+    kind: obligation
+    applies_if: [online-platform]
+    decide: reviewer
+    controls: [SAF-02]
+    note: "INFORM Consumers Act: online marketplaces must collect, verify and disclose information on high-volume third-party sellers."
+  s-45f.c: {kind: enforcement}
+  s-45f.d: {kind: enforcement}
+  s-45f.e: {kind: final}
+  s-45f.f: {kind: definitions}
+  s-45f.g: {kind: scope}
+  s-45f.h: {kind: final}
+  s-45g:
+    kind: obligation
+    applies_if: [online-platform, user-to-user-service, companion]
+    decide: reviewer
+    applies_from: 2027-10-20
+    controls: [SAF-01, TRN-01]
+    note: "Romance Scam Prevention Act: online dating service providers must send fraud ban notifications within 24 hours. In force 1 year after 20 Oct 2026 (s. 45g(e))."
+  s-45g.b: {kind: enforcement}
+  s-45g.c: {kind: scope}
+  s-45g.d: {kind: definitions}
+  s-45g.e: {kind: final}
+
+  s-46: {kind: authorities, note: "Investigative and reporting powers, incl. 6(b) orders (used for AI chatbot and surveillance-pricing studies)."}
+  s-46a: {kind: authorities}
+  s-47: {kind: authorities}
+  s-48: {kind: authorities}
+  s-49: {kind: enforcement}
+  s-50: {kind: enforcement}
+  s-51: {kind: scope}
+
+  s-52:
+    kind: prohibition
+    applies_if: [healthcare, medical-device, direct-marketing]
+    decide: reviewer
+    controls: [SAF-02]
+    note: "False advertisements for food, drugs, devices, services or cosmetics; decide if the system advertises such products (e.g. health or wellness claims in AI-generated marketing)."
+  s-53: {kind: enforcement, note: "Injunctions; basis for monetary and model-deletion remedies through settlements."}
+  s-54: {kind: enforcement}
+  s-55: {kind: definitions, note: "'False advertisement' (material omissions count), 'drug', 'device'."}
+  s-56: {kind: enforcement}
+  s-57: {kind: final}
+  s-57a:
+    kind: authorities
+    note: "Trade regulation rulemaking. Knowing violations of a rule are enforceable by civil penalty (s. 45(m)); the TAKE IT DOWN Act and COPPA treat violations as rule violations."
+  s-57a-1: {kind: reference, note: "Omitted."}
+  s-57b: {kind: enforcement, note: "Consumer redress for rule and order violations."}
+  s-57b-1: {kind: enforcement, note: "Civil investigative demands."}
+  s-57b-2: {kind: authorities}
+  s-57b-2a: {kind: authorities}
+  s-57b-2b: {kind: authorities}
+  s-57b-3: {kind: authorities}
+  s-57b-4: {kind: authorities}
+  s-57b-5: {kind: scope}
+  s-57c: {kind: final}
+  s-57c-1: {kind: authorities}
+  s-57c-2: {kind: authorities}
+  s-58: {kind: final}

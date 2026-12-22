@@ -1,0 +1,85 @@
+# Triage of Colorado SB 26-189 (2026 Colo. Sess. Laws ch. 131), signed 14 May 2026.
+# Section 1 repeals and reenacts C.R.S. title 6, article 1, part 17 (the Colorado AI Act,
+# SB 24-205) as a narrower automated decision-making technology (ADMT) disclosure regime.
+# Dates from bill § 5: the act takes effect 1 Jan 2027 and applies to consequential decisions
+# made on or after that date; the AG rule-making provisions (6-1-1704(4), 6-1-1705(3),
+# 6-1-1706(6)), 10-3-1104.9(3)(e) and bill §§ 4-6 took effect on passage (signature 14 May 2026).
+# Not verified here: the reported federal court stay of enforcement (xAI v. Colorado) concerned
+# SB 24-205; check whether any litigation affects part 17 as reenacted.
+# Scope: "developer" and "deployer" are persons doing business in Colorado; "consumer" includes
+# Colorado residents, employees, job applicants who are Colorado residents and anyone evaluated
+# in Colorado. A general-purpose chatbot is excluded from "ADMT" (6-1-1701(2)(b)(III)) unless it
+# is configured, marketed or intended for consequential decisions and lacks an acceptable-use
+# policy prohibiting that use. Duties therefore attach to consequential-decision tags.
+instrument: us-co-sb26-189-text
+rules:
+  root: {kind: reference}
+
+  bill-s1: {kind: reference}
+  s-6-1-1701:
+    kind: definitions
+    note: "ADMT excludes chatbots not intended/configured for consequential decisions and covered by an acceptable-use policy (2)(b)(III); 'covered domain' = education, employment, residential real estate in Colorado, financial or lending services, insurance, health care, essential government services and public benefits. 'Developer'/'deployer' = person doing business in Colorado."
+  s-6-1-1702:
+    kind: obligation
+    applies_if: [consequential-decisions, employment, recruitment, credit, insurance, housing, education, healthcare, public-sector]
+    roles: [developer, provider]
+    applies_from: 2027-01-01
+    decide: reviewer
+    controls: [TRN-04, LOG-01, GOV-05]
+    provisions: [us-co/admt]
+    note: "Developer documentation to deployers (intended and harmful uses, training-data categories, limitations, instructions for human review), update notices, 3-year records. Applies only where the ADMT is marketed/configured/contracted to materially influence a consequential decision (subs. (3), (5)) and the developer does business in Colorado: reviewer confirms."
+  s-6-1-1703:
+    kind: obligation
+    applies_if: [consequential-decisions, employment, recruitment, credit, insurance, housing, education, healthcare, public-sector]
+    roles: [deployer]
+    applies_from: 2027-01-01
+    decide: reviewer
+    controls: [LOG-01, DAT-03]
+    provisions: [us-co/admt]
+    note: "Deployer keeps records needed to show compliance for 3 years after each consequential decision. Reviewer confirms a covered ADMT materially influences consequential decisions about Colorado consumers."
+  s-6-1-1704:
+    kind: obligation
+    applies_if: [consequential-decisions, employment, recruitment, credit, insurance, housing, education, healthcare, public-sector]
+    roles: [deployer]
+    applies_from: 2027-01-01
+    decide: reviewer
+    controls: [ADM-01, TRN-01]
+    provisions: [us-co/admt]
+    note: "Point-of-interaction notice before using covered ADMT in a consequential decision (1)-(2); within 30 days of an adverse outcome, plain-language description of the ADMT's role, how to get more information and the 6-1-1705 rights (3); accessible notices (8). ECOA and FERPA safe harbours (6), (9)."
+  s-6-1-1704.4:
+    kind: authorities
+    note: "AG rules on post-adverse-outcome disclosures, due on or before 1 Jan 2027 (in force on passage, bill § 5(2))."
+  s-6-1-1704.5: {kind: scope, note: "Trade-secret carve-out; the consumer must be told when information is withheld."}
+  s-6-1-1704.7: {kind: scope}
+  s-6-1-1705:
+    kind: right
+    applies_if: [consequential-decisions, employment, recruitment, credit, insurance, housing, education, healthcare, public-sector]
+    roles: [deployer]
+    applies_from: 2027-01-01
+    decide: reviewer
+    controls: [ADM-01, ADM-02, HOV-01]
+    provisions: [us-co/admt]
+    note: "After an adverse outcome: on request, instructions to obtain and correct personal data used, and meaningful human review and reconsideration to the extent commercially reasonable."
+  s-6-1-1705.3: {kind: authorities, note: "AG rules due on or before 1 Jan 2027 (in force on passage)."}
+  s-6-1-1706: {kind: enforcement, note: "AG enforcement only as a deceptive trade practice; 60-day cure notice (sunsets 1 Jan 2030) unless knowing or repeated; no private right of action."}
+  s-6-1-1707:
+    kind: reference
+    note: "Liability allocation between developers and deployers for discrimination claims under existing law; contractual indemnity of deployers by developers limited (7). Relevant to vendor contracts (GOV-05) but not a stand-alone duty."
+  s-6-1-1708: {kind: scope, note: "Insurers complying with 10-3-1104.9 deemed compliant; HIPAA covered entities largely exempt but must give a general notice of advanced technologies (3)(c) and financial-assistance disclosures (3)(d); FDA-regulated devices exempt."}
+  s-6-1-1708.3:
+    kind: obligation
+    requires: [hipaa-covered]
+    applies_from: 2027-01-01
+    decide: reviewer
+    controls: [TRN-01, ADM-01]
+    provisions: [us-co/admt]
+    note: "HIPAA covered entities (not business associates) doing business in Colorado (providers: operating from a Colorado location): general patient notice of use of advanced technologies incl. covered ADMT; ADMT-based financial-assistance decisions need the (3)(d) disclosures."
+  s-6-1-1709: {kind: scope}
+
+  bill-s2: {kind: amending}
+  s-6-1-105: {kind: enforcement, note: "Violation of part 17 is a deceptive trade practice under the Colorado Consumer Protection Act."}
+  bill-s3: {kind: amending}
+  s-10-3-1104.9: {kind: authorities, note: "Insurance Commissioner may adopt notice and disclosure rules (in force on passage)."}
+  bill-s4: {kind: final}
+  bill-s5: {kind: final, note: "Effective 1 Jan 2027; applies to consequential decisions made on or after 1 Jan 2027; rule-making provisions effective on passage."}
+  bill-s6: {kind: final}

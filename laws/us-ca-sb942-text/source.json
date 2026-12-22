@@ -1,0 +1,17 @@
+{
+  "url": "https://leginfo.legislature.ca.gov/faces/codes.xhtml",
+  "fetched_from": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip (LAW_SECTION_TBL and one XML member per section)",
+  "version": "code sections as currently in force per the Legislative Counsel's pubinfo archive (archive last modified Mon, 30 Nov 2026 05:26:04 GMT); each section ends with its history note",
+  "licence": "Official California Legislative Information published by the Legislative Counsel Bureau (pubinfo bulk download; the XML is marked 'Copyright © Legislative Counsel Bureau, State of California'). No separate reuse licence is stated. Enacted legislative text is not subject to copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).",
+  "id": "us-ca-sb942-text",
+  "regime": "us-ca",
+  "title": "California AI Transparency Act (SB 942, as amended by AB 853 and SB 1000): Bus. & Prof. Code 22757-22757.6, current text",
+  "retrieved": "2026-12-04T11:11:04+00:00",
+  "sha256": "348cfa4a36e3f3f1534a677ed04290165b56806214dfc4ff04939f85692e5a43",
+  "counts": {
+    "act": 1,
+    "chapter": 1,
+    "section": 11,
+    "paragraph": 52
+  }
+}

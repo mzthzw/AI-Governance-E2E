@@ -1,0 +1,20 @@
+{
+  "url": "https://www.ecfr.gov/current/title-12/part-1002",
+  "fetched_from": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-02/title-12.xml?part=1002",
+  "version": "eCFR as of 2026-12-02 (latest issue date of title 12; up to date as of 2026-12-02)",
+  "licence": "Public domain (17 U.S.C. 105): a work of the US Government (Office of the Federal Register and GPO). The eCFR is an authoritative but unofficial editorial compilation; the official CFR is the annual edition published by GPO, as amended in the Federal Register.",
+  "citation": "12 CFR part 1002",
+  "format": "eCFR XML; source citations (CITA) and editorial notes omitted",
+  "id": "us-reg-b-text",
+  "regime": "us-federal",
+  "title": "Regulation B, Equal Credit Opportunity (12 CFR part 1002)",
+  "retrieved": "2026-12-04T11:03:41+00:00",
+  "sha256": "6004d1793ae014197ab0ec652f735aabc8222ff8c6e93ce21e75a72721c650ec",
+  "counts": {
+    "act": 1,
+    "division": 2,
+    "section": 30,
+    "paragraph": 179,
+    "annex": 7
+  }
+}

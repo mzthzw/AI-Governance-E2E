@@ -1,0 +1,18 @@
+{
+  "url": "https://www.ecfr.gov/current/title-47/part-64/section-64.1200",
+  "fetched_from": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-25/title-47.xml?part=64&section=64.1200",
+  "version": "eCFR as of 2026-11-25 (latest issue date of title 47; up to date as of 2026-12-02)",
+  "licence": "Public domain (17 U.S.C. 105): a work of the US Government (Office of the Federal Register and GPO). The eCFR is an authoritative but unofficial editorial compilation; the official CFR is the annual edition published by GPO, as amended in the Federal Register.",
+  "citation": "47 CFR 64.1200",
+  "format": "eCFR XML; source citations (CITA) and editorial notes omitted",
+  "id": "us-tcpa-rule-text",
+  "regime": "us-federal",
+  "title": "FCC rule on telephone solicitation and robocalls (47 CFR 64.1200)",
+  "retrieved": "2026-12-04T11:03:47+00:00",
+  "sha256": "8d834db7311494d7a30d8d4978a0d96d89e92ff228c1d085c2b76bf188a09d2e",
+  "counts": {
+    "act": 1,
+    "section": 1,
+    "paragraph": 18
+  }
+}

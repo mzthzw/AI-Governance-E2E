@@ -1,0 +1,11 @@
+{
+  "name": "ai-gov",
+  "owner": {"name": "mzthzw"},
+  "plugins": [
+    {
+      "name": "ai-gov",
+      "source": "./",
+      "description": "Pre-production AI governance and AI-law review skills and subagents."
+    }
+  ]
+}

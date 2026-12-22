@@ -1,0 +1,340 @@
+# Provisions register: the legislative backbone of every review.
+#
+# One entry per legal provision (article, annex, section) or framework item that a
+# system can be assessed against. This file is the SINGLE SOURCE OF TRUTH for
+# provision → control links. The traceability dashboard and spreadsheet are built from it.
+#
+# Fields
+#   id            <jurisdiction>/<slug>; stable, never renamed
+#   instrument    act/regulation name (defaults to the block's `instrument`)
+#   ref           citation as a lawyer would write it ("Art. 50(1)", "Annex III(4)")
+#   group         grouping heading in the matrix (chapter, theme or annex)
+#   title         short name of the obligation
+#   obligation    what must be done, in one sentence
+#   applies_from  date the obligation applies (omit if already applicable before 2025)
+#   applies_if    profile tags; applies if ANY match. Omit or [always] = all systems in scope
+#   requires      profile tags that must ALL be present (e.g. [high-risk])
+#   roles         organisation roles it binds (any-of); omit = any role
+#   mandatory     false for frameworks or voluntary guidance (default true for jurisdictions)
+#   controls      control ids (controls/control-catalog.yaml) that implement it
+#   verify        true if status, date or wording is uncertain; reviewers must check
+#
+# Applicability is computed by scripts/build_review.py from the system profile and can be
+# overridden per review in the assessment file (provision_overrides) with a rationale.
+
+jurisdictions:
+
+  eu-ai-act:
+    instrument: EU AI Act (Reg. 2024/1689, as amended)
+    provisions:
+      - {id: eu-ai-act/art-5, ref: "Art. 5", group: "Prohibited practices", title: "Prohibited AI practices", obligation: "Do not place on the market or use AI for manipulation, exploitation of vulnerabilities, social scoring, predictive policing on profiling, facial scraping, workplace/education emotion recognition, sensitive biometric categorisation or real-time RBI.", applies_from: 2025-02-02, controls: [GOV-03, SAF-01]}
+      - {id: eu-ai-act/art-4, ref: "Art. 4", group: "General", title: "AI literacy", obligation: "Ensure sufficient AI literacy of staff dealing with AI systems (softened by the Digital Omnibus; verify current wording).", applies_from: 2025-02-02, controls: [GOV-06], verify: true}
+      - {id: eu-ai-act/art-6, ref: "Art. 6 + Annex III", group: "Classification", title: "High-risk classification", obligation: "Determine whether the system is high-risk (Annex I product or Annex III use case) and document any Art. 6(3) derogation and register it.", controls: [GOV-02]}
+      - {id: eu-ai-act/annex-iii-4, ref: "Annex III(4)", group: "Classification", title: "Employment and worker management use case", obligation: "Recruitment, selection, promotion, termination, task allocation and performance monitoring systems are high-risk.", applies_if: [employment], controls: [GOV-02, FAI-02]}
+      - {id: eu-ai-act/annex-iii-5, ref: "Annex III(5)", group: "Classification", title: "Essential services use case (credit, insurance, benefits, emergency triage)", obligation: "Creditworthiness/credit scoring, life and health insurance pricing, public benefit eligibility and emergency triage systems are high-risk.", applies_if: [credit, insurance, public-sector], controls: [GOV-02, SAF-03]}
+      - {id: eu-ai-act/annex-iii-3, ref: "Annex III(3)", group: "Classification", title: "Education use case", obligation: "Admission, assessment of learning outcomes, level placement and exam proctoring systems are high-risk.", applies_if: [education], controls: [GOV-02]}
+      - {id: eu-ai-act/annex-iii-1, ref: "Annex III(1)", group: "Classification", title: "Biometrics use case", obligation: "Remote biometric identification, sensitive biometric categorisation and emotion recognition systems are high-risk.", applies_if: [biometrics], controls: [GOV-02, DAT-05]}
+      - {id: eu-ai-act/annex-i, ref: "Art. 6(1) + Annex I", group: "Classification", title: "AI in regulated products", obligation: "AI that is a safety component of products under Annex I harmonisation law (e.g. medical devices, machinery) is high-risk.", applies_if: [healthcare, critical-infrastructure], applies_from: 2028-08-02, controls: [SAF-03]}
+      - {id: eu-ai-act/art-9, ref: "Art. 9", group: "High-risk: provider requirements", title: "Risk management system", obligation: "Establish and maintain a lifecycle risk management system including testing.", requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [MON-01, GOV-04]}
+      - {id: eu-ai-act/art-10, ref: "Art. 10", group: "High-risk: provider requirements", title: "Data and data governance", obligation: "Training, validation and test data must be relevant, representative, examined for bias and governed.", requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [DAT-04, FAI-01]}
+      - {id: eu-ai-act/art-11, ref: "Art. 11 + Annex IV", group: "High-risk: provider requirements", title: "Technical documentation", obligation: "Draw up Annex IV technical documentation before placing on the market and keep it up to date.", requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-01, TRN-04]}
+      - {id: eu-ai-act/art-12, ref: "Art. 12", group: "High-risk: provider requirements", title: "Record-keeping (automatic logging)", obligation: "Enable automatic logging of events over the system's lifetime for traceability.", requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [LOG-01]}
+      - {id: eu-ai-act/art-13, ref: "Art. 13", group: "High-risk: provider requirements", title: "Transparency and instructions for use", obligation: "Provide deployers with instructions covering purpose, accuracy, limitations and oversight measures.", requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [TRN-04]}
+      - {id: eu-ai-act/art-14, ref: "Art. 14", group: "High-risk: provider requirements", title: "Human oversight", obligation: "Design for effective human oversight: understand, monitor, override and interrupt (stop) the system; counter automation bias.", requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [HOV-01, AGT-02, AGT-06]}
+      - {id: eu-ai-act/art-15, ref: "Art. 15", group: "High-risk: provider requirements", title: "Accuracy, robustness and cybersecurity", obligation: "Achieve appropriate accuracy, robustness and resilience against attacks (data poisoning, adversarial inputs, model flaws).", requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [MON-01, AGT-01, AGT-03, AGT-04, AGT-07, FAI-01]}
+      - {id: eu-ai-act/art-17, ref: "Art. 17", group: "High-risk: provider requirements", title: "Quality management system", obligation: "Operate a documented quality management system.", requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-01]}
+      - {id: eu-ai-act/art-19, ref: "Arts. 18-19", group: "High-risk: provider requirements", title: "Documentation and log retention", obligation: "Keep documentation for 10 years and automatically generated logs for at least 6 months.", requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [LOG-01, DAT-03]}
+      - {id: eu-ai-act/art-43, ref: "Arts. 43, 47-49", group: "High-risk: provider requirements", title: "Conformity assessment, declaration, CE marking, registration", obligation: "Complete conformity assessment, sign the EU declaration, affix CE marking and register in the EU database.", requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-02]}
+      - {id: eu-ai-act/art-72, ref: "Art. 72", group: "High-risk: provider requirements", title: "Post-market monitoring", obligation: "Run a post-market monitoring plan collecting performance data over the lifetime.", requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [MON-01]}
+      - {id: eu-ai-act/art-73, ref: "Art. 73", group: "High-risk: provider requirements", title: "Serious incident reporting", obligation: "Report serious incidents to market surveillance authorities (generally within 15 days).", requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [INC-01]}
+      - {id: eu-ai-act/art-25, ref: "Art. 25", group: "Value chain", title: "Responsibilities along the value chain", obligation: "Rebranding, substantial modification or repurposing into high-risk makes you the provider; written agreements with suppliers of components.", controls: [GOV-05]}
+      - {id: eu-ai-act/art-26, ref: "Art. 26(1)-(6)", group: "High-risk: deployer duties", title: "Deployer obligations", obligation: "Use per instructions, assign competent human oversight, ensure relevant input data, monitor, keep logs at least 6 months.", requires: [high-risk], roles: [deployer], applies_from: 2027-12-02, controls: [HOV-01, GOV-06, LOG-01, DAT-03]}
+      - {id: eu-ai-act/art-26-7, ref: "Art. 26(7)", group: "High-risk: deployer duties", title: "Inform workers and representatives", obligation: "Inform workers' representatives and affected workers before using high-risk AI at the workplace.", requires: [high-risk], applies_if: [employment], roles: [deployer], applies_from: 2027-12-02, controls: [FAI-02]}
+      - {id: eu-ai-act/art-26-11, ref: "Art. 26(11)", group: "High-risk: deployer duties", title: "Inform affected persons", obligation: "Inform natural persons that they are subject to an Annex III high-risk system making or assisting decisions about them.", requires: [high-risk], roles: [deployer], applies_from: 2027-12-02, controls: [ADM-01]}
+      - {id: eu-ai-act/art-27, ref: "Art. 27", group: "High-risk: deployer duties", title: "Fundamental rights impact assessment", obligation: "Public bodies, public-service providers and credit/life-health insurance deployers must perform a FRIA before first use.", requires: [high-risk], applies_if: [public-sector, credit, insurance], roles: [deployer], applies_from: 2027-12-02, controls: [GOV-04]}
+      - {id: eu-ai-act/art-86, ref: "Art. 86", group: "High-risk: deployer duties", title: "Right to explanation of individual decision-making", obligation: "Affected persons can obtain clear and meaningful explanations of the AI's role in decisions with legal or similarly significant effects.", requires: [high-risk], applies_from: 2027-12-02, controls: [ADM-01]}
+      - {id: eu-ai-act/art-50-1, ref: "Art. 50(1)", group: "Transparency", title: "Disclose AI interaction", obligation: "Inform people they are interacting with an AI system unless obvious from context.", applies_if: [chatbot, voice, consumer-facing, outbound-communications, companion], roles: [provider], applies_from: 2026-08-02, controls: [TRN-01]}
+      - {id: eu-ai-act/art-50-2, ref: "Art. 50(2)", group: "Transparency", title: "Machine-readable marking of synthetic content", obligation: "Mark AI-generated audio, image, video and text outputs in a machine-readable, detectable format.", applies_if: [generates-media, generates-text-public], roles: [provider], applies_from: 2026-08-02, controls: [TRN-02], verify: true}
+      - {id: eu-ai-act/art-50-3, ref: "Art. 50(3)", group: "Transparency", title: "Emotion recognition and biometric categorisation notice", obligation: "Inform exposed persons of emotion recognition or biometric categorisation.", applies_if: [biometrics], roles: [deployer], applies_from: 2026-08-02, controls: [TRN-01, DAT-05]}
+      - {id: eu-ai-act/art-50-4, ref: "Art. 50(4)", group: "Transparency", title: "Deepfake and public-interest text disclosure", obligation: "Disclose deepfakes, and AI-generated text published to inform the public, unless under editorial review.", applies_if: [generates-media, generates-text-public], roles: [deployer], applies_from: 2026-08-02, controls: [TRN-03]}
+      - {id: eu-ai-act/art-53, ref: "Art. 53 + Annexes XI-XII", group: "General-purpose AI models", title: "GPAI provider obligations", obligation: "Technical documentation, downstream information, copyright policy, training content summary.", applies_if: [gpai-provider], applies_from: 2025-08-02, controls: [GPAI-01, TRN-06, DAT-04, TRN-04]}
+      - {id: eu-ai-act/art-55, ref: "Art. 55", group: "General-purpose AI models", title: "GPAI with systemic risk", obligation: "Model evaluation incl. adversarial testing, systemic risk mitigation, serious incident reporting, cybersecurity.", applies_if: [frontier], applies_from: 2025-08-02, controls: [GPAI-01, MON-01, INC-01]}
+
+  eu-gdpr-ai:
+    instrument: GDPR (Reg. 2016/679)
+    provisions:
+      - {id: eu-gdpr-ai/art-5, ref: "Art. 5(1)(c),(e)", group: "Principles", title: "Data minimisation and storage limitation", obligation: "Process only necessary data and keep it no longer than necessary.", applies_if: [personal-data], controls: [DAT-02, DAT-03]}
+      - {id: eu-gdpr-ai/art-5-1-d, ref: "Art. 5(1)(d)", group: "Principles", title: "Accuracy", obligation: "Personal data (including AI outputs about people) must be accurate; take steps to rectify inaccuracies.", applies_if: [personal-data], controls: [MON-01, ADM-02]}
+      - {id: eu-gdpr-ai/art-6, ref: "Art. 6", group: "Lawfulness", title: "Lawful basis per purpose", obligation: "Each processing purpose (inference, training, analytics) needs a lawful basis.", applies_if: [personal-data], controls: [DAT-01]}
+      - {id: eu-gdpr-ai/art-9, ref: "Art. 9", group: "Lawfulness", title: "Special category data", obligation: "Processing special category data (health, biometrics for ID, ethnicity...) needs an Art. 9(2) condition.", applies_if: [special-category-data, biometrics], controls: [DAT-05]}
+      - {id: eu-gdpr-ai/art-8, ref: "Art. 8", group: "Lawfulness", title: "Children's consent for online services", obligation: "Parental consent below the national age of digital consent where consent is relied on.", applies_if: [children], controls: [DAT-05]}
+      - {id: eu-gdpr-ai/art-13, ref: "Arts. 13-14", group: "Transparency and rights", title: "Information to data subjects", obligation: "Privacy notice covers AI purposes, recipients, retention, and logic of automated decisions.", applies_if: [personal-data], controls: [TRN-05]}
+      - {id: eu-gdpr-ai/art-15, ref: "Arts. 15-17, 21", group: "Transparency and rights", title: "Access, rectification, erasure, objection", obligation: "Data subject rights must be operable across prompts, logs, memory, vector stores and training sets.", applies_if: [personal-data], controls: [ADM-02, AGT-05]}
+      - {id: eu-gdpr-ai/art-22, ref: "Art. 22 (+ C-634/21, C-203/22)", group: "Transparency and rights", title: "Solely automated decisions", obligation: "No solely automated decisions with legal or similarly significant effects unless an exception applies; ensure human intervention, contest and explanation.", applies_if: [consequential-decisions, employment, credit, insurance, housing, education], controls: [ADM-01, HOV-01, AGT-02]}
+      - {id: eu-gdpr-ai/art-25, ref: "Art. 25", group: "Accountability and security", title: "Data protection by design and default", obligation: "Embed minimisation and privacy defaults in design (scoped tools, opt-in memory).", applies_if: [personal-data], controls: [DAT-02, AGT-01]}
+      - {id: eu-gdpr-ai/art-28, ref: "Art. 28", group: "Accountability and security", title: "Processor contracts", obligation: "Data processing agreements with model API, hosting and observability vendors.", applies_if: [personal-data], controls: [GOV-05]}
+      - {id: eu-gdpr-ai/art-32, ref: "Art. 32", group: "Accountability and security", title: "Security of processing", obligation: "Appropriate security incl. defence against injection-driven exfiltration, isolation and least privilege.", applies_if: [personal-data], controls: [AGT-01, AGT-03, AGT-04, AGT-05]}
+      - {id: eu-gdpr-ai/art-33, ref: "Arts. 33-34", group: "Accountability and security", title: "Breach notification", obligation: "Notify the supervisory authority within 72 hours and data subjects where high risk.", applies_if: [personal-data], controls: [INC-01]}
+      - {id: eu-gdpr-ai/art-35, ref: "Art. 35", group: "Accountability and security", title: "DPIA", obligation: "Data protection impact assessment before high-risk processing (AI + profiling is a typical trigger).", applies_if: [personal-data], controls: [GOV-04]}
+      - {id: eu-gdpr-ai/art-44, ref: "Arts. 44-49", group: "Transfers", title: "International transfers", obligation: "Valid transfer mechanism for personal data sent to non-EEA model providers.", applies_if: [personal-data], controls: [DAT-06, GOV-05]}
+      - {id: eu-gdpr-ai/edpb-28-2024, ref: "EDPB Opinion 28/2024", group: "Guidance", title: "AI models and personal data", obligation: "Assess model anonymity, legitimate-interest balancing for training, and consequences of unlawful training data.", applies_if: [trains-models], mandatory: false, controls: [DAT-01, DAT-04]}
+
+  eu-adjacent:
+    instrument: Other EU law
+    provisions:
+      - {id: eu-adjacent/pld, instrument: "Product Liability Directive (EU) 2024/2853", ref: "Arts. 4, 7-10", group: "Liability", title: "Software and AI as products", obligation: "Strict liability for defective software/AI incl. post-deployment learning and missing security updates.", applies_if: [consumer-facing], applies_from: 2026-12-09, controls: [MON-01, INC-01, AGT-08]}
+      - {id: eu-adjacent/cra-reporting, instrument: "Cyber Resilience Act (EU) 2024/2847", ref: "Art. 14", group: "Cybersecurity", title: "Vulnerability and incident reporting", obligation: "Report actively exploited vulnerabilities and severe incidents to ENISA/CSIRT.", applies_from: 2026-09-11, controls: [INC-01]}
+      - {id: eu-adjacent/cra-essential, instrument: "Cyber Resilience Act (EU) 2024/2847", ref: "Art. 13 + Annex I", group: "Cybersecurity", title: "Essential cybersecurity requirements and SBOM", obligation: "Secure-by-design products with digital elements, vulnerability handling, SBOM.", applies_from: 2027-12-11, controls: [AGT-08, AGT-03]}
+      - {id: eu-adjacent/dsa-27, instrument: "Digital Services Act (EU) 2022/2065", ref: "Arts. 27, 38", group: "Platforms", title: "Recommender transparency; non-profiling option (VLOPs)", obligation: "Explain recommender parameters; very large platforms must offer a non-profiling option.", applies_if: [personalisation], controls: [ADM-03, TRN-04]}
+      - {id: eu-adjacent/dsm-4, instrument: "DSM Copyright Directive 2019/790", ref: "Art. 4(3)", group: "Copyright", title: "Text-and-data-mining opt-out", obligation: "Respect machine-readable opt-outs when mining content for training.", applies_if: [trains-models], controls: [DAT-04]}
+      - {id: eu-adjacent/ucpd, instrument: "Unfair Commercial Practices Directive 2005/29", ref: "Arts. 5-9", group: "Consumer", title: "No misleading or aggressive practices", obligation: "No misleading AI claims, undisclosed AI personas or aggressive (manipulative) practices.", applies_if: [consumer-facing], controls: [SAF-02, GOV-03]}
+      - {id: eu-adjacent/pwd, instrument: "Platform Work Directive (EU) 2024/2831", ref: "Arts. 7-11", group: "Employment", title: "Algorithmic management safeguards", obligation: "Transparency, human monitoring and review of automated decisions on platform workers; data processing limits.", applies_if: [employment], applies_from: 2026-12-02, controls: [FAI-02, HOV-01, ADM-01]}
+      - {id: eu-adjacent/mdr, instrument: "Medical Device Regulation 2017/745", ref: "Art. 2(1), Annex VIII Rule 11", group: "Sector", title: "Software as a medical device", obligation: "Software intended for diagnosis or treatment requires MDR conformity.", applies_if: [healthcare], controls: [SAF-03]}
+
+  uk:
+    instrument: UK law
+    provisions:
+      - {id: uk/gdpr-5-6, instrument: "UK GDPR", ref: "Arts. 5-6", group: "Data protection", title: "Principles and lawful basis", obligation: "Lawful basis, minimisation, storage limitation for AI processing.", applies_if: [personal-data], controls: [DAT-01, DAT-02, DAT-03]}
+      - {id: uk/gdpr-13, instrument: "UK GDPR", ref: "Arts. 13-14", group: "Data protection", title: "Transparency", obligation: "Privacy information covers AI processing and ADM logic.", applies_if: [personal-data], controls: [TRN-05]}
+      - {id: uk/gdpr-15, instrument: "UK GDPR", ref: "Arts. 15-17, 21", group: "Data protection", title: "Data subject rights", obligation: "Access, erasure and objection operable across AI data stores.", applies_if: [personal-data], controls: [ADM-02]}
+      - {id: uk/gdpr-22a, instrument: "UK GDPR (as amended by DUAA 2025)", ref: "Arts. 22A-22D", group: "Data protection", title: "Automated decision-making safeguards", obligation: "Significant solely automated decisions need safeguards: information, representations, human intervention, contest; meaningful human involvement to avoid being 'solely automated'.", applies_if: [consequential-decisions, employment, credit, insurance, housing, education], controls: [ADM-01, HOV-01], verify: true}
+      - {id: uk/gdpr-25-32, instrument: "UK GDPR", ref: "Arts. 25, 32", group: "Data protection", title: "Privacy by design and security", obligation: "Design-level minimisation and appropriate security.", applies_if: [personal-data], controls: [DAT-02, AGT-01, AGT-03, AGT-04]}
+      - {id: uk/gdpr-35, instrument: "UK GDPR", ref: "Art. 35", group: "Data protection", title: "DPIA", obligation: "DPIA for high-risk processing.", applies_if: [personal-data], controls: [GOV-04]}
+      - {id: uk/transfers, instrument: "UK GDPR", ref: "Arts. 44-49 (IDTA / Addendum)", group: "Data protection", title: "International transfers", obligation: "Valid UK transfer mechanism to model providers abroad.", applies_if: [personal-data], controls: [DAT-06]}
+      - {id: uk/aadc, instrument: "ICO Age Appropriate Design Code", ref: "15 standards", group: "Data protection", title: "Children's code", obligation: "Services likely accessed by children meet the 15 standards (high-privacy defaults, no nudge techniques).", applies_if: [children], controls: [DAT-05, SAF-01]}
+      - {id: uk/equality, instrument: "Equality Act 2010", ref: "ss. 13, 19, 20, 149", group: "Equality", title: "Discrimination and PSED", obligation: "No direct or indirect discrimination from AI outputs; reasonable adjustments; public sector equality duty.", applies_if: [consequential-decisions, employment, credit, insurance, housing, education, public-sector], controls: [FAI-01]}
+      - {id: uk/osa, instrument: "Online Safety Act 2023", ref: "Parts 3-4", group: "Online safety", title: "Illegal content and child safety duties", obligation: "User-to-user/search services incl. in-scope genAI chatbots must assess and mitigate illegal and child-harm content risks.", applies_if: [chatbot, generates-media, children], controls: [SAF-01]}
+      - {id: uk/dmcc, instrument: "Digital Markets, Competition and Consumers Act 2024", ref: "Part 4 Ch. 1", group: "Consumer", title: "Unfair commercial practices", obligation: "No misleading AI claims, fake reviews or aggressive practices; CMA direct fines.", applies_if: [consumer-facing], controls: [SAF-02, GOV-03, TRN-01]}
+      - {id: uk/fca-duty, instrument: "FCA Consumer Duty (PRIN 2A)", ref: "PRIN 2A", group: "Sector", title: "Consumer Duty", obligation: "Good outcomes for retail customers; no exploitation of behavioural biases or vulnerability.", applies_if: [credit, insurance], controls: [SAF-03, GOV-03, FAI-01]}
+      - {id: uk/pra-ss1-23, instrument: "PRA SS1/23", ref: "Principles 1-5", group: "Sector", title: "Model risk management (banks)", obligation: "Model inventory, validation, governance and monitoring for models incl. AI.", applies_if: [credit], controls: [GOV-01, MON-01]}
+
+  us-federal:
+    instrument: US federal law
+    provisions:
+      - {id: us-federal/ftc-5, instrument: "FTC Act", ref: "s.5 (15 U.S.C. 45)", group: "Consumer protection", title: "Unfair or deceptive practices", obligation: "No deceptive AI claims, unfair data practices or deceptive design; risk of algorithmic disgorgement.", applies_if: [consumer-facing, personal-data], controls: [SAF-02, DAT-01]}
+      - {id: us-federal/ecoa, instrument: "ECOA / Regulation B", ref: "12 CFR 1002.9", group: "Credit", title: "Adverse action reasons", obligation: "Specific, accurate reasons for adverse credit decisions, even with complex models; no discrimination.", applies_if: [credit], controls: [ADM-01, FAI-01]}
+      - {id: us-federal/fcra, instrument: "FCRA", ref: "15 U.S.C. 1681 et seq.", group: "Credit", title: "Consumer reports", obligation: "Accuracy, dispute rights and adverse action notices where outputs are consumer reports.", applies_if: [credit, employment, housing, insurance], controls: [ADM-01]}
+      - {id: us-federal/title-vii, instrument: "Title VII / ADA / ADEA / FHA", ref: "Disparate impact", group: "Civil rights", title: "Anti-discrimination", obligation: "AI selection procedures must not have unjustified disparate impact; reasonable accommodation.", applies_if: [employment, housing, credit], controls: [FAI-01]}
+      - {id: us-federal/aca-1557, instrument: "ACA s.1557", ref: "45 CFR 92.210", group: "Health", title: "Patient care decision support tools", obligation: "Identify and mitigate discrimination risk from clinical decision support tools.", applies_if: [healthcare], applies_from: 2025-05-01, controls: [FAI-01]}
+      - {id: us-federal/hipaa, instrument: "HIPAA", ref: "45 CFR 164.502(b), 164.504(e)", group: "Health", title: "PHI minimum necessary and BAAs", obligation: "BAA with any AI vendor handling PHI; minimum necessary.", applies_if: [healthcare], controls: [GOV-05, DAT-02]}
+      - {id: us-federal/fda, instrument: "FD&C Act", ref: "SaMD / AI-enabled device guidance", group: "Health", title: "AI-enabled medical devices", obligation: "Clinical-purpose software may need FDA clearance; PCCPs for model changes.", applies_if: [healthcare], controls: [SAF-03]}
+      - {id: us-federal/coppa, instrument: "COPPA Rule (amended 2025)", ref: "16 CFR 312", group: "Children", title: "Children's data", obligation: "Verifiable parental consent; separate consent to disclose children's data to third parties incl. for AI training.", applies_if: [children], applies_from: 2026-04-22, controls: [DAT-05]}
+      - {id: us-federal/take-it-down, instrument: "TAKE IT DOWN Act", ref: "s.3", group: "Content", title: "NCII and deepfake removal", obligation: "Covered platforms remove non-consensual intimate imagery (incl. AI) within 48h of a valid request.", applies_if: [generates-media], applies_from: 2026-05-19, controls: [SAF-01]}
+      - {id: us-federal/tcpa, instrument: "TCPA", ref: "47 U.S.C. 227; FCC Declaratory Ruling 2024", group: "Communications", title: "AI voices are artificial voices", obligation: "Prior express consent for AI-voice calls.", applies_if: [voice, outbound-communications], controls: [TRN-01]}
+      - {id: us-federal/omb, instrument: "OMB M-25-21", ref: "Sec. 4", group: "Federal use", title: "High-impact AI minimum practices", obligation: "Federal agency use: inventory, pre-deployment testing, impact assessment, human oversight, remedies.", applies_if: [public-sector], controls: [GOV-01, GOV-04, HOV-01]}
+
+  us-ca:
+    instrument: California law
+    provisions:
+      - {id: us-ca/sb53, instrument: "SB 53 (TFAIA)", ref: "BPC 22757.10 et seq.", group: "Frontier models", title: "Frontier AI framework, transparency, incident reporting", obligation: "Frontier developers publish a safety framework and transparency reports, report critical safety incidents.", applies_if: [frontier], applies_from: 2026-01-01, controls: [GPAI-01, INC-01, MON-01]}
+      - {id: us-ca/sb243, instrument: "SB 243", ref: "BPC 22601-22605", group: "Chatbots", title: "Companion chatbot safeguards", obligation: "AI disclosure, suicide/self-harm protocol with crisis referral, minor protections (3-hourly reminders, no sexual content), reporting.", applies_if: [companion], applies_from: 2026-01-01, controls: [TRN-01, SAF-01]}
+      - {id: us-ca/sb942, instrument: "SB 942 AI Transparency Act (am. AB 853, SB 1000)", ref: "BPC 22757", group: "Generated content", title: "Latent disclosures and detection tool", obligation: "Covered providers (anyone producing a genAI system publicly accessible in California; the 1M-user threshold was removed) embed latent disclosures in image, video and audio where technically feasible and offer a free detection tool. Large online platforms (2M+ monthly users) and capture-device makers have further duties from 2027.", applies_if: [generates-media], applies_from: 2026-08-02, controls: [TRN-02, TRN-03], verify: true}
+      - {id: us-ca/ab2013, instrument: "AB 2013", ref: "Civ. Code 3110-3111", group: "Generated content", title: "Training data transparency", obligation: "Publish a summary of genAI training datasets.", applies_if: [trains-models, gpai-provider], applies_from: 2026-01-01, controls: [TRN-06]}
+      - {id: us-ca/ccpa, instrument: "CCPA/CPRA", ref: "Civ. Code 1798.100 et seq.", group: "Privacy", title: "Notice, deletion, access, opt-out", obligation: "Notice at collection, consumer rights across AI data stores, sensitive PI limits.", applies_if: [personal-data], controls: [TRN-05, ADM-02, DAT-01]}
+      - {id: us-ca/ccpa-admt, instrument: "CCPA ADMT regulations", ref: "11 CCR 7200-7222", group: "Privacy", title: "ADMT for significant decisions", obligation: "Pre-use notice, opt-out (or human appeal), access to logic for ADMT used for significant decisions.", applies_if: [consequential-decisions, employment, credit, insurance, housing, education, healthcare], applies_from: 2027-01-01, controls: [ADM-01, ADM-03, TRN-05]}
+      - {id: us-ca/ccpa-ra, instrument: "CCPA risk assessment regulations", ref: "11 CCR 7150-7157", group: "Privacy", title: "Risk assessments", obligation: "Risk assessment for ADMT significant decisions and for training ADMT/facial recognition on personal info.", applies_if: [consequential-decisions, biometrics, trains-models], applies_from: 2026-01-01, controls: [GOV-04]}
+      - {id: us-ca/feha-ads, instrument: "FEHA ADS regulations (Civil Rights Council)", ref: "2 CCR 11008 et seq.", group: "Employment", title: "Automated-decision systems in employment", obligation: "No discrimination via ADS; anti-bias testing relevant to defence; 4-year record retention.", applies_if: [employment], applies_from: 2025-10-01, controls: [FAI-01, LOG-01, DAT-03]}
+      - {id: us-ca/ab3030, instrument: "AB 3030", ref: "HSC 1339.75", group: "Health", title: "GenAI patient communications", obligation: "Disclaimer and human contact instructions on AI-generated clinical communications.", applies_if: [healthcare], applies_from: 2025-01-01, controls: [TRN-01, SAF-03]}
+      - {id: us-ca/ab489, instrument: "AB 489", ref: "BPC 4999.8", group: "Health", title: "No implied healthcare licensure", obligation: "AI must not imply it is a licensed health professional.", applies_if: [healthcare], applies_from: 2026-01-01, controls: [SAF-02]}
+      - {id: us-ca/bot-act, instrument: "BOT Act (SB 1001)", ref: "BPC 17940-17943", group: "Chatbots", title: "Bot disclosure", obligation: "Disclose bots used to incentivise sales or influence votes.", applies_if: [chatbot, outbound-communications], controls: [TRN-01]}
+
+  us-co:
+    instrument: Colorado law
+    provisions:
+      - {id: us-co/admt, instrument: "SB 24-205 as replaced by SB 26-189", ref: "C.R.S. 6-1-1701 et seq. (verify)", group: "Automated decisions", title: "Consequential-decision ADM duties", obligation: "Notice, explanation of adverse decisions, correction/appeal; earlier version also required reasonable care, risk programme and impact assessments.", applies_if: [consequential-decisions, employment, credit, insurance, housing, education, healthcare], applies_from: 2027-01-01, controls: [ADM-01, GOV-04, FAI-01, GOV-02], verify: true}
+
+  us-tx:
+    instrument: Texas TRAIGA (HB 149)
+    provisions:
+      - {id: us-tx/prohibited, ref: "BCC 552.051-552.057", group: "Prohibited uses", title: "Prohibited intents", obligation: "No AI developed or deployed with intent to manipulate to harm, infringe constitutional rights, unlawfully discriminate, or produce CSAM/sexual deepfakes of minors.", applies_from: 2026-01-01, controls: [GOV-03, SAF-01]}
+      - {id: us-tx/gov-disclosure, ref: "BCC 552.051", group: "Government use", title: "Government AI disclosure", obligation: "Government entities disclose AI interaction; no social scoring; no biometric ID without consent.", applies_if: [public-sector], applies_from: 2026-01-01, controls: [TRN-01]}
+      - {id: us-tx/health-disclosure, ref: "BCC 552.051(f)", group: "Health", title: "Disclosure of AI in healthcare treatment", obligation: "Disclose AI use in treatment to patients.", applies_if: [healthcare], applies_from: 2026-01-01, controls: [TRN-01]}
+      - {id: us-tx/cubi, instrument: "Texas CUBI", ref: "BCC 503.001", group: "Biometrics", title: "Biometric identifiers", obligation: "Notice and consent before capturing biometric identifiers; retention limits.", applies_if: [biometrics], controls: [DAT-05]}
+
+  us-il:
+    instrument: Illinois law
+    provisions:
+      - {id: us-il/hb3773, instrument: "Human Rights Act (HB 3773)", ref: "775 ILCS 5/2-102(L)", group: "Employment", title: "AI in employment decisions", obligation: "No AI with discriminatory effect (no zip-code proxies); notify employees/applicants of AI use.", applies_if: [employment], applies_from: 2026-01-01, controls: [FAI-01, FAI-02]}
+      - {id: us-il/aivia, instrument: "AI Video Interview Act", ref: "820 ILCS 42", group: "Employment", title: "AI analysis of video interviews", obligation: "Notice, explanation and consent; limited sharing; deletion within 30 days on request.", applies_if: [employment], controls: [FAI-02, DAT-03]}
+      - {id: us-il/bipa, instrument: "BIPA", ref: "740 ILCS 14/15", group: "Biometrics", title: "Biometric privacy", obligation: "Written release before collection; public retention/destruction schedule; private right of action.", applies_if: [biometrics], controls: [DAT-05, DAT-03]}
+      - {id: us-il/wopr, instrument: "Wellness and Oversight for Psychological Resources Act", ref: "225 ILCS 155", group: "Health", title: "No AI therapy", obligation: "AI must not provide therapy or make therapeutic decisions; supplementary use only with consent.", applies_if: [mental-health, companion], applies_from: 2025-08-04, controls: [SAF-01, SAF-03], verify: true}
+
+  us-ny:
+    instrument: New York State law
+    provisions:
+      - {id: us-ny/raise, instrument: "RAISE Act", ref: "GBL Art. 44-B (verify)", group: "Frontier models", title: "Frontier model safety protocols and incidents", obligation: "Large frontier developers publish safety protocols and report safety incidents.", applies_if: [frontier], applies_from: 2027-01-01, controls: [GPAI-01, INC-01], verify: true}
+      - {id: us-ny/pricing, instrument: "Algorithmic Pricing Disclosure Act", ref: "GBL 349-a", group: "Consumer", title: "Algorithmic pricing disclosure", obligation: "Display 'THIS PRICE WAS SET BY AN ALGORITHM USING YOUR PERSONAL DATA.'", applies_if: [pricing], applies_from: 2025-11-10, controls: [ADM-03], verify: true}
+      - {id: us-ny/companions, instrument: "GBL Art. 47 (AI companions)", ref: "GBL 1700-1704", group: "Chatbots", title: "AI companion safeguards", obligation: "Detect and respond to suicidal ideation (crisis referral); disclose non-human status at start and every 3 hours.", applies_if: [companion], applies_from: 2025-11-05, controls: [SAF-01, TRN-01]}
+
+  us-nyc:
+    instrument: NYC Local Law 144
+    provisions:
+      - {id: us-nyc/ll144-audit, ref: "NYC Admin Code 20-871(a)", group: "Employment", title: "Annual independent bias audit", obligation: "Bias audit within one year before use; publish a summary of results.", applies_if: [employment], controls: [FAI-01]}
+      - {id: us-nyc/ll144-notice, ref: "NYC Admin Code 20-871(b)", group: "Employment", title: "Candidate notice", obligation: "Notify candidates 10 business days before AEDT use; offer alternative process info.", applies_if: [employment], controls: [FAI-02]}
+
+  us-ut:
+    instrument: Utah law
+    provisions:
+      - {id: us-ut/aipa, instrument: "AI Policy Act (as amended)", ref: "Utah Code 13-77 (formerly 13-2-12, ch. 13-72)", group: "Disclosure", title: "GenAI disclosure", obligation: "Disclose genAI when asked; regulated occupations disclose proactively in high-risk interactions; no 'AI did it' defence.", applies_if: [chatbot, consumer-facing, legal-advice, healthcare], controls: [TRN-01, SAF-02]}
+      - {id: us-ut/hb452, instrument: "HB 452 Mental health chatbots", ref: "Utah Code 13-72a", group: "Health", title: "Mental health chatbot duties", obligation: "AI disclosure, advertising limits, no sale/sharing of user health information.", applies_if: [mental-health], applies_from: 2025-05-07, controls: [TRN-01, SAF-01, DAT-01]}
+
+  cn:
+    instrument: PRC regulations
+    provisions:
+      - {id: cn/genai-4, instrument: "Interim Measures for GenAI Services", ref: "Art. 4", group: "Generative AI", title: "Content and conduct requirements", obligation: "No prohibited content; prevent discrimination; respect IP; protect rights.", applies_if: [uses-llm], applies_from: 2023-08-15, controls: [GOV-03, SAF-01]}
+      - {id: cn/genai-7, instrument: "Interim Measures for GenAI Services", ref: "Arts. 7-8", group: "Generative AI", title: "Training data lawfulness and labelling quality", obligation: "Lawful training data sources, IP respect, consent for personal information, data labelling rules.", applies_if: [trains-models], applies_from: 2023-08-15, controls: [DAT-04, TRN-06]}
+      - {id: cn/genai-filing, instrument: "Interim Measures for GenAI Services", ref: "Art. 17", group: "Generative AI", title: "Security assessment and algorithm filing", obligation: "Services with public-opinion attributes complete security assessment and algorithm filing.", applies_if: [consumer-facing], applies_from: 2023-08-15, controls: [GOV-02]}
+      - {id: cn/labeling-explicit, instrument: "AI-Generated Content Labeling Measures + GB 45438-2025", ref: "Art. 4", group: "Labelling", title: "Explicit labels", obligation: "Visible labels on AI-generated text, image, audio, video, virtual scenes in specified scenarios.", applies_if: [generates-media, generates-text-public], applies_from: 2025-09-01, controls: [TRN-03]}
+      - {id: cn/labeling-implicit, instrument: "AI-Generated Content Labeling Measures + GB 45438-2025", ref: "Art. 5", group: "Labelling", title: "Implicit labels (metadata)", obligation: "Metadata labels in all AI-generated files.", applies_if: [generates-media, generates-text-public], applies_from: 2025-09-01, controls: [TRN-02]}
+      - {id: cn/deep-synthesis, instrument: "Deep Synthesis Provisions", ref: "Arts. 9, 14, 17", group: "Labelling", title: "Deep synthesis duties", obligation: "Real-name verification; consent for editing biometric features; conspicuous labels.", applies_if: [generates-media], applies_from: 2023-01-10, controls: [TRN-03, DAT-05]}
+      - {id: cn/rec-17, instrument: "Algorithmic Recommendation Provisions", ref: "Arts. 17, 21", group: "Recommendation", title: "Opt-out of personalisation; no price discrimination", obligation: "Allow turning off personalised recommendations; no unreasonable differential pricing.", applies_if: [personalisation, pricing], applies_from: 2022-03-01, controls: [ADM-03]}
+      - {id: cn/pipl-13, instrument: "PIPL", ref: "Art. 13", group: "Personal information", title: "Legal basis", obligation: "Consent or other legal basis for personal information processing.", applies_if: [personal-data], controls: [DAT-01]}
+      - {id: cn/pipl-24, instrument: "PIPL", ref: "Art. 24", group: "Personal information", title: "Automated decision-making", obligation: "Transparency and fairness; refuse personalised marketing; explanation and refusal of significant solely automated decisions.", applies_if: [consequential-decisions, personalisation], controls: [ADM-01, ADM-03]}
+      - {id: cn/pipl-38, instrument: "PIPL", ref: "Arts. 38-40", group: "Personal information", title: "Cross-border transfer", obligation: "Security assessment, standard contract or certification for export.", applies_if: [personal-data], controls: [DAT-06]}
+      - {id: cn/pipl-44, instrument: "PIPL", ref: "Arts. 44-47", group: "Personal information", title: "Individual rights", obligation: "Access, copy, correction, deletion.", applies_if: [personal-data], controls: [ADM-02]}
+      - {id: cn/pipl-55, instrument: "PIPL", ref: "Arts. 55-56", group: "Personal information", title: "PIPIA", obligation: "Personal information protection impact assessment for ADM, sensitive data, transfers.", applies_if: [personal-data], controls: [GOV-04]}
+
+  kr:
+    instrument: Korea AI Basic Act
+    provisions:
+      - {id: kr/high-impact-assess, ref: "Art. 33", group: "High-impact AI", title: "High-impact self-assessment", obligation: "Assess in advance whether the AI is high-impact (MSIT confirmation available).", applies_from: 2026-01-22, controls: [GOV-02]}
+      - {id: kr/high-impact-duties, ref: "Art. 34", group: "High-impact AI", title: "High-impact AI measures", obligation: "Risk management, explainability, user protection, human management and supervision, documentation.", requires: [high-risk], applies_from: 2026-01-22, controls: [HOV-01, TRN-04, LOG-01, GOV-01, MON-01]}
+      - {id: kr/fria, ref: "Art. 35", group: "High-impact AI", title: "Fundamental rights impact assessment (effort duty)", obligation: "Endeavour to assess impact on fundamental rights.", requires: [high-risk], applies_from: 2026-01-22, controls: [GOV-04]}
+      - {id: kr/genai-notice, ref: "Art. 31(1)", group: "Transparency", title: "Advance notice of generative AI", obligation: "Notify users in advance that the product or service uses generative/high-impact AI.", applies_if: [uses-llm], applies_from: 2026-01-22, controls: [TRN-01]}
+      - {id: kr/genai-label, ref: "Art. 31(2)-(3)", group: "Transparency", title: "Output labelling and deepfakes", obligation: "Label generative AI outputs; clearly identify realistic deepfakes.", applies_if: [generates-media, generates-text-public], applies_from: 2026-01-22, controls: [TRN-02, TRN-03]}
+      - {id: kr/high-performance, ref: "Art. 32", group: "Frontier models", title: "High-performance AI safety", obligation: "Above the compute threshold: lifecycle risk identification and mitigation, report to MSIT.", applies_if: [frontier], applies_from: 2026-01-22, controls: [GPAI-01, MON-01]}
+      - {id: kr/local-rep, ref: "Art. 36", group: "Administration", title: "Domestic representative", obligation: "Foreign operators above thresholds designate a Korean representative.", applies_from: 2026-01-22, controls: [GOV-01], verify: true}
+      - {id: kr/pipa-37-2, instrument: "PIPA", ref: "Art. 37-2", group: "Personal information", title: "Rights on automated decisions", obligation: "Right to refuse or request explanation of automated decisions with significant effects.", applies_if: [consequential-decisions], controls: [ADM-01]}
+
+  jp:
+    instrument: Japan
+    provisions:
+      - {id: jp/appi, instrument: "APPI", ref: "Arts. 17-20, 27", group: "Personal information", title: "Purpose, sensitive data, third-party provision", obligation: "Specify purposes, consent for sensitive data and third-party provision.", applies_if: [personal-data], controls: [DAT-01]}
+      - {id: jp/appi-28, instrument: "APPI", ref: "Art. 28", group: "Personal information", title: "Transfers to foreign third parties", obligation: "Consent or equivalent-system safeguards for foreign transfers (e.g. model APIs).", applies_if: [personal-data], controls: [DAT-06]}
+      - {id: jp/copyright-30-4, instrument: "Copyright Act", ref: "Art. 30-4", group: "Copyright", title: "TDM exception limits", obligation: "Training is permitted unless it unreasonably prejudices rights holders (e.g. style-replicating RAG).", applies_if: [trains-models, rag], controls: [DAT-04]}
+      - {id: jp/guidelines, instrument: "AI Guidelines for Business (METI/MIC)", ref: "Part 2", group: "Soft law", title: "Common guiding principles", obligation: "Human-centric, safety, fairness, privacy, security, transparency, accountability.", mandatory: false, controls: [GOV-01, MON-01, TRN-04]}
+
+  vn:
+    instrument: Vietnam Law on AI
+    provisions:
+      - {id: vn/risk-class, ref: "Risk classification (verify articles)", group: "Classification", title: "Risk tiering", obligation: "Classify AI systems by risk tier and meet tier obligations.", applies_from: 2026-03-01, controls: [GOV-02], verify: true}
+      - {id: vn/prohibited, ref: "Prohibited acts (verify)", group: "Prohibitions", title: "Prohibited uses", obligation: "No harmful manipulation, exploitation of vulnerable groups, or prohibited uses.", applies_from: 2026-03-01, controls: [GOV-03], verify: true}
+      - {id: vn/transparency, ref: "Transparency (verify)", group: "Transparency", title: "Disclosure and labelling", obligation: "Inform users of AI interaction; label AI-generated content.", applies_if: [uses-llm], applies_from: 2026-03-01, controls: [TRN-01, TRN-03], verify: true}
+      - {id: vn/pdpl, instrument: "Personal Data Protection Law", ref: "Transfers and impact assessment", group: "Personal data", title: "Consent, impact assessment, cross-border dossier", obligation: "Consent, processing impact assessment and cross-border transfer dossier.", applies_if: [personal-data], applies_from: 2026-01-01, controls: [DAT-01, DAT-06, GOV-04], verify: true}
+
+  sg:
+    instrument: Singapore
+    provisions:
+      - {id: sg/pdpa, instrument: "PDPA + Advisory Guidelines on AI (2024)", ref: "ss. 13-20", group: "Personal data", title: "Consent, notification and AI transparency", obligation: "Consent and notification for AI recommendation/decision systems; explain use of personal data.", applies_if: [personal-data], controls: [DAT-01, TRN-05]}
+      - {id: sg/agentic-bound, instrument: "Model AI Governance Framework for Agentic AI (2026)", ref: "Dimension 1", group: "Agentic AI framework", title: "Assess and bound risks upfront", obligation: "Limit autonomy, tool access and data scope.", applies_if: [agentic], mandatory: false, controls: [AGT-01, AGT-06]}
+      - {id: sg/agentic-human, instrument: "Model AI Governance Framework for Agentic AI (2026)", ref: "Dimension 2", group: "Agentic AI framework", title: "Meaningful human accountability", obligation: "Human checkpoints for significant actions.", applies_if: [agentic], mandatory: false, controls: [AGT-02, HOV-01]}
+      - {id: sg/agentic-technical, instrument: "Model AI Governance Framework for Agentic AI (2026)", ref: "Dimension 3", group: "Agentic AI framework", title: "Technical controls across the lifecycle", obligation: "Testing, monitoring and safeguards across the agent lifecycle.", applies_if: [agentic], mandatory: false, controls: [MON-01, LOG-01, AGT-04]}
+      - {id: sg/agentic-user, instrument: "Model AI Governance Framework for Agentic AI (2026)", ref: "Dimension 4", group: "Agentic AI framework", title: "End-user responsibility", obligation: "Transparency and training for end users.", applies_if: [agentic], mandatory: false, controls: [TRN-01, TRN-04]}
+
+  in:
+    instrument: India
+    provisions:
+      - {id: in/dpdp-notice, instrument: "DPDP Act 2023 + Rules 2025", ref: "ss. 5-7", group: "Personal data", title: "Notice and consent / legitimate uses", obligation: "Itemised notice and consent or legitimate use.", applies_if: [personal-data], applies_from: 2027-05-13, controls: [DAT-01, TRN-05], verify: true}
+      - {id: in/dpdp-children, instrument: "DPDP Act 2023 + Rules 2025", ref: "s. 9", group: "Personal data", title: "Children's data", obligation: "Verifiable parental consent; no tracking or targeted advertising to children.", applies_if: [children], applies_from: 2027-05-13, controls: [DAT-05], verify: true}
+      - {id: in/dpdp-erasure, instrument: "DPDP Act 2023 + Rules 2025", ref: "ss. 8(7), 12", group: "Personal data", title: "Erasure and correction", obligation: "Erase data when purpose served or consent withdrawn; honour correction/erasure.", applies_if: [personal-data], applies_from: 2027-05-13, controls: [ADM-02, DAT-03], verify: true}
+      - {id: in/dpdp-sdf, instrument: "DPDP Act 2023 + Rules 2025", ref: "s. 10", group: "Personal data", title: "Significant data fiduciary duties", obligation: "DPIA, audits, algorithmic due diligence.", applies_if: [personal-data], applies_from: 2027-05-13, controls: [GOV-04, FAI-01], verify: true}
+      - {id: in/it-rules-sgi, instrument: "IT Rules 2021 (synthetic information amendments)", ref: "Rule 3(3) (verify)", group: "Intermediaries", title: "Synthetic information labelling", obligation: "Label synthetically generated information visibly and in metadata.", applies_if: [generates-media], controls: [TRN-02, TRN-03], verify: true}
+
+  au:
+    instrument: Australia
+    provisions:
+      - {id: au/app-1-adm, instrument: "Privacy Act 1988 (POLA Act 2024)", ref: "APP 1.7-1.9", group: "Privacy", title: "ADM transparency in privacy policy", obligation: "Disclose kinds of personal information and decisions where computer programs substantially contribute to significant decisions.", applies_if: [consequential-decisions], applies_from: 2026-12-10, controls: [TRN-05, ADM-01]}
+      - {id: au/apps, instrument: "Privacy Act 1988", ref: "APPs 3, 6, 10, 11", group: "Privacy", title: "Collection, use, quality, security", obligation: "Lawful collection, permitted use, accuracy of AI outputs, security.", applies_if: [personal-data], controls: [DAT-01, DAT-02, AGT-04]}
+      - {id: au/acl, instrument: "Australian Consumer Law", ref: "ss. 18, 29", group: "Consumer", title: "Misleading or deceptive conduct", obligation: "No misleading AI claims or personas.", applies_if: [consumer-facing], controls: [SAF-02, TRN-01]}
+      - {id: au/osa, instrument: "Online Safety Act 2021 + industry codes", ref: "Phase 1-2 codes", group: "Online safety", title: "GenAI safety codes; minimum age", obligation: "Safeguards against CSAM/NCII generation; minimum age duties for designated platforms.", applies_if: [generates-media, children, chatbot], controls: [SAF-01, DAT-05]}
+      - {id: au/vaiss, instrument: "Voluntary AI Safety Standard", ref: "Guardrails 1-10", group: "Soft law", title: "10 guardrails", obligation: "Accountability, risk management, data governance, testing, oversight, disclosure, contestability, supply chain, records, engagement.", mandatory: false, controls: [GOV-01, GOV-04, MON-01, HOV-01, TRN-01, ADM-01, GOV-05, LOG-01]}
+
+  ca:
+    instrument: Canada
+    provisions:
+      - {id: ca/pipeda, instrument: "PIPEDA", ref: "Sch. 1 Principles 4.1-4.10", group: "Privacy", title: "Fair information principles", obligation: "Consent, purpose limitation, openness, access for AI processing.", applies_if: [personal-data], controls: [DAT-01, TRN-05, ADM-02]}
+      - {id: ca/qc-12-1, instrument: "Quebec Law 25", ref: "s. 12.1", group: "Privacy", title: "Exclusively automated decisions", obligation: "Inform at time of decision; disclose personal info used, reasons and principal factors; allow review by a person.", applies_if: [consequential-decisions], controls: [ADM-01]}
+      - {id: ca/qc-pia, instrument: "Quebec Law 25", ref: "ss. 3.3, 17", group: "Privacy", title: "PIA and transfers", obligation: "Privacy impact assessment for systems with personal info; transfer assessment.", applies_if: [personal-data], controls: [GOV-04, DAT-06]}
+      - {id: ca/on-jobs, instrument: "Ontario Working for Workers Four Act", ref: "ESA s. 8.4", group: "Employment", title: "AI disclosure in job postings", obligation: "Disclose AI use to screen, assess or select applicants in public job postings.", applies_if: [employment], applies_from: 2026-01-01, controls: [FAI-02]}
+      - {id: ca/dadm, instrument: "Directive on Automated Decision-Making", ref: "s. 6", group: "Federal government", title: "Algorithmic Impact Assessment and safeguards", obligation: "AIA, notice, explanation, human intervention, testing for federal institutions.", applies_if: [public-sector], controls: [GOV-04, ADM-01, HOV-01]}
+
+  br:
+    instrument: Brazil
+    provisions:
+      - {id: br/lgpd-7, instrument: "LGPD", ref: "Arts. 7, 11", group: "Personal data", title: "Legal bases", obligation: "Legal basis for AI training and inference; sensitive data rules.", applies_if: [personal-data], controls: [DAT-01, DAT-05]}
+      - {id: br/lgpd-9, instrument: "LGPD", ref: "Art. 9", group: "Personal data", title: "Transparency", obligation: "Clear information about processing.", applies_if: [personal-data], controls: [TRN-05]}
+      - {id: br/lgpd-18, instrument: "LGPD", ref: "Art. 18", group: "Personal data", title: "Data subject rights", obligation: "Access, correction, deletion, portability.", applies_if: [personal-data], controls: [ADM-02]}
+      - {id: br/lgpd-20, instrument: "LGPD", ref: "Art. 20", group: "Personal data", title: "Review of automated decisions", obligation: "Right to request review of solely automated decisions; information on criteria and procedures.", applies_if: [consequential-decisions], controls: [ADM-01]}
+      - {id: br/pl-2338, instrument: "PL 2338/2023 (pending)", ref: "Excessive and high risk", group: "Pending AI bill", title: "Risk-based AI framework", obligation: "Pending: excessive-risk bans, algorithmic impact assessment, rights to explanation and human review.", mandatory: false, controls: [GOV-03, GOV-04, ADM-01], verify: true}
+      - {id: br/tse, instrument: "TSE Resolution 23.732/2024", ref: "Art. 9-B", group: "Elections", title: "Labelling AI content in political ads", obligation: "Label AI-generated content in campaign material; deepfakes banned.", applies_if: [elections], controls: [TRN-03]}
+
+  coe-convention:
+    instrument: CoE Framework Convention on AI (CETS 225)
+    provisions:
+      - {id: coe-convention/art-16, ref: "Art. 16", group: "Treaty obligations (on states)", title: "Risk and impact management", obligation: "Iterative risk and impact assessment (HUDERIA).", applies_if: [public-sector], mandatory: false, controls: [GOV-04]}
+      - {id: coe-convention/arts-14-15, ref: "Arts. 14-15", group: "Treaty obligations (on states)", title: "Remedies and procedural safeguards", obligation: "Documentation enabling challenge; complaints; notice of AI interaction.", applies_if: [public-sector], mandatory: false, controls: [ADM-01, TRN-01]}
+
+frameworks:
+
+  nist-ai-rmf:
+    instrument: NIST AI RMF 1.0 + AI 600-1
+    provisions:
+      - {id: nist-ai-rmf/govern, ref: "GOVERN 1-6", group: "Functions", title: "Govern", obligation: "Policies, accountability, workforce, third-party risk.", controls: [GOV-01, GOV-05, GOV-06]}
+      - {id: nist-ai-rmf/map, ref: "MAP 1-5", group: "Functions", title: "Map", obligation: "Context, purpose, impacts and legal requirements established.", controls: [GOV-02, GOV-04, TRN-04]}
+      - {id: nist-ai-rmf/measure, ref: "MEASURE 1-4", group: "Functions", title: "Measure", obligation: "Test, evaluate, verify: accuracy, bias, security, privacy.", controls: [MON-01, FAI-01]}
+      - {id: nist-ai-rmf/manage, ref: "MANAGE 1-4", group: "Functions", title: "Manage", obligation: "Treat, monitor and respond to risks; human oversight; decommissioning.", controls: [HOV-01, AGT-02, INC-01, MON-01]}
+      - {id: nist-ai-rmf/gai-security, ref: "GAI: Information security", group: "GenAI profile", title: "Information security risks", obligation: "Prompt injection, data poisoning, exfiltration.", applies_if: [uses-llm], controls: [AGT-04, AGT-03]}
+      - {id: nist-ai-rmf/gai-confab, ref: "GAI: Confabulation", group: "GenAI profile", title: "Confabulation", obligation: "Measure and mitigate hallucination.", applies_if: [uses-llm], controls: [MON-01]}
+      - {id: nist-ai-rmf/gai-bias, ref: "GAI: Harmful bias", group: "GenAI profile", title: "Harmful bias and homogenisation", obligation: "Assess bias in outputs.", applies_if: [uses-llm], controls: [FAI-01]}
+      - {id: nist-ai-rmf/gai-hai, ref: "GAI: Human-AI configuration", group: "GenAI profile", title: "Human-AI configuration", obligation: "Automation bias, anthropomorphism, over-reliance.", applies_if: [uses-llm], controls: [HOV-01, TRN-01]}
+      - {id: nist-ai-rmf/gai-integrity, ref: "GAI: Information integrity", group: "GenAI profile", title: "Information integrity", obligation: "Provenance of generated content.", applies_if: [generates-media, generates-text-public], controls: [TRN-02]}
+      - {id: nist-ai-rmf/gai-harm, ref: "GAI: Dangerous / obscene content", group: "GenAI profile", title: "Harmful content", obligation: "Safeguards against dangerous, violent, obscene content.", applies_if: [uses-llm], controls: [SAF-01]}
+      - {id: nist-ai-rmf/gai-value-chain, ref: "GAI: Value chain", group: "GenAI profile", title: "Value chain and component integration", obligation: "Third-party models, data and plugins assessed.", applies_if: [uses-llm], controls: [GOV-05, AGT-08]}
+
+  iso-42001:
+    instrument: ISO/IEC 42001:2023 Annex A
+    provisions:
+      - {id: iso-42001/a3, ref: "A.3", group: "Annex A", title: "Internal organisation (roles)", obligation: "Roles and responsibilities for AI defined.", controls: [GOV-01]}
+      - {id: iso-42001/a4-6, ref: "A.4.6", group: "Annex A", title: "Human resources competence", obligation: "Competence of people involved.", controls: [GOV-06]}
+      - {id: iso-42001/a5, ref: "A.5", group: "Annex A", title: "Impact assessment", obligation: "Assess impacts on individuals, groups, society.", controls: [GOV-02, GOV-04]}
+      - {id: iso-42001/a6, ref: "A.6", group: "Annex A", title: "AI system lifecycle", obligation: "Requirements, V&V, deployment, monitoring, documentation, event logs.", controls: [MON-01, LOG-01, TRN-04]}
+      - {id: iso-42001/a7, ref: "A.7", group: "Annex A", title: "Data for AI systems", obligation: "Data acquisition, quality, provenance.", controls: [DAT-04]}
+      - {id: iso-42001/a8, ref: "A.8", group: "Annex A", title: "Information for interested parties", obligation: "User information, incident communication.", controls: [TRN-04, INC-01]}
+      - {id: iso-42001/a10, ref: "A.10", group: "Annex A", title: "Third-party relationships", obligation: "Supplier and customer responsibilities.", controls: [GOV-05]}
+
+  owasp-llm:
+    instrument: OWASP Top 10 for LLM Applications 2025
+    provisions:
+      - {id: owasp-llm/llm01, ref: "LLM01", group: "Top 10", title: "Prompt injection", obligation: "Defend against direct and indirect injection.", applies_if: [uses-llm], controls: [AGT-04]}
+      - {id: owasp-llm/llm02, ref: "LLM02", group: "Top 10", title: "Sensitive information disclosure", obligation: "Prevent leakage of PII and secrets.", applies_if: [uses-llm], controls: [DAT-02, AGT-05]}
+      - {id: owasp-llm/llm03, ref: "LLM03", group: "Top 10", title: "Supply chain", obligation: "Vet and pin models, packages, plugins.", applies_if: [uses-llm], controls: [AGT-08, GOV-05]}
+      - {id: owasp-llm/llm04, ref: "LLM04", group: "Top 10", title: "Data and model poisoning", obligation: "Protect training and RAG data integrity.", applies_if: [rag, trains-models, memory], controls: [AGT-05, DAT-04]}
+      - {id: owasp-llm/llm05, ref: "LLM05", group: "Top 10", title: "Improper output handling", obligation: "Validate output before passing to interpreters, shells, SQL, HTML.", applies_if: [uses-llm], controls: [AGT-03]}
+      - {id: owasp-llm/llm06, ref: "LLM06", group: "Top 10", title: "Excessive agency", obligation: "Minimal tools, permissions and autonomy.", applies_if: [tools, agentic], controls: [AGT-01, AGT-02]}
+      - {id: owasp-llm/llm07, ref: "LLM07", group: "Top 10", title: "System prompt leakage", obligation: "No secrets or security reliance on system prompts.", applies_if: [uses-llm], controls: [AGT-01, DAT-02]}
+      - {id: owasp-llm/llm08, ref: "LLM08", group: "Top 10", title: "Vector and embedding weaknesses", obligation: "Access control and isolation in vector stores.", applies_if: [rag], controls: [AGT-05]}
+      - {id: owasp-llm/llm09, ref: "LLM09", group: "Top 10", title: "Misinformation", obligation: "Grounding, evaluation and user warnings for factual claims.", applies_if: [uses-llm], controls: [MON-01, TRN-04]}
+      - {id: owasp-llm/llm10, ref: "LLM10", group: "Top 10", title: "Unbounded consumption", obligation: "Rate limits, budgets, timeouts.", applies_if: [uses-llm], controls: [AGT-06]}
+
+  owasp-agentic:
+    instrument: OWASP Top 10 for Agentic Applications 2026
+    provisions:
+      - {id: owasp-agentic/asi01, ref: "ASI01", group: "Top 10", title: "Agent goal hijack", obligation: "Treat external content as data; validate goal changes.", applies_if: [agentic], controls: [AGT-04]}
+      - {id: owasp-agentic/asi02, ref: "ASI02", group: "Top 10", title: "Tool misuse and exploitation", obligation: "Least-privilege tools, validation, approval gates.", applies_if: [agentic, tools], controls: [AGT-01, AGT-02]}
+      - {id: owasp-agentic/asi03, ref: "ASI03", group: "Top 10", title: "Identity and privilege abuse", obligation: "Per-agent identity; scoped, short-lived credentials.", applies_if: [agentic, tools], controls: [AGT-01]}
+      - {id: owasp-agentic/asi04, ref: "ASI04", group: "Top 10", title: "Agentic supply chain", obligation: "Vet and pin MCP servers, tools, prompts, models.", applies_if: [agentic], controls: [AGT-08, GOV-05]}
+      - {id: owasp-agentic/asi05, ref: "ASI05", group: "Top 10", title: "Unexpected code execution", obligation: "Sandbox generated code.", applies_if: [agentic, code-execution], controls: [AGT-03]}
+      - {id: owasp-agentic/asi06, ref: "ASI06", group: "Top 10", title: "Memory and context poisoning", obligation: "Validate and isolate memory; purge capability.", applies_if: [memory, rag], controls: [AGT-05]}
+      - {id: owasp-agentic/asi07, ref: "ASI07", group: "Top 10", title: "Insecure inter-agent communication", obligation: "Authenticated, validated agent messages.", applies_if: [multi-agent], controls: [AGT-07]}
+      - {id: owasp-agentic/asi08, ref: "ASI08", group: "Top 10", title: "Cascading failures", obligation: "Circuit breakers and blast-radius limits.", applies_if: [agentic], controls: [AGT-06, AGT-07]}
+      - {id: owasp-agentic/asi09, ref: "ASI09", group: "Top 10", title: "Human-agent trust exploitation", obligation: "Honest approval summaries; avoid approval fatigue.", applies_if: [agentic], controls: [AGT-02, HOV-01]}
+      - {id: owasp-agentic/asi10, ref: "ASI10", group: "Top 10", title: "Rogue agents", obligation: "Behavioural monitoring, kill switch, audit logs.", applies_if: [agentic], controls: [AGT-06, LOG-01]}
+
+  ms-rai:
+    instrument: Microsoft Responsible AI Standard v2
+    provisions:
+      - {id: ms-rai/accountability, ref: "Accountability (A1-A5)", group: "Goals", title: "Accountability", obligation: "Impact assessment, oversight of adverse impacts, fit for purpose, data governance, human oversight.", controls: [GOV-01, GOV-04, HOV-01, DAT-04]}
+      - {id: ms-rai/transparency, ref: "Transparency (T1-T3)", group: "Goals", title: "Transparency", obligation: "Intelligibility, communication to stakeholders, AI interaction disclosure.", controls: [TRN-01, TRN-04]}
+      - {id: ms-rai/fairness, ref: "Fairness (F1-F3)", group: "Goals", title: "Fairness", obligation: "Quality of service, allocation, minimising stereotyping.", controls: [FAI-01]}
+      - {id: ms-rai/reliability, ref: "Reliability & Safety (RS1-RS3)", group: "Goals", title: "Reliability and safety", obligation: "Documented guidance, failure remediation, monitoring.", controls: [MON-01, INC-01, SAF-01]}
+      - {id: ms-rai/privacy-security, ref: "Privacy & Security (PS1-PS2)", group: "Goals", title: "Privacy and security", obligation: "Comply with privacy and security policies.", controls: [DAT-02, AGT-01, AGT-04]}

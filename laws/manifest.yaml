@@ -1,0 +1,48 @@
+# Full-text instruments in the knowledge base.
+#
+# Each entry is imported by scripts/law_import.py into laws/<id>/ (tree.json, text.md,
+# source.json) and triaged article by article in laws/<id>/triage.yaml.
+#
+#   id        stable id, never renamed
+#   regime    the jurisdiction id in jurisdictions/registry.yaml it belongs to
+#   source    eu-celex (EU Publications Office; latest consolidated version is used)
+#             uk-leg (legislation.gov.uk revised text)
+#   celex     EU CELEX number of the original act
+#   path      legislation.gov.uk path (type/year/number)
+#   form      regulation (directly binding) | directive (binds through national law) | act | si
+#
+# Other regions are in laws/manifest.d/*.yaml, with sources in scripts/law_sources/.
+# Not imported (no official English text): China, South Korea, Japan, Vietnam, Brazil.
+# Their summaries in jurisdictions/ and requirements/provisions.yaml remain.
+
+instruments:
+  # ---------------------------------------------------------------- EU
+  - {id: eu-ai-act-text, regime: eu-ai-act, source: eu-celex, celex: 32024R1689, form: regulation, title: "Regulation (EU) 2024/1689 (Artificial Intelligence Act)"}
+  - {id: eu-gdpr-text, regime: eu-gdpr-ai, source: eu-celex, celex: 32016R0679, form: regulation, title: "Regulation (EU) 2016/679 (General Data Protection Regulation)"}
+  - {id: eu-eprivacy-text, regime: eu-gdpr-ai, source: eu-celex, celex: 32002L0058, form: directive, title: "Directive 2002/58/EC (ePrivacy Directive)"}
+  - {id: eu-pld-text, regime: eu-adjacent, source: eu-celex, celex: 32024L2853, form: directive, title: "Directive (EU) 2024/2853 (Product Liability Directive)"}
+  - {id: eu-cra-text, regime: eu-adjacent, source: eu-celex, celex: 32024R2847, form: regulation, title: "Regulation (EU) 2024/2847 (Cyber Resilience Act)"}
+  - {id: eu-dsa-text, regime: eu-adjacent, source: eu-celex, celex: 32022R2065, form: regulation, title: "Regulation (EU) 2022/2065 (Digital Services Act)"}
+  - {id: eu-data-act-text, regime: eu-adjacent, source: eu-celex, celex: 32023R2854, form: regulation, title: "Regulation (EU) 2023/2854 (Data Act)"}
+  - {id: eu-dsm-text, regime: eu-adjacent, source: eu-celex, celex: 32019L0790, form: directive, title: "Directive (EU) 2019/790 (Copyright in the Digital Single Market)"}
+  - {id: eu-nis2-text, regime: eu-adjacent, source: eu-celex, celex: 32022L2555, form: directive, title: "Directive (EU) 2022/2555 (NIS2)"}
+  - {id: eu-ucpd-text, regime: eu-adjacent, source: eu-celex, celex: 32005L0029, form: directive, title: "Directive 2005/29/EC (Unfair Commercial Practices Directive)"}
+  - {id: eu-crd-text, regime: eu-adjacent, source: eu-celex, celex: 32011L0083, form: directive, title: "Directive 2011/83/EU (Consumer Rights Directive)"}
+  - {id: eu-ccd2-text, regime: eu-adjacent, source: eu-celex, celex: 32023L2225, form: directive, title: "Directive (EU) 2023/2225 (Consumer Credit Directive)"}
+  - {id: eu-gpsr-text, regime: eu-adjacent, source: eu-celex, celex: 32023R0988, form: regulation, title: "Regulation (EU) 2023/988 (General Product Safety Regulation)"}
+  - {id: eu-eaa-text, regime: eu-adjacent, source: eu-celex, celex: 32019L0882, form: directive, title: "Directive (EU) 2019/882 (European Accessibility Act)"}
+  - {id: eu-pwd-text, regime: eu-adjacent, source: eu-celex, celex: 32024L2831, form: directive, title: "Directive (EU) 2024/2831 (Platform Work Directive)"}
+  - {id: eu-mdr-text, regime: eu-adjacent, source: eu-celex, celex: 32017R0745, form: regulation, title: "Regulation (EU) 2017/745 (Medical Devices Regulation)"}
+  - {id: eu-race-eq-text, regime: eu-adjacent, source: eu-celex, celex: 32000L0043, form: directive, title: "Directive 2000/43/EC (Racial Equality Directive)"}
+  - {id: eu-employment-eq-text, regime: eu-adjacent, source: eu-celex, celex: 32000L0078, form: directive, title: "Directive 2000/78/EC (Employment Equality Framework Directive)"}
+  - {id: eu-gender-eq-text, regime: eu-adjacent, source: eu-celex, celex: 32006L0054, form: directive, title: "Directive 2006/54/EC (Gender Equality Recast Directive)"}
+  # ---------------------------------------------------------------- UK
+  - {id: uk-gdpr-text, regime: uk, source: uk-leg, path: eur/2016/679, form: regulation, title: "UK GDPR (retained Regulation (EU) 2016/679, as amended)"}
+  - {id: uk-dpa-2018-text, regime: uk, source: uk-leg, path: ukpga/2018/12, form: act, title: "Data Protection Act 2018"}
+  - {id: uk-duaa-2025-text, regime: uk, source: uk-leg, path: ukpga/2025/18, form: act, title: "Data (Use and Access) Act 2025"}
+  - {id: uk-pecr-text, regime: uk, source: uk-leg, path: uksi/2003/2426, form: si, title: "Privacy and Electronic Communications (EC Directive) Regulations 2003"}
+  - {id: uk-equality-act-text, regime: uk, source: uk-leg, path: ukpga/2010/15, form: act, title: "Equality Act 2010"}
+  - {id: uk-osa-text, regime: uk, source: uk-leg, path: ukpga/2023/50, form: act, title: "Online Safety Act 2023"}
+  - {id: uk-dmcc-text, regime: uk, source: uk-leg, path: ukpga/2024/13, form: act, title: "Digital Markets, Competition and Consumers Act 2024"}
+  - {id: uk-cra-2015-text, regime: uk, source: uk-leg, path: ukpga/2015/15, form: act, title: "Consumer Rights Act 2015"}
+  - {id: uk-cca-1974-text, regime: uk, source: uk-leg, path: ukpga/1974/39, form: act, title: "Consumer Credit Act 1974"}

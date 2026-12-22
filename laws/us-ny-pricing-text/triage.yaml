@@ -1,0 +1,17 @@
+# Triage of New York General Business Law § 349-a (Algorithmic Pricing Disclosure Act), current
+# text from the NY Legislative Retrieval System. The consolidated text carries no
+# effective-date note; it was enacted in the 2025 budget (reported in force since
+# 10 Nov 2025): not stated in the text, so applies_from is not set.
+instrument: us-ny-pricing-text
+rules:
+  root: {kind: reference}
+  s-349-a.1: {kind: definitions}
+  s-349-a.2:
+    kind: obligation
+    applies_if: [pricing, personalisation]
+    requires: [personal-data, consumer-facing]
+    controls: [TRN-05, SAF-02]
+    provisions: [us-ny/pricing]
+    note: "An entity that sets a price by personalised algorithmic pricing using a New York consumer's personal data must show, with the price, the clear and conspicuous disclosure 'THIS PRICE WAS SET BY AN ALGORITHM USING YOUR PERSONAL DATA'."
+  s-349-a.3: {kind: scope, note: "Excludes insurers, GLBA financial institutions, NY financial institutions, and lower prices under existing subscriptions."}
+  s-349-a.4: {kind: enforcement, note: "AG cease-and-desist first; then injunction and civil penalty up to $1,000 per violation."}

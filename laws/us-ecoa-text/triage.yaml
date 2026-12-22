@@ -1,0 +1,51 @@
+# Triage of the Equal Credit Opportunity Act, 15 U.S.C. 1691–1691f (US Code release point
+# 119-149, OLRC). Format: laws/README.md. In force. Implemented by Regulation B (12 CFR part
+# 1002, imported as us-reg-b-text), which carries the detailed duties. Binds every creditor
+# (anyone who regularly extends, renews or continues credit, or arranges it, s. 1691a(e)) for
+# consumer and business credit; the 'credit' tag is the trigger. CFPB Circulars 2022-03 and
+# 2023-03 state that adverse action reasons must be specific and accurate even when a complex
+# or AI model makes the decision; those circulars are guidance and are not imported.
+instrument: us-ecoa-text
+rules:
+  root: {kind: reference}
+
+  s-1691:
+    kind: prohibition
+    requires: [credit]
+    controls: [FAI-01, DAT-04]
+    provisions: [us-federal/ecoa]
+    note: "No discrimination against any applicant in any aspect of a credit transaction on the basis of race, colour, religion, national origin, sex, marital status, age, receipt of public assistance or exercise of consumer credit rights; covers disparate treatment and (per agencies and courts) disparate impact from models and proxies."
+  s-1691.b: {kind: scope, note: "Activities not constituting discrimination (e.g. permitted inquiries, empirically derived scoring systems may use age if not assigned a negative value to elderly applicants)."}
+  s-1691.c: {kind: scope, note: "Special purpose credit programs."}
+  s-1691.d:
+    kind: obligation
+    requires: [credit]
+    controls: [ADM-01]
+    provisions: [us-federal/ecoa]
+    note: "Notify the applicant of action taken within 30 days; on adverse action, give a statement of specific reasons (or disclose the right to one). Reasons must be specific; 'insufficient score' or a model's opaque output is not enough. See 12 CFR 1002.9."
+  s-1691.e:
+    kind: obligation
+    requires: [credit]
+    applies_if: [housing, credit]
+    decide: reviewer
+    controls: [TRN-04]
+    note: "Copies of appraisals and written valuations for first-lien dwelling-secured credit (12 CFR 1002.14); including automated valuation model outputs."
+
+  s-1691a: {kind: definitions, note: "'Applicant', 'credit', 'creditor' (includes those who arrange credit), 'adverse action'."}
+  s-1691b: {kind: authorities}
+  s-1691c: {kind: enforcement}
+  s-1691c-1: {kind: reference, note: "Privilege for self-tests that are corrected; supports bias testing (FAI-01) but imposes no duty."}
+  s-1691c-2:
+    kind: obligation
+    requires: [credit]
+    decide: reviewer
+    controls: [DAT-01, FAI-01]
+    applies_from: 2028-01-01
+    note: "Small business lending data collection (s. 1071); applies only to covered financial institutions. The date is not in the statute: it is the earliest compliance date in 12 CFR 1002.114(b) (see us-reg-b-text), which the CFPB has amended repeatedly."
+  s-1691c-2.e: {kind: authorities}
+  s-1691c-2.a: {kind: reference}
+  s-1691c-2.g: {kind: authorities}
+  s-1691c-2.h: {kind: definitions}
+  s-1691d: {kind: scope}
+  s-1691e: {kind: enforcement, note: "Civil liability: actual and punitive damages (up to $10,000 individual; class cap), equitable relief, fees; referrals to DOJ."}
+  s-1691f: {kind: authorities}

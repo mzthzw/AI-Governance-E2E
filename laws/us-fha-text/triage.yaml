@@ -1,0 +1,57 @@
+# Triage of the Fair Housing Act (Title VIII of the Civil Rights Act of 1968), 42 U.S.C.
+# 3601–3619 (US Code release point 119-149, OLRC). Format: laws/README.md. In force (the
+# phased dates in s. 3603 have long passed). Binds anyone who sells, rents, advertises,
+# finances, insures, appraises or brokers dwellings, and tenant-screening and ad-delivery
+# services acting for them; the 'housing' tag is the trigger, and 'credit' for residential
+# real estate-related lending (s. 3605). Disparate impact liability (Texas Dept. of Housing
+# v. Inclusive Communities, 2015; HUD rule at 24 CFR 100.500) covers algorithmic tenant
+# screening, pricing and ad targeting. HUD's May 2024 guidance on tenant screening and on
+# algorithmic ad targeting was reported withdrawn in 2025 (not verified here); guidance status
+# does not change the statute.
+instrument: us-fha-text
+rules:
+  root: {kind: reference}
+
+  s-3601: {kind: reference, note: "Policy: fair housing throughout the United States."}
+  s-3602: {kind: definitions, note: "'Dwelling', 'handicap', 'familial status', 'discriminatory housing practice'."}
+  s-3603: {kind: scope, note: "Exemptions: certain single-family homes sold or rented by owners without a broker, owner-occupied buildings with up to four units; the advertising ban in s. 3604(c) still applies."}
+
+  s-3604:
+    kind: prohibition
+    requires: [housing]
+    controls: [FAI-01, SAF-02, DAT-04]
+    provisions: [us-federal/title-vii]
+    note: "No refusal to sell or rent, discriminatory terms or services, discriminatory statements or ads (incl. chatbot answers and AI-targeted ad delivery), false representations of unavailability, blockbusting, or disability discrimination incl. refusal of reasonable accommodations, on race, colour, religion, sex, handicap, familial status or national origin."
+  s-3604.c:
+    kind: prohibition
+    requires: [housing]
+    controls: [SAF-02, FAI-01]
+    provisions: [us-federal/title-vii]
+    note: "Applies to every notice, statement or advertisement, including those made by an AI leasing agent or generated ad copy, and to ad-delivery targeting that indicates a preference; the s. 3603 exemptions do not cover it."
+  s-3605:
+    kind: prohibition
+    applies_if: [housing, credit]
+    decide: reviewer
+    controls: [FAI-01, DAT-04]
+    provisions: [us-federal/title-vii]
+    note: "Residential real estate-related transactions: making or purchasing loans for purchasing, building, improving or repairing a dwelling or secured by residential real estate, and selling, brokering or appraising residential property. Decide if the credit products are dwelling-related."
+  s-3605.b: {kind: definitions}
+  s-3605.c: {kind: scope}
+  s-3606: {kind: prohibition, requires: [housing], controls: [FAI-01], note: "No discrimination in access to multiple-listing services and brokers' organisations."}
+  s-3607: {kind: scope, note: "Religious organisations, private clubs, occupancy limits, housing for older persons."}
+  s-3608: {kind: authorities, note: "Administration; federal duty to affirmatively further fair housing."}
+  s-3608a: {kind: authorities}
+  s-3609: {kind: authorities}
+  s-3610: {kind: enforcement}
+  s-3611: {kind: enforcement}
+  s-3612: {kind: enforcement}
+  s-3613: {kind: enforcement, note: "Private suits within 2 years; actual and punitive damages."}
+  s-3614: {kind: enforcement}
+  s-3614-1: {kind: reference, note: "Privilege for self-testing (supports FAI-01)."}
+  s-3614a: {kind: authorities}
+  s-3615: {kind: scope}
+  s-3616: {kind: authorities}
+  s-3616a: {kind: authorities}
+  s-3617: {kind: prohibition, requires: [housing], controls: [FAI-01], note: "No coercion, intimidation, threats or interference with fair housing rights."}
+  s-3618: {kind: final}
+  s-3619: {kind: final}

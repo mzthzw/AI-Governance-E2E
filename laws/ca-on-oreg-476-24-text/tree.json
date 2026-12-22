@@ -1,0 +1,119 @@
+{
+"source": {
+"url": "https://www.ontario.ca/laws/regulation/240476",
+"fetched_from": "https://www.ontario.ca/laws/docs/240476_e.doc",
+"licence": "© King's Printer for Ontario. The King's Printer permits any person to reproduce the text of Ontario statutes and regulations without seeking permission and without charge, provided the materials are reproduced accurately and Crown copyright is acknowledged; reproductions that are not official copies under the Legislation Act, 2006 must state that they are not official versions (ontario.ca/page/copyright-information). This is not an official version.",
+"version": "consolidated, consolidation period From January 1, 2026 to the e-Laws currency date; No amendments",
+"format": "e-Laws Word download converted with LibreOffice; e-Laws paragraph styles mapped to the tree",
+"not_in_force_text": 0,
+"id": "ca-on-oreg-476-24-text",
+"regime": "ca",
+"title": "O. Reg. 476/24: Rules and Exemptions re Job Postings (Ontario, under the Employment Standards Act, 2000)",
+"retrieved": "2026-12-04T10:55:53+00:00",
+"sha256": "47c1d5dba7ff9886b483e282bf9d415e085ebb1677eb49de62f408cee4f256f2",
+"counts": {
+"act": 1,
+"section": 6,
+"paragraph": 5
+}
+},
+"tree": {
+"id": "root",
+"type": "act",
+"num": "",
+"heading": "O. Reg. 476/24: Rules and Exemptions re Job Postings (Ontario, under the Employment Standards Act, 2000)",
+"text": "",
+"children": [
+{
+"id": "s-1",
+"type": "section",
+"num": "s. 1",
+"heading": "Exemption",
+"text": "Part III.1 of the Act does not apply to an employer that employs fewer than 25 employees on the day the publicly advertised job posting is posted.",
+"children": []
+},
+{
+"id": "s-2",
+"type": "section",
+"num": "s. 2",
+"heading": "Definitions",
+"text": "",
+"children": [
+{
+"id": "s-2.ss-1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "For the purposes of section 8.1 of the Act,\n“artificial intelligence” means a machine-based system that, for explicit or implicit objectives, infers from the input it receives in order to generate outputs such as predictions, content, recommendations or decisions that can influence physical or virtual environments; (“intelligence artificielle”)\n“publicly advertised job posting” means an external job posting that an employer or a person acting on behalf of an employer advertises to the general public in any manner but does not include,\n(a) a general recruitment campaign that does not advertise a specific position,\n(b) a general help wanted sign that does not advertise a specific position,\n(c) a posting for a position that is restricted to existing employees of the employer, or\n(d) a posting for a position for which work is to be,\n(i) performed outside Ontario, or\n(ii) performed outside Ontario and in Ontario and the work performed outside Ontario is not a continuation of work performed in Ontario. (“annonce publique de poste”)",
+"children": []
+},
+{
+"id": "s-2.ss-2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "For the purposes of Part III.1 of the Act,\n“compensation” means wages; (“rémunération”)\n“interview” means a meeting in person or a meeting using technology, including but not limited to teleconference and videoconference technology, between an applicant who has applied to a publicly advertised job posting and an employer or a person acting on behalf of an employer where questions are asked and answers are given to assess the applicant’s suitability for the position, but does not include preliminary screening before the selection of applicants for such a meeting. (“entrevue”)",
+"children": []
+}
+]
+},
+{
+"id": "s-3",
+"type": "section",
+"num": "s. 3",
+"heading": "Exception, compensation range information",
+"text": "For the purposes of subsection 8.2 (2) of the Act, the following criteria are prescribed:\n1. The publicly advertised job posting is for a position that has an expected compensation equivalent to more than $200,000 annually.\n2. The publicly advertised job posting is for a position that has a range of expected compensation that ends at an amount equivalent to more than $200,000 annually.",
+"children": []
+},
+{
+"id": "s-4",
+"type": "section",
+"num": "s. 4",
+"heading": "Limit, range of expected compensation",
+"text": "For the purposes of subsection 8.2 (3) of the Act, a range of expected compensation shall not exceed an amount equivalent to $50,000 annually.",
+"children": []
+},
+{
+"id": "s-5",
+"type": "section",
+"num": "s. 5",
+"heading": "Duty to inform applicants interviewed",
+"text": "",
+"children": [
+{
+"id": "s-5.ss-1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "For the purposes of section 8.6 of the Act, the prescribed time period is within 45 days after the date of the interview or, if the employer interviews the applicant more than once for the publicly advertised job posting, within 45 days after the date of the last interview.",
+"children": []
+},
+{
+"id": "s-5.ss-2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "For the purposes of section 8.6 of the Act, the following information is prescribed:\n1. Whether a hiring decision has been made in respect of the publicly advertised job posting.",
+"children": []
+},
+{
+"id": "s-5.ss-3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "Information provided under section 8.6 of the Act shall be provided in person, in writing or using technology.",
+"children": []
+}
+]
+},
+{
+"id": "s-6",
+"type": "section",
+"num": "s. 6",
+"heading": "",
+"text": "Omitted (provides for coming into force of provisions of this Regulation).",
+"children": []
+}
+]
+}
+}

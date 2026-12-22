@@ -1,0 +1,18 @@
+{
+  "url": "https://www.ecfr.gov/current/title-16/part-312",
+  "fetched_from": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-18/title-16.xml?part=312",
+  "version": "eCFR as of 2026-11-18 (latest issue date of title 16; up to date as of 2026-12-02)",
+  "licence": "Public domain (17 U.S.C. 105): a work of the US Government (Office of the Federal Register and GPO). The eCFR is an authoritative but unofficial editorial compilation; the official CFR is the annual edition published by GPO, as amended in the Federal Register.",
+  "citation": "16 CFR part 312",
+  "format": "eCFR XML; source citations (CITA) and editorial notes omitted",
+  "id": "us-coppa-rule-text",
+  "regime": "us-federal",
+  "title": "COPPA Rule (16 CFR part 312)",
+  "retrieved": "2026-12-04T11:03:44+00:00",
+  "sha256": "5a29d13e4512092a2d064a62a581031dc75aa99998540e6c2ef24f0dbfc66df9",
+  "counts": {
+    "act": 1,
+    "section": 13,
+    "paragraph": 28
+  }
+}

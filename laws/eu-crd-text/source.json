@@ -1,0 +1,19 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02011L0083-20260927",
+  "fetched_from": "https://publications.europa.eu/resource/celex/02011L0083-20260927",
+  "celex": "02011L0083-20260927",
+  "version": "consolidated 2026-09-27",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "id": "eu-crd-text",
+  "regime": "eu-adjacent",
+  "title": "Directive 2011/83/EU (Consumer Rights Directive)",
+  "retrieved": "2026-12-04T10:10:24+00:00",
+  "sha256": "442fb8e2f0e8e5e1f81e84e25969eff1c49e1613986140064f3b3f7f988d19ab",
+  "counts": {
+    "act": 1,
+    "chapter": 7,
+    "article": 44,
+    "paragraph": 131,
+    "annex": 2
+  }
+}

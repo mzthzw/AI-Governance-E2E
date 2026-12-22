@@ -1,0 +1,20 @@
+{
+  "url": "https://www.ontario.ca/laws/statute/00e41",
+  "fetched_from": "https://www.ontario.ca/laws/docs/00e41_e.doc",
+  "licence": "© King's Printer for Ontario. The King's Printer permits any person to reproduce the text of Ontario statutes and regulations without seeking permission and without charge, provided the materials are reproduced accurately and Crown copyright is acknowledged; reproductions that are not official copies under the Legislation Act, 2006 must state that they are not official versions (ontario.ca/page/copyright-information). This is not an official version.",
+  "version": "consolidated, consolidation period From January 1, 2026 to the e-Laws currency date; Last amendment: 2025, c. 13, Sched. 2",
+  "format": "e-Laws Word download converted with LibreOffice; e-Laws paragraph styles mapped to the tree",
+  "not_in_force_text": 2,
+  "id": "ca-on-esa-text",
+  "regime": "ca",
+  "title": "Employment Standards Act, 2000 (Ontario, S.O. 2000, c. 41)",
+  "retrieved": "2026-12-04T10:58:26+00:00",
+  "sha256": "63d227aba09b15ef34d14968da5d1b00a27aa5d3c37a493b8aa96a2cd79da638",
+  "counts": {
+    "act": 1,
+    "part": 36,
+    "section": 259,
+    "paragraph": 1097,
+    "heading": 40
+  }
+}

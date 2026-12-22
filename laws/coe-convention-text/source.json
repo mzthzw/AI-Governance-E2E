@@ -1,0 +1,18 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:22026A01081",
+  "fetched_from": "https://publications.europa.eu/resource/celex/22026A01081",
+  "celex": "22026A01081",
+  "version": "original act as published in the OJ",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "id": "coe-convention-text",
+  "regime": "coe-convention",
+  "title": "Council of Europe Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law (CETS No. 225)",
+  "retrieved": "2026-12-04T10:53:06+00:00",
+  "sha256": "2cca45caf8a6f2b8d90de553ae43ec923bb691e3ef7eb1edfeb2fce4a7343ba6",
+  "counts": {
+    "act": 1,
+    "chapter": 8,
+    "article": 36,
+    "paragraph": 59
+  }
+}

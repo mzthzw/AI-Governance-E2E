@@ -1,0 +1,81 @@
+# Triage of 45 CFR part 92, Nondiscrimination in Health Programs and Activities (ACA s. 1557,
+# 42 U.S.C. 18116; HHS final rule of 6 May 2024, 89 FR 37522; eCFR as of 30 Nov 2026). Format:
+# laws/README.md. Effective 5 Jul 2024 with the compliance schedule in 92.1(b); 92.210(b)-(c)
+# from 1 May 2025 (300 days after 5 Jul 2024). Binds covered entities: health programs or
+# activities receiving HHS federal financial assistance, HHS-administered programmes and ACA
+# Title I entities (92.2, 92.4). The duties require 'healthcare' plus
+# 'federal-financial-assistance'; 92.2 is the classification point that decides that tag.
+# HHS-administered programmes and ACA Title I entities that receive no federal financial
+# assistance are not captured by the tag (rare for systems reviewed here); if one is, record
+# it in the 92.2 decision and assess the duties by hand. Tennessee v. Kennedy (S.D. Miss., 22 Oct 2025) vacated the provisions
+# to the extent they extend sex discrimination to gender identity (HHS notice, 91 FR 32887,
+# 2 Jun 2026); the eCFR text may still show them, and the other provisions remain in force
+# per that notice. Key AI provisions: 92.210 (patient care
+# decision support tools, incl. AI models) and 92.201(c)(3) (human review of machine
+# translation of critical content).
+instrument: us-aca-1557-rule-text
+rules:
+  root: {kind: reference}
+
+  sec-92.1: {kind: final, note: "Purpose and compliance schedule (Table 1 to paragraph (b))."}
+  sec-92.2:
+    kind: classification
+    requires: [healthcare]
+    decide: reviewer
+    controls: [GOV-02]
+    provisions: [us-federal/aca-1557]
+    note: "Decide whether the organisation operates a health program or activity receiving HHS federal financial assistance (e.g. Medicare Part A/C/D, Medicaid), administered by HHS or by an ACA Title I entity. Employers' employee benefits are excluded (b). If it receives federal financial assistance for the health program in which the system is used, set the federal-financial-assistance tag, which drives the duties below."
+  sec-92.3: {kind: scope}
+  sec-92.4: {kind: definitions, note: "Incl. 'patient care decision support tool' (any automated or non-automated tool, mechanism, method, technology or combination used to support clinical decision-making) and 'machine translation'."}
+  sec-92.5: {kind: obligation, requires: [healthcare, federal-financial-assistance], controls: [GOV-01], note: "Assurance of compliance when applying for federal financial assistance."}
+  sec-92.6: {kind: enforcement, note: "Remedial and voluntary action."}
+  sec-92.7: {kind: obligation, requires: [healthcare, federal-financial-assistance], controls: [GOV-01], note: "Covered entities with 15+ employees designate a Section 1557 Coordinator."}
+  sec-92.8: {kind: obligation, requires: [healthcare, federal-financial-assistance], controls: [GOV-01], note: "Written nondiscrimination policies and procedures, incl. grievance procedures (15+ employees), language access and effective communication procedures."}
+  sec-92.9: {kind: obligation, requires: [healthcare, federal-financial-assistance], controls: [GOV-06], note: "Train relevant employees on the policies and procedures."}
+  sec-92.10: {kind: obligation, requires: [healthcare, federal-financial-assistance], controls: [TRN-04], note: "Notice of nondiscrimination."}
+  sec-92.11: {kind: obligation, requires: [healthcare, federal-financial-assistance], controls: [TRN-04], note: "Notice of availability of language assistance and auxiliary aids, in at least the 15 most common languages."}
+  sec-92.101:
+    kind: prohibition
+    requires: [healthcare, federal-financial-assistance]
+    controls: [FAI-01]
+    provisions: [us-federal/aca-1557]
+    note: "No exclusion, denial of benefits or discrimination on race, colour, national origin, sex, age or disability."
+  sec-92.201:
+    kind: obligation
+    requires: [healthcare, federal-financial-assistance]
+    controls: [SAF-03, HOV-01]
+    note: "Meaningful access for people with limited English proficiency: qualified interpreters and translators; machine translation of critical, complex or technical content must be reviewed by a qualified human translator (c)(3), which covers LLM translation of patient communications."
+  sec-92.201.d: {kind: authorities}
+  sec-92.202: {kind: obligation, requires: [healthcare, federal-financial-assistance], controls: [SAF-03], note: "Effective communication for people with disabilities (auxiliary aids and services), incl. through chatbots and voice agents."}
+  sec-92.203: {kind: reference, note: "Accessibility of buildings and facilities."}
+  sec-92.204: {kind: obligation, requires: [healthcare, federal-financial-assistance], decide: reviewer, controls: [SAF-03], note: "Information and communication technology (websites, apps, kiosks, chat interfaces) must be accessible unless undue burden or fundamental alteration."}
+  sec-92.205: {kind: obligation, requires: [healthcare, federal-financial-assistance], decide: reviewer, controls: [HOV-01], note: "Reasonable modifications for disability (e.g. a human alternative to an AI channel)."}
+  sec-92.206: {kind: prohibition, requires: [healthcare, federal-financial-assistance], decide: reviewer, controls: [FAI-01], note: "Equal program access on the basis of sex; gender-identity aspects vacated (Tennessee v. Kennedy, 2025; 91 FR 32887)."}
+  sec-92.207: {kind: prohibition, requires: [healthcare, insurance, federal-financial-assistance], decide: reviewer, controls: [FAI-01], note: "Nondiscrimination in health insurance and health-related coverage, incl. benefit design and utilisation management tools that may be algorithmic."}
+  sec-92.208: {kind: prohibition, requires: [healthcare, federal-financial-assistance], controls: [FAI-01]}
+  sec-92.209: {kind: prohibition, requires: [healthcare, federal-financial-assistance], controls: [FAI-01]}
+  sec-92.210:
+    kind: obligation
+    requires: [healthcare, federal-financial-assistance]
+    controls: [FAI-01, MON-01, GOV-04]
+    provisions: [us-federal/aca-1557]
+    note: "Patient care decision support tools (incl. AI and clinical algorithms): no discrimination (a); ongoing reasonable efforts to identify tools that use race, colour, national origin, sex, age or disability as inputs (b) and to mitigate the risk of discrimination (c)."
+  sec-92.210.b:
+    kind: obligation
+    requires: [healthcare, federal-financial-assistance]
+    applies_from: 2025-05-01
+    controls: [FAI-01, GOV-01]
+    provisions: [us-federal/aca-1557]
+    note: "Identify tools with protected-characteristic inputs; compliance within 300 days of 5 Jul 2024 (92.1(b))."
+  sec-92.210.c:
+    kind: obligation
+    requires: [healthcare, federal-financial-assistance]
+    applies_from: 2025-05-01
+    controls: [FAI-01, MON-01]
+    provisions: [us-federal/aca-1557]
+    note: "Mitigate the risk of discrimination for each identified tool; compliance within 300 days of 5 Jul 2024 (92.1(b))."
+  sec-92.211: {kind: prohibition, requires: [healthcare, federal-financial-assistance], controls: [FAI-01], note: "Nondiscrimination in telehealth, incl. AI-delivered virtual care."}
+  sec-92.301: {kind: enforcement}
+  sec-92.302: {kind: authorities, note: "Religious freedom and conscience exemption process."}
+  sec-92.303: {kind: enforcement}
+  sec-92.304: {kind: enforcement}

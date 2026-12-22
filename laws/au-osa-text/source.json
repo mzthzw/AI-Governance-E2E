@@ -1,0 +1,23 @@
+{
+  "url": "https://www.legislation.gov.au/C2021A00076/latest/text",
+  "fetched_from": "https://www.legislation.gov.au/C2021A00076/2026-09-12/2026-09-12/text/original/word",
+  "version": "Compilation No. 4 (C2026C00396), compilation date 2026-09-12",
+  "register_id": "C2026C00396",
+  "compilation_number": "4",
+  "compilation_date": "2026-09-12",
+  "uncompiled_versions": 3,
+  "note": "The Register lists later versions not yet compiled (see unapplied-effects.json); amendments that have commenced after the compilation date are not shown in this text.",
+  "licence": "Based on content from the Federal Register of Legislation at 4 December 2026. For the latest information on Australian Government law please go to https://www.legislation.gov.au. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Changes: reformatted into a tree; tables flattened to text; the cover page, table of contents and endnotes of the compilation omitted. Only the authorised version on the Register is authoritative.",
+  "id": "au-osa-text",
+  "regime": "au",
+  "title": "Online Safety Act 2021 (Cth)",
+  "retrieved": "2026-12-04T10:58:47+00:00",
+  "sha256": "7d1958b0993bc9b86f5b5a6197177ca1b8c6071141456415283578ffe9f7ba7f",
+  "counts": {
+    "act": 1,
+    "part": 17,
+    "section": 268,
+    "paragraph": 521,
+    "division": 45
+  }
+}

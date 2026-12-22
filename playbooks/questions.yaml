@@ -1,0 +1,274 @@
+# Questions AI-Gov asks the team (`aigov ask`, and the Questions page in the app).
+#
+# Each entry asks about one profile tag. Tags decide which provisions and articles apply, and a
+# missing tag makes the articles that need it not applicable, so the review asks rather than guesses.
+# "Yes" adds the tag (logged like `aigov set --tag`); "No" is recorded so the question is not asked again.
+#
+#   id        stable question id (tag:<tag>). Never renumber or reuse.
+#   tag       the profile tag a "yes" adds (schemas/system-profile.schema.json)
+#   ask       the question, in plain words, answerable by the product team
+#   why       what changes if the answer is yes
+#   when      optional: only ask if the profile already has any of tags_any, all of tags_all,
+#             and a jurisdiction in scope starting with one of jurisdictions_any
+#
+# Tags the scanner sets reliably from code (uses-llm, chatbot) and the classification tag
+# (high-risk) are not asked.
+
+tag_questions:
+  - id: tag:agentic
+    tag: agentic
+    ask: "Does the AI plan and carry out multi-step tasks on its own (choosing which actions to take), rather than answering one request at a time?"
+    why: "Adds agent controls (approval gates, bounds, logging of actions)."
+  - id: tag:tools
+    tag: tools
+    ask: "Can the AI model itself call tools or APIs that read or change other systems (not buttons a person presses)?"
+    why: "Adds least-privilege and human-approval controls for tool use."
+  - id: tag:code-execution
+    tag: code-execution
+    ask: "Does the system run code that the AI model writes or chooses?"
+    why: "Adds sandboxing and egress-control requirements."
+  - id: tag:memory
+    tag: memory
+    ask: "Does the system keep anything from a conversation for later (history, preferences, notes), beyond the current request?"
+    why: "Adds retention, erasure and memory-integrity controls."
+  - id: tag:rag
+    tag: rag
+    ask: "Does the AI answer from documents or data retrieved at run time (search, a vector store, a knowledge base)?"
+    why: "Adds prompt-injection and retrieval-integrity controls."
+  - id: tag:multi-agent
+    tag: multi-agent
+    ask: "Do several AI agents hand work to each other?"
+    why: "Adds inter-agent trust and logging controls."
+  - id: tag:outbound-communications
+    tag: outbound-communications
+    ask: "Does the system send messages, emails or posts to people on its own initiative (not just reply in the chat)?"
+    why: "Brings in marketing, disclosure and communications rules."
+  - id: tag:telephone-outreach
+    tag: telephone-outreach
+    ask: "Does the system place phone calls, voice messages or text messages (SMS/MMS) to people?"
+    why: "Brings in telemarketing and robocall rules (TCPA, PECR)."
+    when: {tags_any: [outbound-communications, voice]}
+  - id: tag:voice
+    tag: voice
+    ask: "Does the system speak or listen (synthetic voice, speech recognition)?"
+    why: "Adds voice disclosure and recording rules."
+  - id: tag:consumer-facing
+    tag: consumer-facing
+    ask: "Do members of the public (consumers, customers) use the system or receive its output?"
+    why: "Brings in consumer-protection, transparency and accessibility law."
+  - id: tag:children
+    tag: children
+    ask: "Could children (under 18) use the system or be affected by it?"
+    why: "Adds children's data and online-safety obligations."
+  - id: tag:companion
+    tag: companion
+    ask: "Is the system designed to build an ongoing, personal or emotional relationship with users (a companion or friend)?"
+    why: "Brings in companion-chatbot safeguards (e.g. California SB 243, New York)."
+    when: {tags_any: [chatbot, consumer-facing]}
+  - id: tag:mental-health
+    tag: mental-health
+    ask: "Does the system offer mental-health or wellbeing support, or is it likely to be used for it?"
+    why: "Brings in mental-health chatbot laws and crisis protocols."
+    when: {tags_any: [chatbot, healthcare, companion]}
+  - id: tag:personal-data
+    tag: personal-data
+    ask: "Does the system process information about identifiable people (names, ids, messages about them)?"
+    why: "Brings in data-protection law (GDPR, UK GDPR, PIPEDA, Privacy Act, DPDP)."
+  - id: tag:special-category-data
+    tag: special-category-data
+    ask: "Could the system process health, disability, ethnicity, religion, sexual orientation, union membership, biometric or genetic data, even in free text people type?"
+    why: "Adds special-category conditions (GDPR Art. 9, DPA 2018 Sch. 1)."
+    when: {tags_any: [personal-data]}
+  - id: tag:biometrics
+    tag: biometrics
+    ask: "Does the system use faces, voices, fingerprints or other biometrics to identify, verify or categorise people?"
+    why: "Brings in biometric rules and possible AI Act prohibitions."
+  - id: tag:generates-media
+    tag: generates-media
+    ask: "Does the system generate images, audio or video?"
+    why: "Adds marking and deepfake labelling (EU AI Act Art. 50, China, India IT Rules)."
+  - id: tag:generates-text-public
+    tag: generates-text-public
+    ask: "Is AI-generated text published to inform the public on matters of public interest (news, public notices)?"
+    why: "Adds AI-generated text disclosure (EU AI Act Art. 50(4))."
+  - id: tag:consequential-decisions
+    tag: consequential-decisions
+    ask: "Does the system make or materially shape decisions with legal or similarly significant effects on people (jobs, credit, housing, insurance, education, healthcare, benefits)?"
+    why: "Brings in automated-decision rights (GDPR Art. 22, UK 22A-D, US state ADMT rules)."
+  - id: tag:employment
+    tag: employment
+    ask: "Is the system used in recruitment or in managing workers (hiring, tasks, performance, promotion, termination)?"
+    why: "Brings in employment AI rules (EU AI Act Annex III 4, NYC LL144, equality law)."
+  - id: tag:recruitment
+    tag: recruitment
+    ask: "Does the system screen, rank, interview or select job candidates, or write or target job postings?"
+    why: "Brings in hiring-specific AI rules (NYC LL144, Ontario ESA s. 8.4, Illinois)."
+    when: {tags_any: [employment]}
+  - id: tag:employee-monitoring
+    tag: employee-monitoring
+    ask: "Does the system monitor workers' activity, productivity, communications or location?"
+    why: "Brings in electronic-monitoring policies (Ontario ESA) and the EU emotion-recognition ban at work."
+    when: {tags_any: [employment]}
+  - id: tag:platform-work
+    tag: platform-work
+    ask: "Does the system allocate work to, or manage, people working through a digital labour platform (gig work)?"
+    why: "Brings in the EU Platform Work Directive."
+    when: {tags_any: [employment]}
+  - id: tag:credit
+    tag: credit
+    ask: "Is the system used to assess creditworthiness or decide on loans or credit?"
+    why: "Brings in credit and lending rules (EU AI Act Annex III 5(b), ECOA, CCA)."
+  - id: tag:uses-consumer-reports
+    tag: uses-consumer-reports
+    ask: "Does the organisation obtain consumer reports or credit scores (including background checks) for decisions about individuals?"
+    why: "Brings in FCRA permissible-purpose and adverse-action rules, and their equivalents."
+    when: {tags_any: [credit, financial-services, employment, insurance, housing]}
+  - id: tag:consumer-reporting-agency
+    tag: consumer-reporting-agency
+    ask: "Does the organisation assemble or evaluate information on consumers to furnish reports to third parties?"
+    why: "Brings in consumer reporting agency duties (FCRA 1681e, g, i)."
+    when: {tags_any: [credit, financial-services], jurisdictions_any: [us-]}
+  - id: tag:furnishes-credit-data
+    tag: furnishes-credit-data
+    ask: "Does the organisation regularly report information about its customers to credit bureaus?"
+    why: "Brings in furnisher duties (FCRA 1681s-2)."
+    when: {tags_any: [credit, financial-services], jurisdictions_any: [us-]}
+  - id: tag:financial-services
+    tag: financial-services
+    ask: "Is the organisation a regulated financial-services firm (bank, lender, payment, investment) for this use?"
+    why: "Brings in financial supervisory expectations (DORA, PRA SS1/23, model risk)."
+  - id: tag:insurance
+    tag: insurance
+    ask: "Is the system used for life or health insurance risk assessment or pricing?"
+    why: "Brings in EU AI Act Annex III 5(c) and insurance AI rules."
+  - id: tag:education
+    tag: education
+    ask: "Is the system used in education or vocational training (admission, grading, proctoring, steering learners)?"
+    why: "Brings in EU AI Act Annex III 3."
+  - id: tag:healthcare
+    tag: healthcare
+    ask: "Is the system used in providing healthcare or in health or emergency triage?"
+    why: "Brings in health AI rules and possibly medical-device law."
+  - id: tag:medical-device
+    tag: medical-device
+    ask: "Is the system (or part of it) intended for diagnosis, prevention, monitoring or treatment, i.e. a medical device?"
+    why: "Brings in MDR/IVDR and EU AI Act Annex I."
+    when: {tags_any: [healthcare]}
+  - id: tag:hipaa-covered
+    tag: hipaa-covered
+    ask: "Is the organisation a HIPAA covered entity or business associate of one?"
+    why: "Brings in the HIPAA Privacy and Security Rules."
+    when: {tags_any: [healthcare], jurisdictions_any: [us-]}
+  - id: tag:federal-financial-assistance
+    tag: federal-financial-assistance
+    ask: "Does the organisation receive US federal financial assistance (e.g. Medicare/Medicaid, federal grants) for the programme using the system?"
+    why: "Brings in ACA section 1557 patient-care decision support rules."
+    when: {tags_any: [healthcare], jurisdictions_any: [us-]}
+  - id: tag:housing
+    tag: housing
+    ask: "Is the system used for decisions about housing (tenant screening, lending, advertising)?"
+    why: "Brings in fair-housing rules."
+  - id: tag:legal-advice
+    tag: legal-advice
+    ask: "Does the system give legal advice or help with legal processes?"
+    why: "Brings in rules on legal services and AI in the administration of justice."
+  - id: tag:public-sector
+    tag: public-sector
+    ask: "Is the system used by or for a public authority, or to decide access to public services or benefits?"
+    why: "Brings in public-sector duties (FRIA, Annex III 5(a), algorithmic transparency)."
+  - id: tag:federal-institution
+    tag: federal-institution
+    ask: "Is the system used by a Canadian federal government institution?"
+    why: "Brings in the Directive on Automated Decision-Making."
+    when: {tags_any: [public-sector], jurisdictions_any: [ca]}
+  - id: tag:critical-infrastructure
+    tag: critical-infrastructure
+    ask: "Is the system a safety component in critical infrastructure (energy, water, transport, digital infrastructure)?"
+    why: "Brings in EU AI Act Annex III 2 and NIS2."
+  - id: tag:essential-entity
+    tag: essential-entity
+    ask: "Is the organisation an essential or important entity under NIS2?"
+    why: "Brings in NIS2 cybersecurity and incident-reporting duties."
+    when: {jurisdictions_any: [eu-]}
+  - id: tag:law-enforcement
+    tag: law-enforcement
+    ask: "Is the system used by or for law enforcement?"
+    why: "Brings in EU AI Act Annex III 6 and law-enforcement data rules."
+  - id: tag:migration
+    tag: migration
+    ask: "Is the system used in migration, asylum or border control?"
+    why: "Brings in EU AI Act Annex III 7."
+  - id: tag:elections
+    tag: elections
+    ask: "Could the system influence elections or voting behaviour?"
+    why: "Brings in EU AI Act Annex III 8(b) and political-advertising rules."
+  - id: tag:personalisation
+    tag: personalisation
+    ask: "Does the system personalise content, offers or recommendations for individual users?"
+    why: "Brings in profiling opt-outs and recommender transparency."
+  - id: tag:pricing
+    tag: pricing
+    ask: "Does the system set or personalise prices?"
+    why: "Brings in algorithmic pricing disclosure rules (New York) and consumer law."
+  - id: tag:direct-marketing
+    tag: direct-marketing
+    ask: "Is the system used for direct marketing to individuals?"
+    why: "Brings in marketing consent and objection rights (PECR, GDPR Art. 21)."
+    when: {tags_any: [consumer-facing, outbound-communications]}
+  - id: tag:online-platform
+    tag: online-platform
+    ask: "Is the service an online platform that stores and shows content from users to the public?"
+    why: "Brings in DSA platform duties."
+    when: {tags_any: [consumer-facing]}
+  - id: tag:intermediary-service
+    tag: intermediary-service
+    ask: "Is the service an intermediary (mere conduit, caching or hosting of others' content)?"
+    why: "Brings in DSA intermediary duties."
+    when: {tags_any: [consumer-facing]}
+  - id: tag:user-to-user-service
+    tag: user-to-user-service
+    ask: "Can users share content with, or encounter content from, other users through the service?"
+    why: "Brings in the UK Online Safety Act and Australian online-safety rules."
+    when: {tags_any: [consumer-facing]}
+  - id: tag:age-restricted-social-media
+    tag: age-restricted-social-media
+    ask: "Is the service a social media platform whose sole or significant purpose is online social interaction between users?"
+    why: "Brings in Australian social media minimum-age rules."
+    when: {tags_any: [user-to-user-service], jurisdictions_any: [au]}
+  - id: tag:search-service
+    tag: search-service
+    ask: "Does the service let users search the web or many websites?"
+    why: "Brings in Online Safety Act search duties."
+    when: {tags_any: [consumer-facing]}
+  - id: tag:connected-product
+    tag: connected-product
+    ask: "Is the AI part of a connected device that collects data about its use?"
+    why: "Brings in the EU Data Act and Cyber Resilience Act."
+  - id: tag:digital-product
+    tag: digital-product
+    ask: "Is the system sold or supplied as software (a product with digital elements) to other organisations or consumers?"
+    why: "Brings in the Cyber Resilience Act and Product Liability Directive."
+  - id: tag:device-access
+    tag: device-access
+    ask: "Does the system store or read information on users' devices (cookies, local storage, device identifiers)?"
+    why: "Brings in ePrivacy and PECR consent rules."
+    when: {tags_any: [consumer-facing]}
+  - id: tag:eaa-service
+    tag: eaa-service
+    ask: "Is the system part of a consumer service covered by the European Accessibility Act (e-commerce, banking, transport, e-books, communications)?"
+    why: "Brings in EAA accessibility requirements."
+    when: {tags_any: [consumer-facing], jurisdictions_any: [eu-]}
+  - id: tag:trains-models
+    tag: trains-models
+    ask: "Does the organisation train or fine-tune models for this system?"
+    why: "Adds training-data governance, copyright and data-protection duties."
+  - id: tag:gpai-provider
+    tag: gpai-provider
+    ask: "Does the organisation place a general-purpose AI model on the market (its own model offered to others)?"
+    why: "Brings in EU AI Act GPAI provider obligations (Arts. 53-55)."
+    when: {tags_any: [trains-models]}
+  - id: tag:frontier
+    tag: frontier
+    ask: "Is the model a frontier model (trained with very large compute, e.g. over 10^26 operations)?"
+    why: "Brings in frontier-model safety laws (California SB 53, New York RAISE)."
+    when: {tags_any: [gpai-provider]}

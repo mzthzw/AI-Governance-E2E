@@ -1,0 +1,26 @@
+# US federal statutes and regulations (regime us-federal).
+#
+#   source us-code       Office of the Law Revision Counsel, uscode.house.gov (current release point, USLM XML)
+#                        usc_title + sections: list of [first, last] section ranges in document order
+#   source ecfr          eCFR, www.ecfr.gov versioner API (latest issue date of the title)
+#                        cfr_title + part, optionally section (one section only)
+#   source govinfo-plaw  GPO govinfo, enrolled public law (USLM XML): congress + law
+#
+# Executive orders and OMB memoranda are not imported: they do not bind private organisations.
+
+instruments:
+  - {id: us-ftc-act-text, regime: us-federal, source: us-code, usc_title: 15, sections: [["41", "58"]], form: act, title: "Federal Trade Commission Act (15 U.S.C. 41–58)"}
+  - {id: us-fcra-text, regime: us-federal, source: us-code, usc_title: 15, sections: [["1681", "1681x"]], form: act, title: "Fair Credit Reporting Act (15 U.S.C. 1681–1681x)"}
+  - {id: us-ecoa-text, regime: us-federal, source: us-code, usc_title: 15, sections: [["1691", "1691f"]], form: act, title: "Equal Credit Opportunity Act (15 U.S.C. 1691–1691f)"}
+  - {id: us-reg-b-text, regime: us-federal, source: ecfr, cfr_title: 12, part: "1002", form: regulation, title: "Regulation B, Equal Credit Opportunity (12 CFR part 1002)"}
+  - {id: us-coppa-text, regime: us-federal, source: us-code, usc_title: 15, sections: [["6501", "6506"]], form: act, title: "Children's Online Privacy Protection Act (15 U.S.C. 6501–6506)"}
+  - {id: us-coppa-rule-text, regime: us-federal, source: ecfr, cfr_title: 16, part: "312", form: regulation, title: "COPPA Rule (16 CFR part 312)"}
+  - {id: us-tcpa-text, regime: us-federal, source: us-code, usc_title: 47, sections: [["227", "227"]], form: act, title: "Telephone Consumer Protection Act (47 U.S.C. 227)"}
+  - {id: us-tcpa-rule-text, regime: us-federal, source: ecfr, cfr_title: 47, part: "64", section: "64.1200", form: regulation, title: "FCC rule on telephone solicitation and robocalls (47 CFR 64.1200)"}
+  - {id: us-title-vii-text, regime: us-federal, source: us-code, usc_title: 42, sections: [["2000e", "2000e-17"]], form: act, title: "Civil Rights Act of 1964, Title VII (42 U.S.C. 2000e–2000e-17)"}
+  - {id: us-adea-text, regime: us-federal, source: us-code, usc_title: 29, sections: [["621", "634"]], form: act, title: "Age Discrimination in Employment Act (29 U.S.C. 621–634)"}
+  - {id: us-ada-text, regime: us-federal, source: us-code, usc_title: 42, sections: [["12101", "12103"], ["12111", "12117"], ["12181", "12189"]], form: act, title: "Americans with Disabilities Act: general provisions, Title I (employment) and Title III (public accommodations) (42 U.S.C. 12101–12103, 12111–12117, 12181–12189)"}
+  - {id: us-fha-text, regime: us-federal, source: us-code, usc_title: 42, sections: [["3601", "3619"]], form: act, title: "Fair Housing Act (42 U.S.C. 3601–3619)"}
+  - {id: us-hipaa-rules-text, regime: us-federal, source: ecfr, cfr_title: 45, part: "164", form: regulation, title: "HIPAA Security, Breach Notification and Privacy Rules (45 CFR part 164)"}
+  - {id: us-aca-1557-rule-text, regime: us-federal, source: ecfr, cfr_title: 45, part: "92", form: regulation, title: "Nondiscrimination in Health Programs and Activities, ACA section 1557 (45 CFR part 92)"}
+  - {id: us-take-it-down-text, regime: us-federal, source: govinfo-plaw, congress: 119, law: 12, form: act, title: "TAKE IT DOWN Act (Pub. L. 119-12)"}

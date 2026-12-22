@@ -1,0 +1,20 @@
+{
+  "url": "https://www.legislation.gov.uk/ukpga/1974/39",
+  "fetched_from": "https://www.legislation.gov.uk/ukpga/1974/39/data.xml",
+  "licence": "Contains public sector information licensed under the Open Government Licence v3.0 (legislation.gov.uk).",
+  "version": "revised (latest available), publisher updated 2026-09-30",
+  "unapplied_effects": 8,
+  "id": "uk-cca-1974-text",
+  "regime": "uk",
+  "title": "Consumer Credit Act 1974",
+  "retrieved": "2026-12-04T10:12:47+00:00",
+  "sha256": "976bd902b01282a57f976eeb95333fc0c799649457bcbed85c3acb77fa135e00",
+  "counts": {
+    "act": 1,
+    "part": 31,
+    "section": 265,
+    "paragraph": 934,
+    "heading": 119,
+    "schedule": 7
+  }
+}

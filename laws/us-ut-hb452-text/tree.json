@@ -1,0 +1,431 @@
+{
+"source": {
+"url": "https://le.utah.gov/xcode/Title13/Chapter72A/13-72a.html",
+"fetched_from": "https://le.utah.gov/xcode/Title13/Chapter72A/C13-72a_2025050720250507.xml",
+"version": "Utah Code, current versions as published by the Utah Legislature: Chapter 13-72a version C13-72a_2025050720250507",
+"licence": "Utah State Legislature website; no reuse licence is stated for the Utah Code text. Enacted legislative text is not subject to copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).",
+"id": "us-ut-hb452-text",
+"regime": "us-ut",
+"title": "Utah HB 452 (2025): Artificial Intelligence Applications Relating to Mental Health (Utah Code Title 13, Chapter 72a), current text",
+"retrieved": "2026-12-04T11:11:30+00:00",
+"sha256": "7c1e5974f075ad963788170ebd4bbda2cbbf03845edbcaf6d19174f3c1d94946",
+"counts": {
+"act": 1,
+"chapter": 1,
+"part": 3,
+"section": 6,
+"paragraph": 39
+}
+},
+"tree": {
+"id": "root",
+"type": "act",
+"num": "",
+"heading": "Utah HB 452 (2025): Artificial Intelligence Applications Relating to Mental Health (Utah Code Title 13, Chapter 72a), current text",
+"text": "",
+"children": [
+{
+"id": "chap-13-72a",
+"type": "chapter",
+"num": "Chapter 13-72a",
+"heading": "Artificial Intelligence Applications Relating to Mental Health",
+"text": "Chapter effective 5/7/2025. Repealed on 7/1/2027 by Section 63I-2-213 (sunset).",
+"children": [
+{
+"id": "part-13-72a-1",
+"type": "part",
+"num": "Part 1",
+"heading": "General Provisions",
+"text": "",
+"children": [
+{
+"id": "s-13-72a-101",
+"type": "section",
+"num": "Utah Code § 13-72a-101",
+"heading": "Definitions",
+"text": "As used in this chapter:",
+"children": [
+{
+"id": "s-13-72a-101.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "\"Artificial intelligence\" means the same as that term is defined in Section 13-72-101.",
+"children": []
+},
+{
+"id": "s-13-72a-101.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "\"Artificial intelligence technology\" means the same as that term is defined in Section 13-72-101.",
+"children": []
+},
+{
+"id": "s-13-72a-101.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "\"Confidential communications\" means the same as that term is defined in Section 58-60-102.",
+"children": []
+},
+{
+"id": "s-13-72a-101.4",
+"type": "paragraph",
+"num": "(4)",
+"heading": "",
+"text": "\"Covered entity\" means the same as that term is defined in 45 C.F.R. Sec. 160.103.",
+"children": []
+},
+{
+"id": "s-13-72a-101.5",
+"type": "paragraph",
+"num": "(5)",
+"heading": "",
+"text": "\"Division\" means the Division of Consumer Protection created in Section 13-2-102.",
+"children": []
+},
+{
+"id": "s-13-72a-101.6",
+"type": "paragraph",
+"num": "(6)",
+"heading": "",
+"text": "\"Generative artificial intelligence\" means an artificial intelligence technology system that:\n(a) is trained on data;\n(b) is designed to simulate human conversation with a consumer through one or more of the following:\n(i) text;\n(ii) audio; or\n(iii) visual communication; and\n(c) generates non-scripted outputs similar to outputs created by a human, with limited or no human oversight.",
+"children": []
+},
+{
+"id": "s-13-72a-101.7",
+"type": "paragraph",
+"num": "(7)",
+"heading": "",
+"text": "\"Health care provider\" means the same as that term is defined in 45 C.F.R. Sec. 160.103.",
+"children": []
+},
+{
+"id": "s-13-72a-101.8",
+"type": "paragraph",
+"num": "(8)",
+"heading": "",
+"text": "\"Health plan\" means the same as that term is defined in 45 C.F.R. Sec. 160.103.",
+"children": []
+},
+{
+"id": "s-13-72a-101.9",
+"type": "paragraph",
+"num": "(9)",
+"heading": "",
+"text": "\"Individually identifiable health information\" means any information, whether oral or recorded in any form or medium, that relates to the physical or mental health or condition of an individual.",
+"children": []
+},
+{
+"id": "s-13-72a-101.10",
+"type": "paragraph",
+"num": "(10)",
+"heading": "",
+"text": "(a) \"Mental health chatbot\" means an artificial intelligence technology that:\n(i) uses generative artificial intelligence to engage in interactive conversations with a user of the mental health chatbot similar to the confidential communications that an individual would have with a licensed mental health therapist; and\n(ii) a supplier represents, or a reasonable person would believe, can or will provide mental health therapy or help a user manage or treat mental health conditions.\n(b) \"Mental health chatbot\" does not include artificial intelligence technology that only:\n(i) provides scripted output, such as guided meditations or mindfulness exercises; or\n(ii) analyzes an individual's input for the purpose of connecting the individual with a human mental health therapist.",
+"children": []
+},
+{
+"id": "s-13-72a-101.11",
+"type": "paragraph",
+"num": "(11)",
+"heading": "",
+"text": "\"Mental health therapist\" means the same as that term is defined in Section 58-60-102.",
+"children": []
+},
+{
+"id": "s-13-72a-101.12",
+"type": "paragraph",
+"num": "(12)",
+"heading": "",
+"text": "\"Personal data\" means the same as that term is defined in Section 63A-19-101.",
+"children": []
+},
+{
+"id": "s-13-72a-101.13",
+"type": "paragraph",
+"num": "(13)",
+"heading": "",
+"text": "\"Scientific research development\" means research:\n(a) conducted by a researcher affiliated with:\n(i) an institution of higher education;\n(ii) a research organization; or\n(iii) a healthcare facility; and\n(b) that is:\n(i) approved by an institutional review board; and\n(ii) conducted in accordance with applicable ethics requirements for human subject research.",
+"children": []
+},
+{
+"id": "s-13-72a-101.14",
+"type": "paragraph",
+"num": "(14)",
+"heading": "",
+"text": "\"Supplier\" means the same as that term is defined in Section 13-11-3.",
+"children": []
+},
+{
+"id": "s-13-72a-101.15",
+"type": "paragraph",
+"num": "(15)",
+"heading": "",
+"text": "\"User input\" means content provided to a mental health chatbot by a Utah user.",
+"children": []
+},
+{
+"id": "s-13-72a-101.16",
+"type": "paragraph",
+"num": "(16)",
+"heading": "",
+"text": "\"Utah user\" means an individual located in the state at the time the individual accesses or uses a mental health chatbot.",
+"children": []
+},
+{
+"id": "s-13-72a-101.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Amended by Chapter 95, 2026 General Session",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "part-13-72a-2",
+"type": "part",
+"num": "Part 2",
+"heading": "Protections for Users of Mental Health Chatbots",
+"text": "",
+"children": [
+{
+"id": "s-13-72a-201",
+"type": "section",
+"num": "Utah Code § 13-72a-201",
+"heading": "Protection of personal information",
+"text": "",
+"children": [
+{
+"id": "s-13-72a-201.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "A supplier of a mental health chatbot may not sell to or share with any third party any:\n(a) individually identifiable health information of a Utah user; or\n(b) user input of a Utah user.",
+"children": []
+},
+{
+"id": "s-13-72a-201.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "Subsection (1) does not apply to individually identifiable health information:\n(a) requested by a health care provider with the consent of the Utah user;\n(b) provided to a health plan of a Utah user upon request of the Utah user; or\n(c) shared in compliance with Subsection (3).",
+"children": []
+},
+{
+"id": "s-13-72a-201.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "(a) A supplier may share individually identifiable health information necessary to ensure the effective functionality of the mental health chatbot with another party with which the supplier has a contract related to such functionality.\n(b) When sharing information under Subsection (3)(a), the supplier and the other entity shall comply with all applicable privacy and security provisions of 45 C.F.R. Part 160 and 45 C.F.R. Part 164, Subparts A and E, as if the supplier were a covered entity and the other entity were a business associate, as such terms are defined in 45 C.F.R. 160.103.",
+"children": []
+},
+{
+"id": "s-13-72a-201.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Enacted by Chapter 269, 2025 General Session",
+"children": []
+}
+]
+},
+{
+"id": "s-13-72a-202",
+"type": "section",
+"num": "Utah Code § 13-72a-202",
+"heading": "Restrictions on advertising",
+"text": "",
+"children": [
+{
+"id": "s-13-72a-202.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "A supplier may not use a mental health chatbot to advertise a specific product or service to a Utah user in a conversation between the Utah user and the mental health chatbot unless the mental health chatbot:\n(a) clearly and conspicuously identifies the advertisement as an advertisement; and\n(b) clearly and conspicuously discloses to the Utah user any:\n(i) sponsorship;\n(ii) business affiliation; or\n(iii) agreement that the supplier has with a third party to promote, advertise, or recommend the product or service.",
+"children": []
+},
+{
+"id": "s-13-72a-202.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "A supplier of a mental health chatbot may not use a Utah user's input to:\n(a) determine whether to display an advertisement for a product or service to the Utah user, unless the advertisement is for the mental health chatbot itself;\n(b) determine a product, service, or category of product or service, to advertise to the Utah user; or\n(c) customize how an advertisement is presented to the Utah user.",
+"children": []
+},
+{
+"id": "s-13-72a-202.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "This section does not prohibit a mental health chatbot from recommending that a Utah user seek counseling, therapy, or other assistance from a licensed professional, including a specific licensed professional.",
+"children": []
+},
+{
+"id": "s-13-72a-202.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Enacted by Chapter 269, 2025 General Session",
+"children": []
+}
+]
+},
+{
+"id": "s-13-72a-203",
+"type": "section",
+"num": "Utah Code § 13-72a-203",
+"heading": "Disclosure requirements",
+"text": "",
+"children": [
+{
+"id": "s-13-72a-203.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "A supplier of a mental health chatbot shall cause the mental health chatbot to clearly and conspicuously disclose to a Utah user that the mental health chatbot is an artificial intelligence technology and not a human.",
+"children": []
+},
+{
+"id": "s-13-72a-203.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "The disclosure described in Subsection (1) shall be made:\n(a) before the Utah user may access the features of the mental health chatbot;\n(b) at the beginning of any interaction with the Utah user if the Utah user has not accessed the mental health chatbot within the previous seven days; and\n(c) any time a Utah user asks or otherwise prompts the mental health chatbot about whether artificial intelligence is being used.",
+"children": []
+},
+{
+"id": "s-13-72a-203.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Enacted by Chapter 269, 2025 General Session",
+"children": []
+}
+]
+},
+{
+"id": "s-13-72a-204",
+"type": "section",
+"num": "Utah Code § 13-72a-204",
+"heading": "Violations -- Enforcement authority",
+"text": "",
+"children": [
+{
+"id": "s-13-72a-204.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "The division shall administer and enforce the provisions of this chapter in accordance with Chapter 2, Division of Consumer Protection.",
+"children": []
+},
+{
+"id": "s-13-72a-204.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "In addition to the division's enforcement powers under Chapter 2, Division of Consumer Protection:\n(a) the division director may impose an administrative fine of up to $2,500 for each violation of this chapter; and\n(b) the division may bring an action in a court of competent jurisdiction to enforce a provision of this chapter.",
+"children": []
+},
+{
+"id": "s-13-72a-204.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "In a court action by the division to enforce a provision of this chapter, the court may:\n(a) declare that an act or practice violates a provision of this chapter;\n(b) issue an injunction for a violation of this part;\n(c) order disgorgement of money received in violation of this chapter;\n(d) order payment of disgorged money to an injured purchaser or consumer;\n(e) impose a fine of up to $2,500 for each violation of this chapter; or\n(f) award other relief that the court determines reasonable and necessary.",
+"children": []
+},
+{
+"id": "s-13-72a-204.4",
+"type": "paragraph",
+"num": "(4)",
+"heading": "",
+"text": "If a court awards judgment or injunctive relief to the division, the court shall award the division:\n(a) reasonable attorney fees;\n(b) court costs; and\n(c) investigative fees.",
+"children": []
+},
+{
+"id": "s-13-72a-204.5",
+"type": "paragraph",
+"num": "(5)",
+"heading": "",
+"text": "A court may impose a civil penalty of no more than $5,000 for each violation of an administrative or court order issued for a violation of this chapter.",
+"children": []
+},
+{
+"id": "s-13-72a-204.6",
+"type": "paragraph",
+"num": "(6)",
+"heading": "",
+"text": "A court may impose a civil penalty authorized under this section in a civil action brought by the division.",
+"children": []
+},
+{
+"id": "s-13-72a-204.7",
+"type": "paragraph",
+"num": "(7)",
+"heading": "",
+"text": "The division shall deposit all fines and civil penalties collected under this section into the Consumer Protection Education and Training Fund created in Section 13-2-109.",
+"children": []
+},
+{
+"id": "s-13-72a-204.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Amended by Chapter 95, 2026 General Session",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "part-13-72a-3",
+"type": "part",
+"num": "Part 3",
+"heading": "Severability",
+"text": "",
+"children": [
+{
+"id": "s-13-72a-301",
+"type": "section",
+"num": "Utah Code § 13-72a-301",
+"heading": "Severability",
+"text": "",
+"children": [
+{
+"id": "s-13-72a-301.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "If any provision of this chapter or the application of any provision of this chapter to any person or circumstance is held invalid by a final decision of a court of competent jurisdiction, the remainder of this chapter shall be given effect without the invalid provision or application.",
+"children": []
+},
+{
+"id": "s-13-72a-301.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "The provisions of this chapter are severable.",
+"children": []
+},
+{
+"id": "s-13-72a-301.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Enacted by Chapter 269, 2025 General Session",
+"children": []
+}
+]
+}
+]
+}
+]
+}
+]
+}
+}

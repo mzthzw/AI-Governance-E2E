@@ -1,0 +1,134 @@
+name: validate-knowledge-base
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"  # weekly: surfaces stale jurisdiction entries
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2 openpyxl==3.1.5 jsonschema==4.26.0
+      - name: Validate knowledge base (errors fail; staleness warns)
+        run: python scripts/validate_kb.py
+      - name: Smoke-test scanner on example agent
+        run: |
+          python scripts/ai_inventory.py examples/support-agent --format json > /tmp/scan.json
+          python - <<'EOF'
+          import json
+          r = json.load(open("/tmp/scan.json"))
+          tags = set(r["inferred_tags"])
+          need = {"uses-llm", "agentic", "tools", "code-execution", "outbound-communications", "rag", "personal-data", "credit"}
+          missing = need - tags
+          assert not missing, f"scanner regression: missing tags {missing}"
+          flags = {i["rule"] for i in r["signals"]["red_flag"]}
+          for f in ("rf.hide_ai", "rf.manipulation", "cap.shell_true", "rf.prompt_log", "model.unpinned"):
+              assert f in flags, f"scanner regression: missing red flag {f}"
+          print("scanner OK")
+          EOF
+      - name: Build the example review (verdict must stay BLOCKED)
+        run: |
+          python scripts/build_review.py examples/support-agent/assessment.json --out /tmp/build --name t --strict
+          python -c "import json; v=json.load(open('/tmp/build/t.data.json'))['meta']['verdict']; assert v=='blocked', v; print('verdict', v)"
+          grep -q 'AIGOV_BOOT' /tmp/build/t.html
+      - name: Agent entry point (start creates a workspace; status reports unfinished work)
+        run: |
+          ./aigov start examples/support-agent --out /tmp/ws
+          test -f /tmp/ws/assessment.json && test -f /tmp/ws/NEXT_STEPS.md
+          if ./aigov status /tmp/ws; then echo "status should fail on a fresh skeleton"; exit 1; fi
+      - name: Scoped scan only reads the scoped paths
+        run: |
+          python scripts/ai_inventory.py examples/support-agent --include agent.py --format json > /tmp/scoped.json
+          python -c "import json; r=json.load(open('/tmp/scoped.json')); assert r['files_scanned']==1, r['files_scanned']; print('scoped OK')"
+      - name: Update flow (settings, mark, attach, requests) on a throwaway copy
+        env:
+          AIGOV_ACTOR: ci
+        run: |
+          cp -r reviews/acme-lending-support-agent-example reviews/ci-check
+          rm -f reviews/ci-check/history.jsonl
+          ./aigov set ci-check --add-jurisdiction us-co --include agent.py --preview
+          ./aigov set ci-check --add-jurisdiction us-co --include agent.py --no-request
+          python -c "import json; d=json.load(open('reviews/ci-check/assessment.json')); assert 'us-co' in d['meta']['jurisdictions'] and d['meta']['scope']['include']==['agent.py']"
+          if ./aigov mark ci-check --control TRN-01 --status met --evidence "absence|agent.py|none"; then echo "met without positive evidence must fail"; exit 1; fi
+          ./aigov mark ci-check --control TRN-01 --status met --evidence "code|agent.py:20|disclosure" --summary "ci"
+          ./aigov attach ci-check examples/redteam-results/promptfoo-redteam-2026-12-01.json --name ci --kind red-team | tee /tmp/attach.txt
+          grep -q "CHECK TRN-01 is marked met" /tmp/attach.txt
+          ./aigov recheck ci-check --control AGT-04 --queue-only
+          RID=$(basename "$(ls reviews/ci-check/requests/R-*.json | head -1)" .json)
+          ./aigov inbox --take "$RID" | grep -q "Scope: look only here"
+          ./aigov inbox --done "$RID" --note ci
+          test "$(wc -l < reviews/ci-check/history.jsonl)" -ge 5
+          ./aigov ask ci-check --list > /tmp/ask.txt && grep -q "open question(s)" /tmp/ask.txt
+          if ./aigov ask ci-check --id owner; then echo "an answer is required"; exit 1; fi
+          ./aigov ask ci-check --id owner --answer "CI owner"
+          ./aigov ask ci-check --id tag:children --choice no --no-request
+          if ./aigov ask ci-check --id tag:children --choice no; then echo "an answered question must not be asked again"; exit 1; fi
+          python -c "import json; d=json.load(open('reviews/ci-check/assessment.json')); assert d['meta']['owner']=='CI owner' and {a['id'] for a in d['answers']}>={'owner','tag:children'}"
+          grep -q '"action": "answer"' reviews/ci-check/history.jsonl
+          rm -rf reviews/ci-check
+      - name: After launch (baseline, update only what changed, incidents, due) on a throwaway copy
+        env:
+          AIGOV_ACTOR: ci
+        run: |
+          mkdir -p /tmp/life && cp -r examples/support-agent/. /tmp/life/
+          cp -r reviews/acme-lending-support-agent-example reviews/ci-life
+          rm -rf reviews/ci-life/history.jsonl reviews/ci-life/baseline.json reviews/ci-life/requests reviews/ci-life/20*
+          ./aigov set ci-life --target /tmp/life --stage production --launched 2026-01-15 --review-every 180 --no-request
+          ./aigov publish ci-life > /dev/null
+          test -f reviews/ci-life/baseline.json
+          ./aigov update ci-life | grep -q "Nothing changed"
+          sed -i '23a\    client = __import__("openai").OpenAI()  # ci: new model call' /tmp/life/agent.py
+          ./aigov update ci-life --json > /tmp/up.json
+          python -c "import json; p=json.load(open('/tmp/up.json')); assert p['code']['files'] and p['recheck'], p['code']"
+          if ./aigov publish ci-life; then echo "publish must refuse unreviewed code changes"; exit 1; fi
+          ./aigov update ci-life --queue
+          RID=$(basename "$(ls reviews/ci-life/requests/R-*.json | head -1)" .json)
+          ./aigov inbox --take "$RID" | grep -q "What changed since the last review"
+          ./aigov inbox --done "$RID" --note ci
+          ./aigov update ci-life | grep -q "Nothing changed"
+          ./aigov incident ci-life --new --title "CI breach" --kind personal-data-breach --aware 2026-12-01T09:00 --flag high-risk-to-individuals | grep -q eu-gdpr-art33
+          if ./aigov incident ci-life I-001 --close --note fixed; then echo "close must refuse outstanding reports"; exit 1; fi
+          ./aigov incident ci-life I-001 --reported eu-gdpr-art33:authority --on 2026-12-02 --ref CI-1
+          ./aigov due ci-life --json > /dev/null
+          ./aigov diff ci-life > /dev/null
+          rm -rf reviews/ci-life
+      - name: The reviewed code base is read-only (a request fails if the target changes)
+        env:
+          AIGOV_ACTOR: ci
+        run: |
+          mkdir -p /tmp/target && cp examples/support-agent/agent.py /tmp/target/
+          ./aigov start /tmp/target -j eu --name ci-readonly > /dev/null
+          if ./aigov start /tmp/target --out /tmp/target/gov -j eu; then echo "--out inside the target must fail"; exit 1; fi
+          ./aigov recheck ci-readonly --control TRN-01 > /dev/null
+          RID=$(basename "$(ls reviews/ci-readonly/requests/R-*.json | head -1)" .json)
+          echo "# edited" >> /tmp/target/agent.py
+          if ./aigov inbox --done "$RID" --note ci; then echo "a request that changed the target must fail"; exit 1; fi
+          grep -q '"status": "failed"' "reviews/ci-readonly/requests/$RID.json"
+          rm -rf reviews/ci-readonly
+      - name: Local server refuses writes without the page token
+        run: |
+          ./aigov serve --port 8799 &
+          sleep 3
+          curl -sf http://127.0.0.1:8799/api/systems/acme-lending-support-agent-example > /dev/null
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"patch":{}}' http://127.0.0.1:8799/api/systems/acme-lending-support-agent-example/settings)
+          test "$code" = 403
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"id":"owner","text":"x"}' http://127.0.0.1:8799/api/systems/acme-lending-support-agent-example/answers)
+          test "$code" = 403
+          curl -sf http://127.0.0.1:8799/api/systems/acme-lending-support-agent-example/questions | python -c "import json,sys; assert 'questions' in json.load(sys.stdin)"
+          kill %1
+      - name: Registry is up to date
+        run: |
+          ./aigov registry
+          git diff --stat --exit-code -- reviews/README.md
+      - name: What is due across the registry (informational)
+        run: ./aigov due --no-code || true

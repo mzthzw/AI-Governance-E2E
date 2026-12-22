@@ -1,0 +1,63 @@
+# APAC English-language instruments (Australia, India). Same format as laws/manifest.yaml.
+#
+#   au-leg      Federal Register of Legislation (legislation.gov.au), latest registered
+#               compilation via the Register's API, Word (OOXML) download. CC BY 4.0.
+#               Keys: title_id, as_made (import the Act as made), schedule (one schedule only).
+#   in-gazette  PDFs published by MeitY (meity.gov.in): Gazette of India prints and MeitY's
+#               updated consolidated text. Keys: pdf_url, kind (act|rules), start, end,
+#               margin, footnotes, version, gazette, note.
+#
+# Not imported:
+#   India (DPDP Act 2023, DPDP Rules 2025, IT Rules 2021 as amended): the PDFs on meity.gov.in answer
+#   HTTP 403 (AkamaiGHost) to this importer's User-Agent ("AI-Gov law importer (+https://...)"), while
+#   serving other clients; that is a bot filter and is not worked around. indiacode.nic.in answered 403
+#   (and timed out earlier); egazette.gov.in fails TLS verification (incomplete certificate chain).
+#   The entries are kept below, commented out, with a working parser (scripts/law_sources/in_gazette.py,
+#   tested on the same PDFs); enable them once the publisher serves the importer.
+#   Singapore Personal Data Protection Act 2012: the official revised edition is published only on
+#   Singapore Statutes Online (sso.agc.gov.sg), which answered 403 (CloudFront) to this importer;
+#   the Government Gazette site (egazette.gov.sg) also answered 403 and PDPC does not host the Act
+#   text. Model AI Governance Frameworks are soft law and are not imported.
+#   China, South Korea, Japan, Vietnam: no official English text.
+
+instruments:
+  # ---------------------------------------------------------------- Australia
+  - {id: au-privacy-act-text, regime: au, source: au-leg, title_id: C2004A03712, form: act, title: "Privacy Act 1988 (Cth), incl. Australian Privacy Principles (Sch. 1) and statutory privacy tort (Sch. 2)"}
+  - {id: au-pola-2024-text, regime: au, source: au-leg, title_id: C2024A00128, as_made: true, form: act, title: "Privacy and Other Legislation Amendment Act 2024 (Cth), as made (incl. APP 1.7-1.9 automated decisions, from 10 Dec 2026)"}
+  - {id: au-acl-text, regime: au, source: au-leg, title_id: C2004A00109, schedule: "2", form: act, title: "Australian Consumer Law (Schedule 2 to the Competition and Consumer Act 2010 (Cth))"}
+  - {id: au-osa-text, regime: au, source: au-leg, title_id: C2021A00076, form: act, title: "Online Safety Act 2021 (Cth)"}
+#  # ---------------------------------------------------------------- India
+#  - id: in-dpdp-act-text
+#    regime: in
+#    source: in-gazette
+#    form: act
+#    title: "Digital Personal Data Protection Act, 2023 (No. 22 of 2023)"
+#    pdf_url: "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+#    kind: act
+#    margin: [112, 482]
+#    start: "^CHAPTER I$"
+#    end: "^————$|DR\\. REETA"
+#    version: "as enacted (Gazette of India, Extraordinary, Part II, Section 1, No. 25, 11 August 2023); not amended"
+#    gazette: "Gazette of India, Extraordinary, Part II, Sec. 1, No. 25, New Delhi, 11 August 2023 (Ministry of Law and Justice, Legislative Department)"
+#  - id: in-dpdp-rules-text
+#    regime: in
+#    source: in-gazette
+#    form: si
+#    title: "Digital Personal Data Protection Rules, 2025 (G.S.R. 846(E))"
+#    pdf_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+#    kind: rules
+#    start: "^G\\.S\\.R\\. 846\\(E\\)"
+#    end: "^\\[F\\. ?No\\."
+#    version: "as notified (G.S.R. 846(E), 13 November 2025); English text of the bilingual Gazette"
+#    gazette: "Gazette of India, Extraordinary, Part II, Sec. 3(i), No. 760, New Delhi, 13 November 2025 (MeitY notification G.S.R. 846(E))"
+#  - id: in-it-rules-text
+#    regime: in
+#    source: in-gazette
+#    form: si
+#    title: "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended)"
+#    pdf_url: "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf"
+#    kind: rules
+#    footnotes: true
+#    start: "^In exercise of the powers"
+#    version: "MeitY updated text 'as on 10.02.2026' (incl. G.S.R. 120(E) of 10 Feb 2026 on synthetically generated information and corrigenda G.S.R. 148(E) of 26 Feb 2026); not an official consolidation"
+#    note: "MeitY's updated (unofficial consolidated) text; the authoritative texts are G.S.R. 139(E) of 25 Feb 2021 and the amending notifications listed in the footnotes."

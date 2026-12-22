@@ -1,0 +1,79 @@
+# Triage of Directive (EU) 2024/2831 (Platform Work Directive), consolidated 11 Nov 2024.
+# Format: laws/README.md. A directive: duties bind digital labour platforms through national
+# transposing law, due by 2 Dec 2026 (Art. 29(1)); check each Member State's transposition
+# status. Chapter III (algorithmic management, Arts. 7-15) is the key part for AI: it covers
+# all persons performing platform work (incl. the self-employed) for Arts. 7-11, and platform
+# workers (employment relationship) for Arts. 12-14. Bound party: the digital labour platform
+# that uses the automated monitoring or decision-making systems, not the AI vendor as such.
+instrument: eu-pwd-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope, note: "Applies to digital labour platforms organising platform work in the EU, wherever established (para. 3)."}
+  art-2: {kind: definitions, note: "Digital labour platform, automated monitoring systems, automated decision-making systems (points h-i)."}
+  art-3: {kind: scope, note: "Workers engaged through intermediaries get the same protection."}
+
+  # ---------------------------------------------------------------- Chapter II
+  chap-ii: {kind: authorities}
+  art-5:
+    kind: classification
+    requires: [platform-work]
+    roles: [deployer, operator]
+    applies_from: 2026-12-02
+    decide: reviewer
+    controls: [GOV-02]
+    note: "Rebuttable presumption of employment where facts indicate direction and control; burden on the platform to rebut. Ongoing contracts: only from 2 Dec 2026 (para. 6). Via national transposition."
+  art-5.5: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter III: algorithmic management
+  chap-iii:
+    kind: obligation
+    requires: [platform-work]
+    roles: [deployer, operator]
+    applies_from: 2026-12-02
+    controls: [FAI-02, HOV-01, ADM-01]
+    provisions: [eu-adjacent/pwd]
+    note: "Via national transposition (due 2 Dec 2026)."
+  art-7:
+    kind: prohibition
+    requires: [platform-work]
+    roles: [deployer, operator]
+    applies_from: 2026-12-02
+    controls: [DAT-05, DAT-01, GOV-03]
+    provisions: [eu-adjacent/pwd]
+    note: "No processing of emotional state, private conversations, off-duty data, predictions of union activity, inferred sensitive traits, or biometric identification; from recruitment onwards."
+  art-8: {kind: obligation, requires: [platform-work], roles: [deployer, operator], applies_from: 2026-12-02, controls: [GOV-04], provisions: [eu-adjacent/pwd], note: "Automated monitoring/decision-making is high-risk processing: GDPR Art. 35 DPIA, seeking workers' views; share it with workers' representatives."}
+  art-9: {kind: obligation, requires: [platform-work], roles: [deployer, operator], applies_from: 2026-12-02, controls: [FAI-02, TRN-05, TRN-04], provisions: [eu-adjacent/pwd], note: "Written information on automated monitoring and decision systems to workers, representatives and candidates, before first working day and on changes."}
+  art-9.6: {kind: right, requires: [platform-work], roles: [deployer, operator], applies_from: 2026-12-02, controls: [ADM-02], provisions: [eu-adjacent/pwd], note: "Portability of work data incl. ratings and reviews."}
+  art-10: {kind: obligation, requires: [platform-work], roles: [deployer, operator], applies_from: 2026-12-02, controls: [HOV-01, FAI-01, MON-01], provisions: [eu-adjacent/pwd], note: "Human oversight and biennial impact evaluation with workers' representatives; decisions to restrict, suspend or terminate accounts must be taken by a human (para. 5)."}
+  art-11: {kind: right, requires: [platform-work], roles: [deployer, operator], applies_from: 2026-12-02, controls: [ADM-01, HOV-01], provisions: [eu-adjacent/pwd], note: "Explanation of automated decisions, contact person, written statement of reasons for adverse decisions, review within two weeks, rectification or compensation."}
+  art-11.4: {kind: scope}
+  art-11.5: {kind: scope, note: "Not for persons who are business users under Reg. 2019/1150."}
+  art-12: {kind: obligation, requires: [platform-work, employment], roles: [deployer, operator], applies_from: 2026-12-02, controls: [SAF-01, GOV-04, HOV-01], note: "Platform workers: evaluate safety and health risks of automated systems; no undue pressure (para. 3); reporting channels for violence and harassment."}
+  art-13: {kind: obligation, requires: [platform-work, employment], roles: [deployer, operator], applies_from: 2026-12-02, controls: [FAI-02], note: "Inform and consult workers' representatives on introducing or substantially changing automated systems."}
+  art-13.1: {kind: scope}
+  art-14: {kind: obligation, requires: [platform-work, employment], roles: [deployer, operator], applies_from: 2026-12-02, controls: [FAI-02], note: "Where there are no representatives, inform platform workers directly."}
+  art-15: {kind: obligation, requires: [platform-work], roles: [deployer, operator], applies_from: 2026-12-02, controls: [FAI-02], note: "Extends representatives' information rights to representatives of non-employee platform workers."}
+
+  # ---------------------------------------------------------------- Chapter IV
+  art-16: {kind: obligation, requires: [platform-work], roles: [deployer, operator], applies_from: 2026-12-02, decide: reviewer, controls: [GOV-01], note: "Declare platform workers' work to the competent authorities of the Member State where it is performed."}
+  art-17: {kind: obligation, requires: [platform-work], roles: [deployer, operator], applies_from: 2026-12-02, controls: [TRN-04, GOV-01], note: "Six-monthly information to authorities and representatives on numbers, terms and conditions, working time, intermediaries."}
+
+  # ---------------------------------------------------------------- Chapter V
+  chap-v: {kind: enforcement}
+  art-20: {kind: obligation, requires: [platform-work], roles: [deployer, operator], applies_from: 2026-12-02, controls: [FAI-02], note: "Private communication channels for persons performing platform work and their representatives, without monitoring by the platform."}
+  art-22: {kind: prohibition, requires: [platform-work], roles: [deployer, operator], applies_from: 2026-12-02, controls: [FAI-02], note: "No adverse treatment for complaints or proceedings to enforce Directive rights."}
+  art-23: {kind: prohibition, requires: [platform-work], roles: [deployer, operator], applies_from: 2026-12-02, controls: [FAI-02, HOV-01], note: "No dismissal or account deactivation for exercising Directive rights; reasons on request; burden of proof shifts (para. 3)."}
+  art-23.3: {kind: enforcement}
+  art-23.4: {kind: enforcement}
+  art-23.5: {kind: enforcement}
+
+  # ---------------------------------------------------------------- Chapter VI
+  chap-vi: {kind: final}
+  art-25: {kind: authorities}
+  art-26: {kind: scope}
+  art-27: {kind: authorities}
+  art-28: {kind: scope, note: "Member States may adopt more specific data-protection rules by law or collective agreement."}
+  art-29: {kind: final, note: "Transposition by 2 Dec 2026."}
+  art-30: {kind: authorities}

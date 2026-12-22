@@ -1,0 +1,19 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02022L2555-20221227",
+  "fetched_from": "https://publications.europa.eu/resource/celex/02022L2555-20221227",
+  "celex": "02022L2555-20221227",
+  "version": "consolidated 2022-12-27",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "id": "eu-nis2-text",
+  "regime": "eu-adjacent",
+  "title": "Directive (EU) 2022/2555 (NIS2)",
+  "retrieved": "2026-12-04T10:10:22+00:00",
+  "sha256": "f37e2670c72b82f28f910e9d395bbac71d1f9d14ddbcfd7d2fbe503527a9beb4",
+  "counts": {
+    "act": 1,
+    "chapter": 9,
+    "article": 46,
+    "paragraph": 189,
+    "annex": 3
+  }
+}

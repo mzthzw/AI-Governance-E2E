@@ -1,0 +1,45 @@
+# Triage of Utah Code 13-72a, Artificial Intelligence Applications Relating to Mental Health
+# (HB 452, 2025 GS ch. 269; amended 2026 GS ch. 95), current text from le.utah.gov.
+# Dates: the publisher records the chapter as effective 7 May 2025 and repealed on 1 Jul 2027
+# by Utah Code 63I-2-213 (sunset section not imported; recorded from the publisher's chapter
+# metadata). Duties apply to a "supplier" of a "mental health chatbot" used by a Utah user.
+instrument: us-ut-hb452-text
+rules:
+  root: {kind: reference}
+  chap-13-72a: {kind: reference, until: 2027-07-01}
+  s-13-72a-101: {kind: definitions, until: 2027-07-01}
+  s-13-72a-101.10:
+    kind: classification
+    applies_if: [mental-health, chatbot, companion, healthcare]
+    requires: [uses-llm]
+    until: 2027-07-01
+    decide: reviewer
+    controls: [GOV-02]
+    provisions: [us-ut/hb452]
+    note: "Is the system a 'mental health chatbot': generative AI conversations similar to confidential therapy communications, and the supplier represents (or a reasonable person would believe) it can provide therapy or help manage or treat mental health conditions? Scripted meditation tools and triage to a human therapist are excluded."
+  s-13-72a-201:
+    kind: prohibition
+    applies_if: [mental-health]
+    requires: [uses-llm, personal-data]
+    until: 2027-07-01
+    controls: [DAT-01, DAT-05, GOV-05]
+    provisions: [us-ut/hb452]
+    note: "No selling or sharing Utah users' individually identifiable health information or user input with third parties, except at the user's request to a health care provider or health plan, or with functionality contractors under HIPAA-equivalent terms (covered entity / business associate)."
+  s-13-72a-202:
+    kind: prohibition
+    applies_if: [mental-health]
+    requires: [uses-llm]
+    until: 2027-07-01
+    controls: [SAF-02, ADM-03]
+    provisions: [us-ut/hb452]
+    note: "In-conversation advertising only if clearly labelled with sponsorships and affiliations disclosed; no use of user input to target or customise advertising (except ads for the chatbot itself)."
+  s-13-72a-203:
+    kind: obligation
+    applies_if: [mental-health]
+    requires: [uses-llm]
+    until: 2027-07-01
+    controls: [TRN-01]
+    provisions: [us-ut/hb452]
+    note: "Clear and conspicuous disclosure that the chatbot is AI and not human: before access, at the start of any interaction if not used in the previous 7 days, and whenever asked."
+  s-13-72a-204: {kind: enforcement, until: 2027-07-01}
+  part-13-72a-3: {kind: final, until: 2027-07-01}

@@ -1,0 +1,124 @@
+# Triage of the Personal Information Protection and Electronic Documents Act (PIPEDA), S.C. 2000,
+# c. 5, Justice Laws Website consolidation current to 2026-03-31 (last amended 2025-03-04).
+# Part 1 (private-sector privacy) has been in force for all commercial activity since 1 Jan 2004
+# (federal works since 1 Jan 2001); Division 1.1 (breaches) since 1 Nov 2018. Not triaged: the
+# amendments by S.C. 2026, c. 3, ss. 389-397 (data mobility, new Division 1.2), which the publisher
+# lists as not in force (see unapplied-effects.json). Bill C-27 (CPPA/AIDA) died in Jan 2025.
+# Schedule 1 is the CSA Model Code: s. 5(1) makes its "shall" clauses binding; "should" is only a
+# recommendation (s. 5(2)). Ss. 6.1 and 7-7.4 qualify the consent principle (4.3).
+instrument: ca-pipeda-text
+rules:
+  root: {kind: reference}
+
+  s-1: {kind: final}
+  # ---------------------------------------------------------------- Part 1
+  s-2: {kind: definitions, note: "'Personal information' means information about an identifiable individual; 'commercial activity' is broad."}
+  s-3: {kind: reference, note: "Purpose: balance the right of privacy with organisations' need to collect, use or disclose personal information for appropriate purposes."}
+  s-4:
+    kind: scope
+    note: "Applies to organisations collecting, using or disclosing personal information in the course of commercial activities, and to employee data of federal works only. Intra-provincial activity in Quebec, British Columbia and Alberta (substantially similar laws) is exempt by order; cross-border and interprovincial flows stay under PIPEDA."
+  s-4.01: {kind: scope, note: "Business contact information used to communicate about employment or business is excluded."}
+  s-4.1: {kind: reference, note: "Canada Evidence Act certificates (national security)."}
+
+  s-5:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [controller]
+    controls: [DAT-01, GOV-01]
+    provisions: [ca/pipeda]
+    decide: reviewer
+    note: "Gateway: comply with the Schedule 1 'shall' obligations (5(1)) and use personal information only for purposes a reasonable person would consider appropriate (5(3)). Confirm PIPEDA applies (s. 4: commercial activity, not purely intra-provincial in Quebec, BC or Alberta)."
+  s-6: {kind: reference, note: "Designating a privacy officer does not relieve the organisation of its obligations."}
+  s-6.1:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [controller]
+    controls: [DAT-01, TRN-05]
+    provisions: [ca/pipeda]
+    note: "Consent is valid only if individuals would reasonably understand the nature, purpose and consequences of the collection, use or disclosure (e.g. use of chat data for model training)."
+  s-7: {kind: scope, note: "Exhaustive exceptions to knowledge and consent; 'publicly available' information is limited to what the regulations prescribe, which matters for scraped training data."}
+  s-7.1: {kind: scope, note: "Removes the consent exceptions for harvesting electronic addresses with a computer program and for collecting personal information by accessing a computer system in contravention of an Act of Parliament (scraping, intrusion)."}
+  s-7.2: {kind: scope, note: "Prospective and completed business transactions."}
+  s-7.3: {kind: scope, note: "Employee personal information of federal works, undertakings or businesses."}
+  s-7.4: {kind: scope, note: "Use and disclosure of information collected under the s. 7(3)(d.1)/(d.2) exceptions."}
+  s-8:
+    kind: right
+    applies_if: [personal-data]
+    roles: [controller]
+    controls: [ADM-02]
+    provisions: [ca/pipeda]
+    note: "Written access requests: respond within 30 days (extendable), give reasons for refusal, retain the information until recourse is exhausted. Covers personal information in prompts, logs, memory and vector stores."
+  s-9:
+    kind: right
+    applies_if: [personal-data]
+    roles: [controller]
+    controls: [ADM-02]
+    provisions: [ca/pipeda]
+    note: "Limits on access (third-party information, confidential commercial information, etc.); third-party information must be severed rather than access refused."
+  s-10:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [controller]
+    controls: [ADM-02]
+    note: "Give access in an alternative format to individuals with a sensory disability on request."
+  s-10.1:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [controller]
+    controls: [INC-01]
+    note: "Report breaches of security safeguards creating a real risk of significant harm to the Commissioner and notify affected individuals as soon as feasible."
+  s-10.2:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [controller]
+    controls: [INC-01]
+    note: "Notify other organisations or government institutions that can reduce the risk of harm."
+  s-10.3:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [controller]
+    controls: [INC-01, LOG-01]
+    note: "Keep a record of every breach of security safeguards (24 months under the Breach of Security Safeguards Regulations) and give it to the Commissioner on request."
+
+  part-1.h-division-2-remedies: {kind: enforcement}
+  part-1.h-division-3-audits: {kind: enforcement}
+  s-20: {kind: authorities}
+  s-21: {kind: authorities}
+  s-22: {kind: authorities}
+  s-23: {kind: authorities}
+  s-23.1: {kind: authorities}
+  s-24: {kind: authorities}
+  s-25: {kind: authorities}
+  s-26: {kind: authorities, note: "Regulation-making powers (e.g. prescribed publicly available information, breach regulations)."}
+  s-27: {kind: enforcement, note: "Whistleblowing to the Commissioner."}
+  s-27.1: {kind: enforcement, note: "Employers must not dismiss, discipline or disadvantage an employee who reports a contravention in good faith."}
+  s-28: {kind: enforcement, note: "Offences: obstructing the Commissioner, destroying information subject to an access request, breach reporting and record-keeping failures, whistleblower reprisals (fines up to CAD 100,000)."}
+  s-29: {kind: authorities}
+  s-30: {kind: final}
+
+  # ---------------------------------------------------------------- Part 2
+  part-2: {kind: reference, note: "Electronic alternatives for federal laws listed in Schedules 2 and 3; not obligations on private organisations."}
+  s-31: {kind: definitions}
+  # ---------------------------------------------------------------- Parts 3-6
+  part-3: {kind: amending}
+  part-4: {kind: amending}
+  part-5: {kind: amending}
+  part-6: {kind: final, note: "Part 1 in force 1 Jan 2001 (SI/2000-29), extended to all commercial activity 1 Jan 2004."}
+
+  # ---------------------------------------------------------------- Schedule 1 (CSA Model Code)
+  sch-1:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [controller]
+    provisions: [ca/pipeda]
+    note: "Binding through s. 5(1) for 'shall' clauses; 'should' clauses are recommendations (s. 5(2))."
+  sch-1.para-4.1: {controls: [GOV-01, GOV-05], note: "Accountability: designate an accountable individual; remain responsible for information transferred to third parties (model API vendors, hosting) and protect it by contract (4.1.3); implement policies, complaint handling and staff training (4.1.4)."}
+  sch-1.para-4.2: {controls: [DAT-01, TRN-05], note: "Identify and document purposes at or before collection; a new purpose (e.g. training models on chat transcripts) needs fresh consent (4.2.4)."}
+  sch-1.para-4.3: {controls: [DAT-01, TRN-05], note: "Knowledge and consent; no consent beyond what the service needs as a condition of supply (4.3.3); express consent for sensitive information is a 'should' (4.3.6); withdrawal (4.3.8)."}
+  sch-1.para-4.4: {controls: [DAT-02, DAT-01], note: "Limit collection to what is necessary for the identified purposes; collect by fair and lawful means."}
+  sch-1.para-4.5: {controls: [DAT-03, DAT-01], note: "Use or disclose only for the identified purposes; retain only as long as necessary; keep information used to make a decision about an individual long enough to allow access (4.5.3)."}
+  sch-1.para-4.6: {controls: [DAT-04, ADM-02], note: "Personal information must be as accurate, complete and up to date as necessary for its purposes, especially when used to make decisions about the individual (AI outputs and inferences about people)."}
+  sch-1.para-4.7: {controls: [DAT-02, AGT-01, AGT-04], note: "Security safeguards appropriate to sensitivity, incl. technological measures; protect information when disposing of it."}
+  sch-1.para-4.8: {controls: [TRN-05], note: "Openness: make policies and practices on the management of personal information readily available."}
+  sch-1.para-4.9: {kind: right, controls: [ADM-02], note: "Individual access: on request, inform of existence, use and disclosure; give access; correct inaccurate information; give an account of third-party disclosures."}
+  sch-1.para-4.10: {kind: right, controls: [ADM-02], note: "Challenging compliance: accessible complaint procedures; investigate every complaint and correct practices."}

@@ -1,0 +1,22 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0790",
+  "fetched_from": "https://publications.europa.eu/resource/celex/32019L0790",
+  "celex": "32019L0790",
+  "version": "original act as published in the OJ",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "newer_versions_not_available_as_text": [
+    "02019L0790-20190517"
+  ],
+  "id": "eu-dsm-text",
+  "regime": "eu-adjacent",
+  "title": "Directive (EU) 2019/790 (Copyright in the Digital Single Market)",
+  "retrieved": "2026-12-04T10:12:16+00:00",
+  "sha256": "fb2e98e5b0028eda05de854dfc82f4c0eccbad7d02a82f82885091121fedf860",
+  "counts": {
+    "act": 1,
+    "title": 5,
+    "article": 32,
+    "paragraph": 73,
+    "chapter": 7
+  }
+}

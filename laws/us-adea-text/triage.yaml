@@ -1,0 +1,56 @@
+# Triage of the Age Discrimination in Employment Act of 1967, 29 U.S.C. 621–634 (US Code
+# release point 119-149, OLRC). Format: laws/README.md. In force. Protects individuals aged 40
+# and over (s. 631(a)); binds employers with 20 or more employees, employment agencies and
+# labour organisations (s. 630). Disparate impact claims are available but subject to the
+# "reasonable factors other than age" defence (s. 623(f)(1); Smith v. City of Jackson, 2005).
+# AI screening that uses graduation dates, years of experience caps or similar proxies, or
+# job ads targeted away from older workers, is the main AI exposure.
+instrument: us-adea-text
+rules:
+  root: {kind: reference}
+
+  s-621: {kind: reference}
+  s-622: {kind: authorities}
+  s-623:
+    kind: prohibition
+    applies_if: [employment, recruitment]
+    controls: [FAI-01, DAT-04]
+    provisions: [us-federal/title-vii]
+    note: "No discrimination because of age (40+) in hiring, discharge, compensation or classification by employers (a), employment agencies (b) or unions (c); no retaliation (d); no age preferences in job notices or ads, incl. AI-targeted ads (e)."
+  s-623.f: {kind: scope, note: "Defences: bona fide occupational qualification, reasonable factors other than age, bona fide seniority systems and benefit plans."}
+  s-623.g: {kind: reference, note: "Repealed."}
+  s-623.h: {kind: scope}
+  s-623.i: {kind: reference, note: "Pension benefit accrual rules."}
+  s-623.j: {kind: scope}
+  s-623.k: {kind: scope}
+  s-623.l: {kind: scope}
+  s-623.m: {kind: scope}
+  s-624: {kind: authorities}
+  s-625: {kind: authorities}
+  s-626: {kind: enforcement}
+  s-626.f: {kind: obligation, requires: [employment], decide: reviewer, controls: [TRN-04], note: "Waivers of ADEA rights (e.g. in separation agreements) must be knowing and voluntary: written, plain language, 21/45 days to consider, 7 days to revoke."}
+  s-627: {kind: obligation, requires: [employment], controls: [FAI-02], note: "Post the EEOC notice."}
+  s-628: {kind: authorities}
+  s-629: {kind: enforcement}
+  s-630: {kind: definitions}
+  s-630.b:
+    kind: classification
+    applies_if: [employment, recruitment]
+    decide: reviewer
+    controls: [GOV-02]
+    provisions: [us-federal/title-vii]
+    note: "Covered employer: 20 or more employees; employment agencies (s. 630(c)) covered regardless of size."
+  s-631: {kind: scope, note: "Protected class: individuals at least 40 years of age."}
+  s-632: {kind: reference, note: "Omitted."}
+  s-633: {kind: scope}
+  s-633a:
+    kind: prohibition
+    applies_if: [employment, recruitment]
+    requires: [public-sector]
+    controls: [FAI-01]
+    note: "Federal employment: personnel actions free from age discrimination."
+  s-633a.b: {kind: authorities}
+  s-633a.c: {kind: enforcement}
+  s-633a.d: {kind: enforcement}
+  s-633a.g: {kind: authorities}
+  s-634: {kind: final}

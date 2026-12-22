@@ -1,0 +1,197 @@
+# Triage of Directive 2011/83/EU (Consumer Rights Directive), consolidated text of 27 Sep 2026.
+# Includes Directive (EU) 2019/2161, Directive (EU) 2023/2673 (distance financial services,
+# Chapter IIIa, withdrawal function Art. 11a; applies from 19 Jun 2026) and Directive (EU) 2024/825
+# (green transition; harmonised notice/label, applies from 27 Sep 2026).
+# Binds traders contracting with consumers, via national transposition. Format: laws/README.md.
+instrument: eu-crd-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope}
+  art-2: {kind: definitions}
+  art-3: {kind: scope, note: "Para. 1a: also covers digital content/services paid for with personal data. Para. 1b: only listed articles apply to distance financial services."}
+  art-4: {kind: authorities, note: "Maximum harmonisation."}
+
+  # ---------------------------------------------------------------- Chapter II
+  art-5:
+    kind: obligation
+    applies_if: [consumer-facing]
+    controls: [SAF-02]
+    decide: reviewer
+    note: "Pre-contract information for on-premises contracts. Rarely relevant to online AI services."
+  art-5.3: {kind: authorities}
+  art-5.4: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter III
+  art-6:
+    kind: obligation
+    applies_if: [consumer-facing]
+    controls: [SAF-02, TRN-04]
+    decide: reviewer
+    note: "Pre-contract information for distance contracts, including where an AI agent or chatbot concludes the sale. Point (ea): disclose that the price was personalised by automated decision-making (tag pricing)."
+  art-6.3: {kind: scope}
+  art-6.4: {kind: reference, note: "Model withdrawal instructions (Annex I(A)) satisfy points (h)-(j)."}
+  art-6.6: {kind: enforcement}
+  art-6.7: {kind: authorities}
+  art-6.8: {kind: scope}
+  art-6.9: {kind: enforcement, note: "Burden of proof on the trader."}
+  art-6a:
+    kind: obligation
+    requires: [consumer-facing, online-platform]
+    controls: [TRN-04, SAF-02]
+    decide: reviewer
+    note: "Online marketplace providers only: ranking parameters, trader status of the seller, split of obligations."
+  art-6a.2: {kind: authorities}
+  art-7:
+    kind: obligation
+    applies_if: [consumer-facing]
+    controls: [SAF-02]
+    decide: reviewer
+    note: "Off-premises contracts only."
+  art-7.5: {kind: authorities}
+  art-8:
+    kind: obligation
+    applies_if: [consumer-facing]
+    controls: [SAF-02]
+    decide: reviewer
+    note: "Distance-contract formalities: key information directly before ordering, 'order with obligation to pay' button (para. 2), confirmation on a durable medium (para. 7)."
+  art-8.5:
+    kind: obligation
+    requires: [consumer-facing, telephone-outreach]
+    controls: [TRN-01, SAF-02]
+    decide: reviewer
+    note: "Trader-initiated calls (incl. AI voice agents) must disclose the trader's identity and commercial purpose at the start. Decide whether the calls are made with a view to concluding a distance contract."
+  art-8.6: {kind: authorities}
+  art-8.9: {kind: scope}
+  art-8.10: {kind: authorities}
+  art-9:
+    kind: right
+    applies_if: [consumer-facing]
+    controls: [SAF-02]
+    decide: reviewer
+    note: "14-day right of withdrawal from distance and off-premises contracts, subject to Art. 16 exceptions."
+  art-9.1a: {kind: authorities}
+  art-9.3: {kind: authorities}
+  art-10: {kind: enforcement, note: "Withdrawal period extends up to 12 months if the trader omitted withdrawal information."}
+  art-11: {kind: right, applies_if: [consumer-facing], controls: [SAF-02], decide: reviewer, note: "Any unequivocal statement suffices; if offered online, acknowledge receipt on a durable medium (para. 3)."}
+  art-11.4: {kind: reference}
+  art-11a:
+    kind: obligation
+    applies_if: [consumer-facing]
+    applies_from: 2026-06-19
+    controls: [SAF-02]
+    decide: reviewer
+    note: "Distance contracts concluded via an online interface (incl. chat or agent interfaces): a continuously available 'withdraw from contract here' function and acknowledgement. From 19 Jun 2026 (Dir. 2023/2673), via national transposition."
+  art-12: {kind: reference, note: "Effects of withdrawal."}
+  art-13:
+    kind: obligation
+    applies_if: [consumer-facing]
+    controls: [SAF-02]
+    decide: reviewer
+    note: "Reimburse within 14 days of withdrawal."
+  art-13.4: {kind: obligation, applies_if: [personal-data], controls: [DAT-01, DAT-03], decide: reviewer, note: "On withdrawal, consumer personal data are handled under the GDPR."}
+  art-13.5:
+    kind: obligation
+    requires: [consumer-facing]
+    applies_if: [digital-product, trains-models, memory]
+    controls: [DAT-01, DAT-03]
+    decide: reviewer
+    note: "After withdrawal, stop using non-personal content the consumer provided or created in the digital service (e.g. for training or memory), subject to points (a)-(d)."
+  art-13.6: {kind: right, requires: [consumer-facing], applies_if: [digital-product], controls: [ADM-02], decide: reviewer, note: "Return consumer-created content on request."}
+  art-13.7: {kind: right, requires: [consumer-facing], applies_if: [digital-product], controls: [ADM-02], decide: reviewer, note: "Retrieval free of charge in a machine-readable format."}
+  art-13.8: {kind: reference}
+  art-14: {kind: reference, note: "Obligations of the consumer."}
+  art-15: {kind: reference, note: "Withdrawal ends ancillary contracts automatically."}
+  art-15.2: {kind: authorities}
+  art-16: {kind: scope, note: "Exceptions to the right of withdrawal, incl. digital content once supply began with express consent and acknowledgement (point m)."}
+
+  # ---------------------------------------------------------------- Chapter IIIa (from 19 Jun 2026)
+  chap-iiia:
+    kind: obligation
+    requires: [consumer-facing]
+    applies_if: [financial-services, credit, insurance]
+    applies_from: 2026-06-19
+    decide: reviewer
+    note: "Distance contracts for consumer financial services (Dir. 2023/2673, via national transposition). Sector-specific EU rules prevail where they exist."
+  art-16a: {kind: obligation, requires: [consumer-facing], applies_if: [financial-services, credit, insurance], applies_from: 2026-06-19, controls: [SAF-02, TRN-04], decide: reviewer, note: "Pre-contract information on a durable medium, in good time."}
+  art-16a.2: {kind: authorities}
+  art-16a.3: {kind: obligation, requires: [consumer-facing], applies_if: [financial-services, credit, insurance], applies_from: 2026-06-19, controls: [TRN-01, SAF-02], decide: reviewer, note: "Voice calls: identity and commercial purpose explicit at the start (relevant to AI voice agents)."}
+  art-16a.8: {kind: enforcement}
+  art-16a.9: {kind: authorities}
+  art-16a.10: {kind: scope}
+  art-16b: {kind: right, requires: [consumer-facing], applies_if: [financial-services, credit, insurance], applies_from: 2026-06-19, controls: [SAF-02], decide: reviewer, note: "14-day (30 for life/pension) withdrawal from distance financial-services contracts."}
+  art-16b.5: {kind: scope}
+  art-16b.6: {kind: scope}
+  art-16b.7: {kind: authorities}
+  art-16c: {kind: obligation, requires: [consumer-facing], applies_if: [financial-services, credit, insurance], applies_from: 2026-06-19, controls: [SAF-02], decide: reviewer}
+  art-16c.2: {kind: authorities}
+  art-16d: {kind: obligation, requires: [consumer-facing], applies_if: [financial-services, credit, insurance], applies_from: 2026-06-19, controls: [TRN-04, SAF-03], decide: reviewer, note: "Adequate explanations so the consumer can judge whether the contract fits their needs (may be given by a chatbot)."}
+  art-16d.2: {kind: authorities}
+  art-16d.3:
+    kind: right
+    requires: [consumer-facing]
+    applies_if: [financial-services, credit, insurance]
+    applies_from: 2026-06-19
+    controls: [HOV-01, ADM-01]
+    decide: reviewer
+    note: "Where the trader uses online tools (e.g. chatbots, robo-advice), the consumer can request and obtain human intervention pre-contract, and in justified cases after."
+  art-16d.4: {kind: enforcement}
+  art-16d.5: {kind: scope}
+  art-16e:
+    kind: prohibition
+    requires: [consumer-facing]
+    applies_if: [financial-services, credit, insurance]
+    applies_from: 2026-06-19
+    controls: [SAF-02]
+    decide: reviewer
+    note: "No deceptive or manipulative online interfaces for distance financial services (undue prominence, repeated prompts, harder cancellation than sign-up)."
+  art-16e.2: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter IV
+  art-17: {kind: scope}
+  art-18: {kind: obligation, applies_if: [consumer-facing], controls: [SAF-02], decide: reviewer, note: "Delivery of goods within 30 days unless agreed otherwise. Sales of goods only."}
+  art-18.4: {kind: reference}
+  art-19: {kind: prohibition, applies_if: [consumer-facing], controls: [SAF-02], decide: reviewer, note: "No payment-means fees above the trader's cost."}
+  art-20: {kind: reference, note: "Passing of risk."}
+  art-21: {kind: obligation, applies_if: [consumer-facing], controls: [SAF-02], decide: reviewer, note: "Customer-contact telephone lines at no more than the basic rate."}
+  art-22:
+    kind: obligation
+    applies_if: [consumer-facing]
+    controls: [SAF-02]
+    decide: reviewer
+    note: "Express consent to any extra payment; no default options (pre-ticked boxes), including add-ons proposed by an AI agent."
+
+  # ---------------------------------------------------------------- Chapter V
+  art-22a:
+    kind: obligation
+    applies_if: [consumer-facing]
+    applies_from: 2026-09-27
+    controls: [SAF-02]
+    decide: reviewer
+    note: "Use the harmonised legal-guarantee notice and durability label (sales of goods). From 27 Sep 2026 (Dir. 2024/825), via national transposition."
+  art-22a.2: {kind: authorities}
+  art-22a.3: {kind: authorities}
+  art-22a.4: {kind: authorities}
+  art-22a.5: {kind: authorities}
+  art-22a.6: {kind: authorities}
+  art-23: {kind: enforcement}
+  art-24: {kind: enforcement}
+  art-25: {kind: enforcement, note: "Rights cannot be waived; terms restricting them are not binding."}
+  art-26: {kind: authorities}
+  art-27: {kind: reference, note: "Consumer owes nothing for unsolicited supply (ban is in UCPD Annex I point 29)."}
+  art-27a: {kind: authorities}
+  art-28: {kind: final}
+  art-29: {kind: authorities}
+  art-30: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter VI
+  art-31: {kind: final}
+  art-32: {kind: amending}
+  art-33: {kind: amending}
+  art-34: {kind: final}
+  art-35: {kind: final}
+
+  # ---------------------------------------------------------------- Annexes
+  annex-i: {kind: reference, note: "Model withdrawal instructions and form (Art. 6(4), 11(1))."}
+  annex-ii: {kind: reference, note: "Correlation table."}

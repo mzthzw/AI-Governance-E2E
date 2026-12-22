@@ -1,0 +1,21 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2854",
+  "fetched_from": "https://publications.europa.eu/resource/celex/32023R2854",
+  "celex": "32023R2854",
+  "version": "original act as published in the OJ",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "newer_versions_not_available_as_text": [
+    "02023R2854-20231222"
+  ],
+  "id": "eu-data-act-text",
+  "regime": "eu-adjacent",
+  "title": "Regulation (EU) 2023/2854 (Data Act)",
+  "retrieved": "2026-12-04T10:12:14+00:00",
+  "sha256": "1085b7fa3011970b65b1e4d56205202dceb37f72cd22336aa0c78af35ceaea66",
+  "counts": {
+    "act": 1,
+    "chapter": 11,
+    "article": 50,
+    "paragraph": 223
+  }
+}

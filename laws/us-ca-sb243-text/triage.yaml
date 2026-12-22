@@ -1,0 +1,58 @@
+# Triage of California SB 243 (Stats. 2025, ch. 677), companion chatbots, chaptered text approved
+# 13 Oct 2025 (Bus. & Prof. Code 22601-22606). No effective-date clause: in force 1 Jan 2026 under
+# the default rule for non-urgency statutes (Cal. Const. art. IV, sec. 8(c)); the annual report
+# to the Office of Suicide Prevention starts 1 Jul 2027 (22603(a), from the text).
+# Scope: "operator" = person who makes a companion chatbot platform available to a user in
+# California. "Companion chatbot" excludes customer-service, business-operations, productivity,
+# research and technical-assistance bots, limited video-game bots and stand-alone voice
+# assistants (22601(b)(2)); whether a general chatbot meets the definition is for the reviewer
+# on the definitions section, and the duties are conditioned on the companion tag.
+instrument: us-ca-sb243-text
+rules:
+  root: {kind: reference}
+  bill-s1: {kind: reference}
+  s-bpc-22601:
+    kind: classification
+    applies_if: [companion, chatbot]
+    applies_from: 2026-01-01
+    decide: reviewer
+    controls: [GOV-02]
+    provisions: [us-ca/sb243]
+    note: "Is the system a 'companion chatbot' (adaptive, human-like responses meeting social needs, sustaining a relationship across interactions) offered to users in California, and not within the (b)(2) exclusions (customer service, productivity, technical assistance, game, voice assistant)? If yes, tag the profile 'companion'."
+  s-bpc-22602:
+    kind: obligation
+    applies_if: [companion]
+    roles: [operator, provider, deployer]
+    applies_from: 2026-01-01
+    controls: [TRN-01, SAF-01]
+    provisions: [us-ca/sb243]
+    note: "Clear notice that the chatbot is AI and not human where a reasonable person could be misled (a); crisis-referral protocol against suicidal ideation and self-harm content, published on the website (b)."
+  s-bpc-22602.c:
+    kind: obligation
+    applies_if: [companion]
+    requires: [children]
+    roles: [operator, provider, deployer]
+    applies_from: 2026-01-01
+    controls: [TRN-01, SAF-01, DAT-05]
+    provisions: [us-ca/sb243]
+    note: "Users the operator knows are minors: AI disclosure, default break reminder at least every 3 hours, reasonable measures against sexually explicit visual material or prompting sexual conduct."
+  s-bpc-22603:
+    kind: obligation
+    applies_if: [companion]
+    roles: [operator, provider, deployer]
+    applies_from: 2027-07-01
+    controls: [INC-01, SAF-01, MON-01]
+    provisions: [us-ca/sb243]
+    note: "Annual report to the Office of Suicide Prevention from 1 Jul 2027 (crisis referrals issued, detection and response protocols, prohibition protocols); no user identifiers; evidence-based measurement of suicidal ideation (d)."
+  s-bpc-22603.c: {kind: authorities}
+  s-bpc-22604:
+    kind: obligation
+    applies_if: [companion]
+    roles: [operator, provider, deployer]
+    applies_from: 2026-01-01
+    controls: [TRN-04, SAF-01]
+    provisions: [us-ca/sb243]
+    note: "Disclose on the app, browser or other access format that companion chatbots may not be suitable for some minors."
+  s-bpc-22605: {kind: enforcement, note: "Private right of action: injunction, greater of actual damages or $1,000 per violation, attorney's fees."}
+  s-bpc-22606: {kind: scope}
+  bill-s2: {kind: final}

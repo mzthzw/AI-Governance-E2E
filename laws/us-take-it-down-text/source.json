@@ -1,0 +1,17 @@
+{
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ12",
+  "fetched_from": "https://www.govinfo.gov/content/pkg/PLAW-119publ12/uslm/PLAW-119publ12.xml",
+  "version": "as enacted (Public Law 119–12, 139 Stat. 55; approved 2025-05-19); later amendments not applied",
+  "licence": "Public domain (17 U.S.C. 105): a work of the US Government, published by the US Government Publishing Office on govinfo. The enrolled public law as published in the Statutes at Large is legal evidence of the law.",
+  "format": "USLM XML (GPO); marginal notes and page markers omitted",
+  "id": "us-take-it-down-text",
+  "regime": "us-federal",
+  "title": "TAKE IT DOWN Act (Pub. L. 119-12)",
+  "retrieved": "2026-12-04T11:04:03+00:00",
+  "sha256": "d26c433f169751fb46c6932136039d2eef45ee7e8d3a46bb04909787d0c54037",
+  "counts": {
+    "act": 1,
+    "section": 5,
+    "paragraph": 8
+  }
+}

@@ -1,0 +1,287 @@
+# Triage of the Online Safety Act 2023 (c. 50), revised text as published on legislation.gov.uk
+# (publisher update 2026-11-24; 20 unapplied effects, incl. repeal of s. 184 by ukpga/2026/20).
+# Format: laws/README.md. Commencement: s. 240 (most of the Act by regulations). Dates below follow
+# the commencement regulations and OFCOM's published timetable: illegal content duties from 17 Mar 2025,
+# Part 5 from 17 Jan 2025, children's safety duties from 25 Jul 2025; OFCOM's s. 95 register of
+# categorised services was published 10 Jul 2026. Verify dates for any service before relying on them.
+# Roles: the OSA "provider" is whoever controls the service (s. 226), so a deployer running a chatbot
+# for the public can be the provider; roles below are [provider, deployer, operator].
+instrument: uk-osa-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Parts 1-2
+  part-1: {kind: reference}
+  part-2: {kind: scope}
+  s-3:
+    kind: classification
+    applies_if: [user-to-user-service, search-service, chatbot, generates-media, generates-text-public]
+    controls: [GOV-02]
+    provisions: [uk/osa]
+    decide: reviewer
+    note: "Decide if the service is user-to-user (users can share content another user may encounter) or a search service; genAI chatbots with sharing or web search can fall in scope."
+  s-4:
+    kind: classification
+    applies_if: [user-to-user-service, search-service, chatbot, generates-media]
+    controls: [GOV-02]
+    provisions: [uk/osa]
+    decide: reviewer
+    note: "Regulated if it has UK links (significant UK users, UK target market, or material risk of significant harm) and is not exempt under Schedules 1-2."
+  s-5: {kind: scope}
+
+  # ---------------------------------------------------------------- Part 3: duties of care
+  part-3: {kind: scope}
+  part-3.chap-1: {kind: reference}
+  s-7: {kind: scope, note: "Which duties bind which user-to-user providers: all (s.7(2)), likely accessed by children (s.7(4)), Category 1 (s.7(5)), combined services (s.7(6))."}
+  s-8: {kind: scope}
+  s-9:
+    kind: obligation
+    applies_if: [user-to-user-service]
+    roles: [provider, deployer, operator]
+    applies_from: 2025-03-16
+    controls: [GOV-04, SAF-01, MON-01]
+    provisions: [uk/osa]
+    note: "Suitable and sufficient illegal content risk assessment, kept up to date and redone before significant changes; first deadline set by Schedule 3."
+  s-10:
+    kind: obligation
+    applies_if: [user-to-user-service]
+    roles: [provider, deployer, operator]
+    applies_from: 2025-03-17
+    controls: [SAF-01, INC-01, TRN-04]
+    provisions: [uk/osa]
+    note: "Proportionate measures against priority illegal content, swift takedown, terms of service. s.10(3A) 48-hour intimate image takedown: verify commencement. s.10(9) is Category 1 only."
+  s-11:
+    kind: obligation
+    requires: [children]
+    applies_if: [user-to-user-service]
+    roles: [provider, deployer, operator]
+    applies_from: 2025-07-24
+    controls: [GOV-04, SAF-01, DAT-05]
+    provisions: [uk/osa]
+    note: "Only if the service is likely to be accessed by children (s.37, via the children's access assessment)."
+  s-12:
+    kind: obligation
+    requires: [children]
+    applies_if: [user-to-user-service]
+    roles: [provider, deployer, operator]
+    applies_from: 2025-07-25
+    controls: [SAF-01, DAT-05]
+    provisions: [uk/osa, uk/aadc]
+    note: "Highly effective age verification/estimation required for primary priority content unless prohibited for all users (s.12(4)-(6)). s.12(14) is Category 1 only."
+  s-13: {kind: definitions}
+  part-3.chap-2.h-category-1-services:
+    kind: obligation
+    applies_if: [user-to-user-service]
+    roles: [provider, deployer, operator]
+    decide: reviewer
+    controls: [SAF-01, TRN-04]
+    note: "Category 1 services only (on OFCOM's s.95 register, published 10 Jul 2026). Several duties depend on OFCOM codes; verify commencement."
+  s-14: {kind: obligation, applies_if: [user-to-user-service], roles: [provider, deployer, operator], decide: reviewer, controls: [GOV-04, SAF-01], note: "Category 1 only: user empowerment assessment."}
+  s-15: {kind: obligation, applies_if: [user-to-user-service], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, ADM-03], note: "Category 1 only: adult user empowerment features and controls over non-verified users."}
+  s-16: {kind: definitions}
+  s-17: {kind: obligation, applies_if: [user-to-user-service], roles: [provider, deployer, operator], decide: reviewer, controls: [TRN-04], note: "Category 1 only: content of democratic importance."}
+  s-18: {kind: obligation, applies_if: [user-to-user-service], roles: [provider, deployer, operator], decide: reviewer, controls: [TRN-04], note: "Category 1 only: news publisher content."}
+  s-19: {kind: obligation, applies_if: [user-to-user-service], roles: [provider, deployer, operator], decide: reviewer, controls: [TRN-04], note: "Category 1 only: journalistic content."}
+  s-20:
+    kind: obligation
+    applies_if: [user-to-user-service]
+    roles: [provider, deployer, operator]
+    applies_from: 2025-03-17
+    controls: [SAF-01, INC-01]
+    provisions: [uk/osa]
+    note: "Easy reporting of illegal content and (where children can access) content harmful to children."
+  s-20a: {kind: obligation, applies_if: [user-to-user-service], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, INC-01], note: "Intimate image content reports (inserted 2026); verify commencement."}
+  s-21:
+    kind: obligation
+    applies_if: [user-to-user-service]
+    roles: [provider, deployer, operator]
+    applies_from: 2025-03-17
+    controls: [ADM-01, SAF-01]
+    note: "Complaints procedure, easy to use including by children; expedited procedure in s.21(2A) for intimate image reports (verify commencement)."
+  s-22:
+    kind: obligation
+    applies_if: [user-to-user-service]
+    roles: [provider, deployer, operator]
+    applies_from: 2025-03-17
+    controls: [DAT-01, GOV-04]
+    note: "Particular regard to freedom of expression and privacy (s.22(2)-(3)); impact assessments and publication (s.22(4)-(7)) are Category 1 only."
+  s-23:
+    kind: obligation
+    applies_if: [user-to-user-service]
+    roles: [provider, deployer, operator]
+    applies_from: 2025-03-17
+    controls: [GOV-01, LOG-01]
+    note: "Written records of risk assessments and measures, regular compliance review; s.23(9)-(10) supply to OFCOM is Category 1 only."
+
+  # ---------------------------------------------------------------- Part 3 Chapter 3: search services
+  s-24: {kind: scope, note: "Which duties bind which search providers; s.24(5) Category 2A."}
+  s-25: {kind: scope}
+  s-26: {kind: obligation, applies_if: [search-service], roles: [provider, deployer, operator], applies_from: 2025-03-16, controls: [GOV-04, SAF-01, MON-01], provisions: [uk/osa], note: "Illegal content risk assessment for search content (includes AI-generated search results)."}
+  s-27: {kind: obligation, applies_if: [search-service], roles: [provider, deployer, operator], applies_from: 2025-03-17, controls: [SAF-01, TRN-04], provisions: [uk/osa], note: "Minimise risk of encountering illegal search content; s.27(9) is Category 2A only."}
+  s-28: {kind: obligation, requires: [children], applies_if: [search-service], roles: [provider, deployer, operator], applies_from: 2025-07-24, controls: [GOV-04, SAF-01, DAT-05], provisions: [uk/osa], note: "Only if likely to be accessed by children (s.37)."}
+  s-29: {kind: obligation, requires: [children], applies_if: [search-service], roles: [provider, deployer, operator], applies_from: 2025-07-25, controls: [SAF-01, DAT-05], provisions: [uk/osa], note: "s.29(9) is Category 2A only."}
+  s-30: {kind: definitions}
+  s-31: {kind: obligation, applies_if: [search-service], roles: [provider, deployer, operator], applies_from: 2025-03-17, controls: [SAF-01, INC-01]}
+  s-31a: {kind: obligation, applies_if: [search-service], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, INC-01], note: "Intimate image content reports (inserted 2026); verify commencement."}
+  s-32: {kind: obligation, applies_if: [search-service], roles: [provider, deployer, operator], applies_from: 2025-03-17, controls: [ADM-01, SAF-01]}
+  s-33: {kind: obligation, applies_if: [search-service], roles: [provider, deployer, operator], applies_from: 2025-03-17, controls: [DAT-01]}
+  s-34: {kind: obligation, applies_if: [search-service], roles: [provider, deployer, operator], applies_from: 2025-03-17, controls: [GOV-01, LOG-01], note: "s.34(9) is Category 2A only."}
+
+  # ---------------------------------------------------------------- Part 3 Chapter 4: children's access
+  s-35: {kind: definitions, note: "May only conclude children cannot access if highly effective age assurance is used (s.35(2))."}
+  s-36:
+    kind: obligation
+    applies_if: [user-to-user-service, search-service]
+    roles: [provider, deployer, operator]
+    applies_from: 2025-04-16
+    controls: [GOV-02, DAT-05]
+    provisions: [uk/osa]
+    note: "Every Part 3 service must do a children's access assessment, repeat yearly and before significant changes, and keep a written record."
+  s-37:
+    kind: classification
+    applies_if: [user-to-user-service, search-service]
+    controls: [GOV-02]
+    decide: reviewer
+    note: "Likely to be accessed by children if the child user condition is met (or no assessment done); decides whether ss.11-12/28-29 apply."
+
+  # ---------------------------------------------------------------- Part 3 Chapter 5: fraudulent advertising
+  s-38: {kind: obligation, applies_if: [user-to-user-service], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, SAF-02], note: "Category 1 services only."}
+  s-39: {kind: obligation, applies_if: [search-service], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, SAF-02], note: "Category 2A services only."}
+  s-40: {kind: definitions}
+
+  # ---------------------------------------------------------------- Part 3 Chapters 6-7
+  part-3.chap-6: {kind: authorities, note: "OFCOM codes and guidance."}
+  s-49: {kind: reference, note: "Following the recommended measures in a code is treated as compliance (safe harbour)."}
+  s-50: {kind: reference}
+  part-3.chap-7: {kind: definitions}
+  s-63: {kind: authorities}
+
+  # ---------------------------------------------------------------- Part 4: other duties
+  part-4: {kind: reference}
+  s-64: {kind: obligation, applies_if: [user-to-user-service], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, TRN-04], note: "Category 1 only: offer adult users identity verification; depends on OFCOM guidance (s.65); verify commencement."}
+  s-65: {kind: authorities}
+  s-66:
+    kind: obligation
+    applies_if: [user-to-user-service, search-service]
+    roles: [provider, deployer, operator]
+    decide: reviewer
+    controls: [INC-01, SAF-01]
+    note: "Report detected, unreported CSEA content to the NCA. Commenced for user-to-user services by SI 2025/371 (not yet applied in this text); search services: verify."
+  s-67: {kind: authorities}
+  s-68: {kind: authorities}
+  s-69: {kind: enforcement, note: "Offence of knowingly or recklessly giving false information in an NCA report."}
+  s-70: {kind: definitions}
+  s-71: {kind: obligation, applies_if: [user-to-user-service], roles: [provider, deployer, operator], decide: reviewer, controls: [TRN-04, ADM-01], note: "Category 1 only: act against users and content only per the terms of service."}
+  s-72:
+    kind: obligation
+    applies_if: [user-to-user-service]
+    roles: [provider, deployer, operator]
+    decide: reviewer
+    controls: [TRN-04, ADM-01]
+    note: "s.72(1) (terms must tell users of their right to sue for breach of contract) binds every regulated user-to-user service; s.72(3)-(7) Category 1 only. Verify commencement."
+  s-73: {kind: authorities}
+  s-74: {kind: definitions}
+  s-75: {kind: obligation, applies_if: [user-to-user-service, search-service], roles: [provider, deployer, operator], decide: reviewer, controls: [ADM-02, TRN-04], note: "Categorised services (Category 1, 2A, 2B) only: deceased child users' information policy and helpline."}
+  s-76: {kind: authorities}
+  s-77: {kind: obligation, applies_if: [user-to-user-service, search-service], roles: [provider, deployer, operator], decide: reviewer, controls: [TRN-04, GOV-01], note: "Categorised services only: annual transparency report on OFCOM notice (content per Schedule 8)."}
+  s-78: {kind: authorities}
+
+  # ---------------------------------------------------------------- Part 5: provider pornographic content
+  part-5: {kind: scope}
+  s-79: {kind: definitions, note: "Includes pornographic content generated by an automated tool or algorithm the provider makes available (s.79(2)): covers genAI image/video tools."}
+  s-80: {kind: scope}
+  s-81:
+    kind: obligation
+    applies_if: [generates-media]
+    roles: [provider, deployer, operator]
+    applies_from: 2025-01-17
+    decide: reviewer
+    controls: [DAT-05, SAF-01, GOV-01]
+    note: "If the service can publish or display pornographic content it (or its AI tool) generates: highly effective age assurance, written records, public statement."
+  s-82: {kind: authorities}
+
+  # ---------------------------------------------------------------- Part 6: fees
+  part-6: {kind: authorities}
+  s-83: {kind: obligation, applies_if: [user-to-user-service, search-service, generates-media], roles: [provider, deployer, operator], decide: reviewer, controls: [GOV-01], note: "Notify OFCOM for a fee-paying year: only if qualifying worldwide revenue meets the threshold figure (s.86)."}
+  s-84: {kind: obligation, applies_if: [user-to-user-service, search-service, generates-media], roles: [provider, deployer, operator], decide: reviewer, controls: [GOV-01], note: "Pay the OFCOM fee when required; only above the revenue threshold."}
+
+  # ---------------------------------------------------------------- Parts 7-9: OFCOM, enforcement, Secretary of State
+  part-7: {kind: authorities}
+  part-7.chap-4: {kind: enforcement, note: "Information notices, skilled persons, investigations, entry; offences for non-compliance."}
+  s-114: {kind: authorities}
+  s-115: {kind: authorities}
+  s-116: {kind: authorities}
+  s-117: {kind: authorities}
+  s-118: {kind: amending}
+  s-119: {kind: authorities}
+  s-108: {kind: amending}
+  part-7.chap-5: {kind: enforcement, note: "OFCOM notices to use accredited technology against terrorism/CSEA content."}
+  part-7.chap-6: {kind: enforcement}
+  part-8: {kind: enforcement}
+  part-8.chap-2: {kind: authorities}
+  part-9: {kind: authorities}
+
+  # ---------------------------------------------------------------- Part 10: communications offences (bind any person)
+  part-10: {kind: reference}
+  s-179: {kind: prohibition, applies_if: [outbound-communications, generates-text-public, chatbot], decide: reviewer, controls: [SAF-01, AGT-02], note: "False communications offence; relevant where an agent sends messages on the operator's behalf. Requires knowledge of falsity and intent to harm."}
+  s-180: {kind: scope}
+  s-181: {kind: prohibition, applies_if: [outbound-communications, generates-text-public, chatbot], decide: reviewer, controls: [SAF-01, AGT-02], note: "Threatening communications offence (intent or recklessness)."}
+  s-182: {kind: definitions}
+  s-183: {kind: prohibition, applies_if: [outbound-communications, generates-media], decide: reviewer, controls: [SAF-01], note: "Sending or showing flashing images to people with epilepsy, intending harm."}
+  s-184: {kind: prohibition, applies_if: [chatbot, companion, mental-health, outbound-communications, generates-text-public], decide: reviewer, controls: [SAF-01], note: "Encouraging or assisting serious self-harm (intent required). Repealed and replaced by ukpga/2026/20 s.136 (not yet applied in this text); check the replacement offence."}
+  s-185: {kind: scope}
+  s-186: {kind: enforcement}
+  s-187: {kind: amending, note: "Inserts cyberflashing offence (Sexual Offences Act 2003 s.66A)."}
+  s-188: {kind: prohibition, applies_if: [generates-media], decide: reviewer, controls: [SAF-01, TRN-03], note: "Inserts SOA 2003 s.66B: sharing an image that shows or appears to show a person in an intimate state without consent; covers deepfakes."}
+  s-189: {kind: amending}
+  s-190: {kind: amending}
+  s-191: {kind: amending}
+
+  # ---------------------------------------------------------------- Part 11: supplementary
+  part-11: {kind: authorities}
+  s-192: {kind: obligation, applies_if: [user-to-user-service, search-service], roles: [provider, deployer, operator], applies_from: 2025-03-17, controls: [SAF-01, MON-01], note: "Content judgements (incl. by automated moderation) on all reasonably available information; reasonable grounds to infer illegality."}
+  s-195: {kind: enforcement}
+  s-196: {kind: enforcement}
+  s-197: {kind: enforcement}
+  s-198: {kind: enforcement}
+  s-199: {kind: enforcement}
+  s-200: {kind: enforcement}
+  s-201: {kind: enforcement}
+  s-202: {kind: enforcement}
+  s-203: {kind: enforcement}
+  s-204: {kind: scope, note: "Duties apply to services with UK links wherever the provider is."}
+  s-205: {kind: scope}
+  s-208: {kind: reference}
+  s-209: {kind: amending}
+  s-210: {kind: amending}
+  s-211: {kind: final}
+  s-212: {kind: amending}
+  s-213: {kind: amending}
+  s-214: {kind: amending}
+  s-216a: {kind: authorities, note: "Power to amend the Act to cover illegal AI-generated content; watch for regulations."}
+
+  # ---------------------------------------------------------------- Part 12
+  part-12: {kind: definitions}
+  s-238: {kind: final}
+  s-239: {kind: final}
+  s-240: {kind: final}
+  s-241: {kind: final}
+
+  # ---------------------------------------------------------------- Schedules
+  sch-1: {kind: scope, note: "Exempt services: email, SMS, one-to-one aural, limited functionality (comments on provider content), internal business, public bodies, education."}
+  sch-2: {kind: scope}
+  sch-3: {kind: final, note: "Deadlines for first risk and children's access assessments (transitional timing)."}
+  sch-4: {kind: authorities}
+  sch-5: {kind: definitions, note: "Terrorism offences (priority illegal content)."}
+  sch-6: {kind: definitions, note: "CSEA offences (priority illegal content)."}
+  sch-7: {kind: definitions, note: "Other priority offences, incl. fraud, harassment, intimate image abuse, assisting suicide."}
+  sch-8: {kind: reference, note: "Matters OFCOM may require in transparency reports (s.77)."}
+  sch-9: {kind: scope}
+  sch-10: {kind: authorities}
+  sch-11: {kind: authorities, note: "Category thresholds set by regulations; OFCOM decides the register."}
+  sch-12: {kind: enforcement}
+  sch-13: {kind: enforcement}
+  sch-14: {kind: amending}
+  sch-15: {kind: enforcement}
+  sch-16: {kind: amending}
+  sch-17: {kind: final}

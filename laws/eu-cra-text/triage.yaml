@@ -1,0 +1,167 @@
+# Triage of Regulation (EU) 2024/2847 (Cyber Resilience Act), consolidated text.
+# Format: laws/README.md. Dates: Art. 71(2): applies from 11 Dec 2027; Art. 14 from 11 Sep 2026;
+# Chapter IV (notified bodies) from 11 Jun 2026. Art. 69(2)-(3): legacy products only on substantial
+# modification, but Art. 14 reporting covers all in-scope products already on the market.
+# Scope: software or hardware products and their remote data processing (Art. 3(1)-(2)); pure SaaS
+# not linked to a product is outside scope. Excludes MDR/IVDR devices (Art. 2(2)).
+instrument: eu-cra-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope}
+  art-2:
+    kind: classification
+    applies_if: [digital-product, connected-product]
+    decide: reviewer
+    controls: [GOV-02]
+    note: "Is the system a product with digital elements made available on the EU market (incl. its remote data processing), and not excluded (MDR/IVDR, vehicles, aviation, marine, national security)? Pure SaaS is out of scope."
+  art-2.5: {kind: authorities}
+  art-2.8: {kind: scope}
+  art-3: {kind: definitions, note: "Product with digital elements, remote data processing, substantial modification, actively exploited vulnerability, open-source software steward."}
+  art-4: {kind: authorities, note: "Free movement; para. 3 allows unfinished software versions for testing if clearly labelled."}
+  art-5: {kind: authorities}
+  art-6:
+    kind: obligation
+    requires: [digital-product]
+    roles: [provider, importer, distributor]
+    applies_from: 2027-12-11
+    controls: [AGT-08, AGT-03, AGT-04, AGT-01]
+    provisions: [eu-adjacent/cra-essential]
+    note: "Market access condition: Annex I Part I product requirements and Part II vulnerability-handling processes."
+  art-7:
+    kind: classification
+    requires: [digital-product]
+    roles: [provider]
+    applies_from: 2027-12-11
+    decide: reviewer
+    controls: [GOV-02]
+    note: "Important products (Annex III class I/II) need third-party or standard-based conformity assessment (Art. 32(2)-(3)). Paras. 3-4 are Commission powers."
+  art-7.3: {kind: authorities}
+  art-7.4: {kind: authorities}
+  art-8:
+    kind: classification
+    requires: [digital-product]
+    roles: [provider]
+    applies_from: 2027-12-11
+    decide: reviewer
+    controls: [GOV-02]
+    note: "Critical products (Annex IV) may require EU cybersecurity certification by delegated act."
+  art-9: {kind: authorities}
+  art-10: {kind: authorities}
+  art-11: {kind: scope, note: "GPSR applies to products with digital elements for risks the CRA does not cover."}
+  art-12:
+    kind: obligation
+    requires: [digital-product, high-risk]
+    roles: [provider]
+    applies_from: 2027-12-11
+    decide: reviewer
+    controls: [GOV-02, AGT-08]
+    note: "High-risk AI systems meeting Annex I are deemed to meet AI Act Art. 15 cybersecurity; AI Act conformity procedure applies (para. 2) except for Annex III/IV products (para. 3)."
+  art-12.4: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter II
+  chap-ii: {kind: obligation, requires: [digital-product], roles: [provider], applies_from: 2027-12-11}
+  art-13:
+    kind: obligation
+    requires: [digital-product]
+    roles: [provider]
+    applies_from: 2027-12-11
+    controls: [AGT-08, AGT-03, AGT-04, GOV-04, MON-01, INC-01, TRN-04]
+    provisions: [eu-adjacent/cra-essential]
+    note: "Manufacturer duties: risk assessment, component due diligence, vulnerability handling for a support period (min. 5 years), SBOM, technical docs, conformity assessment, CE mark, user info, single point of contact, corrective action."
+  art-13.24: {kind: authorities}
+  art-13.25: {kind: authorities}
+  art-14:
+    kind: obligation
+    requires: [digital-product]
+    roles: [provider]
+    applies_from: 2026-09-11
+    controls: [INC-01]
+    provisions: [eu-adjacent/cra-reporting]
+    note: "Report actively exploited vulnerabilities and severe incidents to CSIRT and ENISA (24h/72h/final) and inform users (para. 8). Covers products already on the market (Art. 69(3))."
+  art-14.9: {kind: authorities}
+  art-14.10: {kind: authorities}
+  art-15: {kind: reference, note: "Voluntary reporting."}
+  art-15.3: {kind: authorities}
+  art-15.4: {kind: authorities}
+  art-15.5: {kind: authorities}
+  art-16: {kind: authorities}
+  art-17: {kind: authorities}
+  art-17.4: {kind: reference, note: "Notification does not of itself increase liability."}
+  art-18: {kind: obligation, requires: [digital-product], roles: [provider], applies_from: 2027-12-11, decide: reviewer, controls: [GOV-01], note: "Only if an authorised representative is appointed (optional for CRA)."}
+  art-19: {kind: obligation, requires: [digital-product], roles: [importer], applies_from: 2027-12-11, decide: reviewer, controls: [GOV-05]}
+  art-20: {kind: obligation, requires: [digital-product], roles: [distributor], applies_from: 2027-12-11, decide: reviewer, controls: [GOV-05]}
+  art-21:
+    kind: obligation
+    requires: [digital-product]
+    roles: [importer, distributor]
+    applies_from: 2027-12-11
+    decide: reviewer
+    controls: [GOV-05]
+    note: "Importer/distributor becomes manufacturer if it rebrands or substantially modifies the product."
+  art-22:
+    kind: obligation
+    requires: [digital-product]
+    applies_from: 2027-12-11
+    decide: reviewer
+    controls: [GOV-05, AGT-08]
+    note: "Anyone substantially modifying a product with digital elements and making it available becomes manufacturer for the affected part."
+  art-23: {kind: obligation, requires: [digital-product], roles: [provider, importer, distributor], applies_from: 2027-12-11, controls: [GOV-05]}
+  art-24:
+    kind: obligation
+    requires: [digital-product]
+    applies_from: 2027-12-11
+    decide: reviewer
+    controls: [AGT-08, INC-01]
+    note: "Only open-source software stewards (legal persons supporting FOSS intended for commercial activities). Art. 14 parts via para. 3 from 11 Sep 2026."
+  art-25: {kind: authorities}
+  art-26: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter III
+  art-27: {kind: reference, note: "Harmonised standards, common specifications and EU certification give a presumption of conformity."}
+  art-28: {kind: obligation, requires: [digital-product], roles: [provider], applies_from: 2027-12-11, controls: [GOV-02], provisions: [eu-adjacent/cra-essential]}
+  art-28.5: {kind: authorities}
+  art-29: {kind: reference}
+  art-30: {kind: obligation, requires: [digital-product], roles: [provider], applies_from: 2027-12-11, controls: [GOV-02]}
+  art-30.5: {kind: authorities}
+  art-30.6: {kind: authorities}
+  art-31: {kind: obligation, requires: [digital-product], roles: [provider], applies_from: 2027-12-11, controls: [GOV-01, TRN-04, AGT-08], provisions: [eu-adjacent/cra-essential]}
+  art-31.5: {kind: authorities}
+  art-32: {kind: obligation, requires: [digital-product], roles: [provider], applies_from: 2027-12-11, controls: [GOV-02], note: "Module A self-assessment suffices for default products; Annex III/IV products need B+C, H or certification."}
+  art-32.6: {kind: authorities}
+  art-33: {kind: authorities}
+  art-34: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapters IV-VII
+  chap-iv: {kind: authorities, applies_from: 2026-06-11, note: "Notifying authorities and notified bodies."}
+  chap-v: {kind: enforcement, note: "Market surveillance; corrective measures ordered by authorities. Duties to cooperate are covered by Art. 13(22)."}
+  chap-vi: {kind: authorities}
+  art-63: {kind: authorities}
+  art-64: {kind: enforcement, note: "Fines up to EUR 15m / 2.5% for Annex I and Arts. 13-14; no fines for micro/small firms missing the 24h early warning."}
+  art-65: {kind: enforcement}
+
+  # ---------------------------------------------------------------- Chapter VIII
+  art-66: {kind: amending}
+  art-67: {kind: amending}
+  art-68: {kind: amending}
+  art-69: {kind: final, note: "Products placed before 11 Dec 2027 caught only on substantial modification; Art. 14 applies to them regardless."}
+  art-70: {kind: authorities}
+  art-71: {kind: final}
+
+  # ---------------------------------------------------------------- Annexes
+  annex-i:
+    kind: obligation
+    requires: [digital-product]
+    roles: [provider]
+    applies_from: 2027-12-11
+    controls: [AGT-08, AGT-03, AGT-04, AGT-01, DAT-02, LOG-01, INC-01]
+    provisions: [eu-adjacent/cra-essential]
+    note: "Part I: secure by default, access control, confidentiality/integrity, data minimisation, logging, security updates. Part II: SBOM, CVD policy, timely free patches, advisories."
+  annex-ii: {kind: obligation, requires: [digital-product], roles: [provider], applies_from: 2027-12-11, controls: [TRN-04], note: "User information: contact point, intended purpose, risks, support period end, update and SBOM access."}
+  annex-iii: {kind: classification, requires: [digital-product], roles: [provider], applies_from: 2027-12-11, decide: reviewer, controls: [GOV-02], note: "Important products, e.g. identity/access management, browsers, password managers, VPNs, OS, network management, smart-home assistants."}
+  annex-iv: {kind: classification, requires: [digital-product], roles: [provider], applies_from: 2027-12-11, decide: reviewer, controls: [GOV-02]}
+  annex-v: {kind: reference, note: "Model EU declaration of conformity (Art. 28)."}
+  annex-vi: {kind: reference, note: "Simplified declaration of conformity."}
+  annex-vii: {kind: obligation, requires: [digital-product], roles: [provider], applies_from: 2027-12-11, controls: [GOV-01, TRN-04, AGT-08], note: "Technical documentation contents incl. risk assessment, support period, SBOM on request."}
+  annex-viii: {kind: reference, note: "Conformity assessment modules A, B, C, H (applied via Art. 32)."}

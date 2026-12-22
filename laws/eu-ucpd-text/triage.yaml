@@ -1,0 +1,88 @@
+# Triage of Directive 2005/29/EC (Unfair Commercial Practices Directive), consolidated text of
+# 27 Sep 2026 (incl. Directive (EU) 2019/2161 and Directive (EU) 2024/825 on empowering consumers
+# for the green transition, which applies from 27 Sep 2026: Art. 4 of 2024/825).
+# Binds traders in business-to-consumer commercial practices, via national transposition.
+# Format: laws/README.md.
+instrument: eu-ucpd-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter 1
+  art-1: {kind: scope}
+  art-2: {kind: definitions, note: "'Trader' includes anyone acting in the trader's name or on its behalf, so an AI agent or chatbot speaking for a business is covered."}
+  art-3: {kind: scope, note: "B2C practices before, during and after a transaction; sector rules prevail on conflict (para. 4)."}
+  art-4: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter 2
+  art-5:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    controls: [SAF-02, GOV-03, SAF-01]
+    provisions: [eu-adjacent/ucpd]
+    decide: reviewer
+    note: "General clause: practices contrary to professional diligence that distort the average consumer's decision. Para. 3: assess from the view of vulnerable groups (age, credulity) the trader could foresee."
+  art-6:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    controls: [SAF-02, TRN-01]
+    provisions: [eu-adjacent/ucpd]
+    decide: reviewer
+    note: "Misleading actions: false or deceptive AI outputs or claims about the product, its benefits, price or the trader's identity. Para. 2(d)-(e) (future environmental claims, irrelevant benefits) apply from 27 Sep 2026."
+  art-7:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    controls: [SAF-02, TRN-01]
+    provisions: [eu-adjacent/ucpd]
+    decide: reviewer
+    note: "Misleading omissions, incl. failing to identify commercial intent (para. 2) and invitation-to-purchase information (para. 4)."
+  art-7.4a:
+    kind: prohibition
+    requires: [consumer-facing]
+    applies_if: [online-platform, search-service, personalisation]
+    controls: [TRN-04, SAF-02]
+    provisions: [eu-adjacent/ucpd]
+    decide: reviewer
+    note: "Where consumers can search products of different traders: disclose main ranking parameters and their relative importance."
+  art-7.6: {kind: prohibition, applies_if: [consumer-facing], controls: [SAF-02], decide: reviewer, note: "Only if the trader gives access to consumer reviews: say whether and how it verifies them."}
+  art-7.7: {kind: prohibition, applies_if: [consumer-facing], controls: [SAF-02, TRN-04], decide: reviewer, note: "Only for services comparing environmental, social or circularity features: method and scope are material."}
+  art-8:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    controls: [SAF-02, GOV-03, SAF-01]
+    provisions: [eu-adjacent/ucpd]
+    decide: reviewer
+    note: "Aggressive practices (harassment, coercion, undue influence). Relevant to persuasive or emotionally manipulative AI agents and companions."
+  art-9:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    controls: [SAF-02, GOV-03, SAF-01]
+    provisions: [eu-adjacent/ucpd]
+    decide: reviewer
+    note: "Factors: timing and persistence, exploiting known misfortune, barriers to cancelling or switching (point d)."
+
+  # ---------------------------------------------------------------- Chapter 3
+  art-10: {kind: reference, note: "Codes of conduct; recourse to code owners is additional to Art. 11."}
+
+  # ---------------------------------------------------------------- Chapter 4
+  art-11: {kind: enforcement}
+  art-11a: {kind: enforcement, note: "Consumer remedies (compensation, price reduction, termination) under national law."}
+  art-12: {kind: enforcement, note: "Courts may require the trader to substantiate factual claims, so keep evidence for AI performance claims."}
+  art-13: {kind: enforcement, note: "Fines of at least 4% of turnover in the Member States concerned for coordinated CPC actions."}
+  art-14: {kind: amending}
+  art-15: {kind: amending}
+  art-16: {kind: amending}
+  art-17: {kind: authorities}
+  art-18: {kind: authorities}
+  art-19: {kind: final}
+  art-20: {kind: final}
+  art-21: {kind: final}
+
+  # ---------------------------------------------------------------- Annexes
+  annex-i:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    controls: [GOV-03, SAF-02]
+    provisions: [eu-adjacent/ucpd]
+    decide: reviewer
+    note: "Blacklist, unfair in all circumstances. Screen esp. 7 (false urgency), 11a (undisclosed paid ranking), 22 (posing as a consumer), 23b-23c (fake or AI-generated reviews), 26 (persistent solicitations), 28 (exhorting children). Points 2a, 4a-4c, 10a, 23d-23j apply from 27 Sep 2026."
+  annex-ii: {kind: reference, note: "EU information requirements on advertising that count as material under Art. 7(5)."}

@@ -1,0 +1,114 @@
+# Triage of Ontario's Employment Standards Act, 2000 (S.O. 2000, c. 41), e-Laws consolidation
+# from 1 Jan 2026 (last amendment 2025, c. 13, Sched. 2). Imported in full.
+# Most of the Act sets employment standards (wages, hours, leave, termination) that bind an
+# organisation as the employer of its own staff whatever systems it uses; they are not engaged by
+# the design or use of an AI system and are kept as reference. Assessed: Part III.1 (job postings,
+# incl. s. 8.4 AI disclosure, in force 1 Jan 2026 under the Working for Workers Four Act, 2024,
+# S.O. 2024, c. 3, Sched. 2, and the Working for Workers Five Act, 2024, S.O. 2024, c. 19, Sched. 2),
+# the job-posting record rules in s. 15, Part XI.1 (electronic monitoring policy) and Part XVI
+# (lie detectors). O. Reg. 476/24 exempts employers with fewer than 25 employees from Part III.1
+# and defines "artificial intelligence" and "publicly advertised job posting".
+# Not-yet-in-force text (placement of a child leave, s. 47.1; new s. 49(1)) is in
+# unapplied-effects.json; s. 8.2 is to be repealed on a day to be named by proclamation.
+instrument: ca-on-esa-text
+rules:
+  root: {kind: reference, note: "Employment standard binding the organisation as employer; not engaged by an AI system's design or use."}
+
+  part-i: {kind: definitions}
+  part-ii: {kind: reference, note: "Ministry poster and information for employees."}
+  part-iii: {kind: scope, note: "Applies where the employee's work is performed in Ontario (s. 3(1)); federally regulated employment is excluded (s. 3(2)); no contracting out (s. 5)."}
+
+  # ---------------------------------------------------------------- Part III.1 Job postings
+  s-8.1: {kind: definitions, note: "'Artificial intelligence' and 'publicly advertised job posting' are defined in O. Reg. 476/24, s. 2; 'employer' includes a prospective employer."}
+  s-8.4:
+    kind: obligation
+    requires: [recruitment]
+    applies_from: 2026-01-01
+    controls: [FAI-02, TRN-01]
+    provisions: [ca/on-jobs]
+    decide: reviewer
+    note: "An employer that uses AI to screen, assess or select applicants must state that use in each publicly advertised job posting. Confirm: Ontario position, employer with 25 or more employees on the posting day (O. Reg. 476/24, s. 1), AI as defined in O. Reg. 476/24, s. 2(1). No criteria for the s. 8.4(2) exception have been prescribed."
+  s-8.2:
+    kind: obligation
+    requires: [recruitment]
+    applies_from: 2026-01-01
+    decide: reviewer
+    note: "Assess only if the system drafts or publishes job postings for an employer: include the expected compensation or a range (range no wider than CAD 50,000; exception above CAD 200,000, O. Reg. 476/24, ss. 3-4). To be repealed on proclamation (2024, c. 3, Sched. 2, s. 2(2), not in force)."
+  s-8.3:
+    kind: prohibition
+    requires: [recruitment]
+    applies_from: 2026-01-01
+    controls: [FAI-01]
+    decide: reviewer
+    note: "Assess only if the system drafts job postings or application forms: no Canadian-experience requirements."
+  s-8.5:
+    kind: obligation
+    requires: [recruitment]
+    applies_from: 2026-01-01
+    decide: reviewer
+    note: "Assess only if the system drafts or publishes job postings: state whether the posting is for an existing vacancy."
+  s-8.6:
+    kind: obligation
+    requires: [recruitment]
+    applies_from: 2026-01-01
+    controls: [FAI-02]
+    decide: reviewer
+    note: "Assess only if the system manages applicant communications: tell interviewed applicants whether a hiring decision has been made, within 45 days of the last interview (O. Reg. 476/24, s. 5)."
+  s-8.7:
+    kind: obligation
+    requires: [recruitment, online-platform]
+    applies_from: 2026-01-01
+    decide: reviewer
+    note: "Operators of job posting platforms: mechanism to report fraudulent postings, written policy, displayed conspicuously."
+  s-15.ss-7.1:
+    kind: obligation
+    requires: [recruitment]
+    applies_from: 2026-01-01
+    controls: [DAT-03, LOG-01]
+    decide: reviewer
+    note: "Keep every publicly advertised job posting and associated application form for three years after it is taken down; check that the system's retention settings do not delete them earlier."
+  s-15.ss-7.1.1:
+    kind: obligation
+    requires: [recruitment]
+    applies_from: 2026-01-01
+    controls: [DAT-03, LOG-01]
+    decide: reviewer
+    note: "Keep the s. 8.6 information given to interviewed applicants for three years."
+
+  # ---------------------------------------------------------------- Part XI.1 Electronic monitoring
+  s-41.1.1:
+    kind: obligation
+    requires: [employee-monitoring]
+    controls: [FAI-02, TRN-05]
+    decide: reviewer
+    note: "Employers with 25 or more employees on 1 January must have a written policy on electronic monitoring of employees (whether, how, in what circumstances and for what purposes) and give it to employees within 30 days. Engaged when the AI system monitors employees (productivity, communications, location); decide the employee-count threshold and whether the employees work in Ontario. The policy does not limit how monitoring data may be used (41.1.1(7))."
+
+  # ---------------------------------------------------------------- Part XVI Lie detectors
+  s-68: {kind: definitions, note: "'Lie detector test': any analysis, examination or test performed by means of or with a device, instrument or machine to assess or purport to assess a person's credibility; 'employee' includes an applicant."}
+  s-69:
+    kind: right
+    applies_if: [employment, recruitment]
+    controls: [GOV-03]
+    decide: reviewer
+    note: "Employees and applicants may refuse a lie detector test. Engaged if the system assesses credibility or deception (e.g. AI interview analysis claiming to detect lying)."
+  s-70:
+    kind: prohibition
+    applies_if: [employment, recruitment]
+    controls: [GOV-03]
+    decide: reviewer
+    note: "No person may require, request, enable or influence an employee or applicant to take a lie detector test, or disclose results to an employer. AI credibility or deception scoring of candidates or staff is likely caught by the device-based definition in s. 68."
+  s-71: {kind: scope, note: "Police exception."}
+
+  # ---------------------------------------------------------------- Enforcement, regulations, transition
+  part-xxi: {kind: authorities}
+  part-xxii: {kind: enforcement}
+  part-xxiii: {kind: enforcement}
+  part-xxiv: {kind: enforcement}
+  part-xxv: {kind: enforcement}
+  part-xxvi: {kind: enforcement}
+  part-xxvii: {kind: authorities}
+  part-xxviii: {kind: final}
+  part-xxix: {kind: final}
+  s-144: {kind: amending}
+  s-145: {kind: final}
+  s-146: {kind: final}

@@ -1,0 +1,21 @@
+{
+  "url": "https://www.legislation.gov.uk/ukpga/2010/15",
+  "fetched_from": "https://www.legislation.gov.uk/ukpga/2010/15/data.xml",
+  "licence": "Contains public sector information licensed under the Open Government Licence v3.0 (legislation.gov.uk).",
+  "version": "revised (latest available), publisher updated 2026-10-30",
+  "unapplied_effects": 17,
+  "id": "uk-equality-act-text",
+  "regime": "uk",
+  "title": "Equality Act 2010",
+  "retrieved": "2026-12-04T10:12:46+00:00",
+  "sha256": "483a7452f92cf0fa5f4ab2430ee5b7446427cfc82abbc2d9f2001ce006a279cf",
+  "counts": {
+    "act": 1,
+    "part": 58,
+    "section": 235,
+    "paragraph": 2456,
+    "chapter": 22,
+    "heading": 307,
+    "schedule": 28
+  }
+}

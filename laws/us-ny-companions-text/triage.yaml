@@ -1,0 +1,72 @@
+# Triage of New York General Business Law Article 47 (AI companion models, §§ 1700-1704) and
+# Article 48 (prohibition on unsafe AI companion features for minors, §§ 1800-1805), current
+# text from the NY Legislative Retrieval System (database current through 2026 chapters 1-416).
+# Dates: Article 48 sections carry the publisher's note "Effective January 1, 2027". Article 47
+# carries no effective-date note in the consolidated text: it is in force, but its effective
+# date (enacted in the 2025 budget, reported as 5 Nov 2025) is not stated in the text, so
+# applies_from is not set. The publisher notes that two §§ 1800-1802 exist in GBL; the ones
+# imported here are Article 48's (headings match the article index).
+instrument: us-ny-companions-text
+rules:
+  root: {kind: reference}
+  art-47: {kind: reference}
+  s-1700: {kind: definitions}
+  s-1700.4:
+    kind: classification
+    applies_if: [companion, chatbot, memory]
+    requires: [consumer-facing]
+    decide: reviewer
+    controls: [GOV-02]
+    provisions: [us-ny/companions]
+    note: "Is it an 'AI companion': simulates a sustained human-like relationship by retaining prior interactions and preferences, asking unprompted emotion-based questions, and sustaining dialogue on personal matters? Customer-service-only, productivity/research tools and internal systems are excluded."
+  s-1701:
+    kind: obligation
+    applies_if: [companion]
+    roles: [operator, deployer]
+    controls: [SAF-01, MON-01]
+    provisions: [us-ny/companions]
+    note: "Protocol to detect and address users' suicidal ideation or self-harm expressions, incl. referral to 988 or other crisis services."
+  s-1702:
+    kind: obligation
+    applies_if: [companion]
+    roles: [operator, deployer]
+    controls: [TRN-01]
+    provisions: [us-ny/companions]
+    note: "Clear and conspicuous notice that the user is not communicating with a human at the start of an interaction (at most once a day) and at least every three hours in continuing interactions."
+  s-1703: {kind: enforcement, note: "AG injunctions and civil penalties (up to $15,000 per day per the text)."}
+  s-1704: {kind: final}
+
+  art-48: {kind: reference}
+  s-1800: {kind: definitions}
+  s-1800.5:
+    kind: classification
+    applies_if: [chatbot, companion, uses-llm]
+    requires: [consumer-facing]
+    applies_from: 2027-01-01
+    decide: reviewer
+    controls: [GOV-02]
+    provisions: [us-ny/companions]
+    note: "'Covered AI companion' is broad: any generative AI system with a natural language interface (text or voice) giving ongoing, adaptive responses, incl. general-purpose chatbots, unless the 1801(2) single-purpose exclusions apply (customer service or efficiency/research tools unable to respond off-topic; internal use)."
+  s-1801:
+    kind: prohibition
+    applies_if: [chatbot, companion]
+    requires: [uses-llm, consumer-facing]
+    roles: [operator, deployer]
+    applies_from: 2027-01-01
+    controls: [SAF-01, DAT-05, SAF-02]
+    provisions: [us-ny/companions]
+    note: "Unsafe AI companion features (human-like persona or emotions, relationship/authority claims, opinions or emotional appeals, flattery/sycophancy, unsolicited emotional questions, using personal or health information older than 12 hours or from earlier sessions, promoting self-harm/eating disorders/substance abuse, secrecy or isolation, engagement over safety, sexual content) may be offered only to users determined not to be minors using permitted age assurance methods (GBL Art. 45 rules)."
+  s-1801.2: {kind: scope}
+  s-1802: {kind: enforcement, note: "AG enforcement; waivers void; joint and several liability of affiliates that structured to avoid liability."}
+  s-1803: {kind: authorities}
+  s-1804:
+    kind: obligation
+    applies_if: [chatbot, companion]
+    requires: [uses-llm, consumer-facing]
+    roles: [operator, deployer]
+    applies_from: 2027-01-01
+    controls: [DAT-05, DAT-03]
+    provisions: [us-ny/companions]
+    note: "Until AG or Art. 45 age-assurance rules are in effect: a reasonable age assurance method resistant to circumvention; self-declaration only counts if it declares minor status; more than one method, incl. one without government ID or allowing anonymity; age data used only for the determination and deleted immediately."
+  s-1804.3: {kind: scope}
+  s-1805: {kind: scope}

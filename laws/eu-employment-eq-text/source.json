@@ -1,0 +1,23 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0078",
+  "fetched_from": "https://publications.europa.eu/resource/celex/32000L0078",
+  "celex": "32000L0078",
+  "version": "original act as published in the OJ",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "format": "flat HTML (no structured text published); structure reconstructed from headings",
+  "newer_versions_not_available_as_text": [
+    "02000L0078-20001202",
+    "32000L0078"
+  ],
+  "id": "eu-employment-eq-text",
+  "regime": "eu-adjacent",
+  "title": "Directive 2000/78/EC (Employment Equality Framework Directive)",
+  "retrieved": "2026-12-04T10:12:19+00:00",
+  "sha256": "da9be09e516c85e14a0373ae60a8e9d697beac18e42a16a6f36d3f454d5000b9",
+  "counts": {
+    "act": 1,
+    "chapter": 4,
+    "article": 21,
+    "paragraph": 31
+  }
+}

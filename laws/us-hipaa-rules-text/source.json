@@ -1,0 +1,27 @@
+{
+  "url": "https://www.ecfr.gov/current/title-45/part-164",
+  "fetched_from": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-45.xml?part=164",
+  "version": "eCFR as of 2026-11-30 (latest issue date of title 45; up to date as of 2026-12-02)",
+  "licence": "Public domain (17 U.S.C. 105): a work of the US Government (Office of the Federal Register and GPO). The eCFR is an authoritative but unofficial editorial compilation; the official CFR is the annual edition published by GPO, as amended in the Federal Register.",
+  "citation": "45 CFR part 164",
+  "format": "eCFR XML; source citations (CITA) and editorial notes omitted",
+  "pending_amendments": [
+    "Link to an amendment published at 91 FR 74962, Nov. 19, 2026.",
+    "Link to an amendment published at 91 FR 74963, Nov. 19, 2026.",
+    "Link to an amendment published at 91 FR 74964, Nov. 19, 2026.",
+    "Link to an amendment published at 91 FR 74965, Nov. 19, 2026.",
+    "Link to an amendment published at 91 FR 74968, Nov. 19, 2026."
+  ],
+  "id": "us-hipaa-rules-text",
+  "regime": "us-federal",
+  "title": "HIPAA Security, Breach Notification and Privacy Rules (45 CFR part 164)",
+  "retrieved": "2026-12-04T11:03:57+00:00",
+  "sha256": "4a623a2916f74d0d0446949f7ec002458d951bbaccf6c963b9077cb125bc205d",
+  "counts": {
+    "act": 1,
+    "division": 5,
+    "section": 42,
+    "paragraph": 138,
+    "annex": 1
+  }
+}

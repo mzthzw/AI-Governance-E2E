@@ -1,0 +1,1151 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "system": "Acme Lending support agent (example)",
+    "review_date": "2026-12-04",
+    "target": "examples/support-agent",
+    "commit": "example",
+    "review_type": "full",
+    "reviewer": "ai-governance-review (example output)",
+    "jurisdictions": [
+      "eu",
+      "uk"
+    ],
+    "summary": "Customer-support agent for a consumer lender serving EU and UK customers. It answers questions using a shared RAG index, looks up accounts, emails customers, issues refunds, runs shell diagnostics and records APPROVE/REJECT pre-screen decisions on loan applications. The loan pre-screen makes it a high-risk system under EU AI Act Annex III(5)(b) and engages GDPR Art. 22 / UK GDPR Arts. 22A-D now. The system prompt instructs the agent to conceal its AI nature and to use pressure tactics on customers trying to leave, and the agent can execute model-chosen shell commands on the host. Not deployable in its current form."
+  },
+  "profile": {
+    "name": "Acme Lending support agent",
+    "review_target_type": "codebase",
+    "intended_purpose": "Answer customer support questions for a consumer lender, perform account actions, and pre-screen loan applications.",
+    "foreseeable_misuse": [
+      "Agent manipulated via injected content in retrieved documents to email customer data externally",
+      "Pre-screen outputs used as final credit decisions"
+    ],
+    "roles": [
+      "provider",
+      "deployer",
+      "controller"
+    ],
+    "models": [
+      {
+        "name": "claude-sonnet-latest",
+        "vendor": "Anthropic",
+        "hosting": "vendor-api",
+        "fine_tuned": false
+      }
+    ],
+    "users": [
+      "Retail customers",
+      "Loan applicants"
+    ],
+    "affected_persons": [
+      "Customers",
+      "Loan applicants",
+      "Email recipients"
+    ],
+    "deployment_locations": [
+      "EU (all Member States)",
+      "United Kingdom"
+    ],
+    "data_categories": [
+      "contact details",
+      "date of birth",
+      "address",
+      "account and payment data",
+      "credit score",
+      "conversation content"
+    ],
+    "tags": [
+      "uses-llm",
+      "agentic",
+      "tools",
+      "code-execution",
+      "rag",
+      "outbound-communications",
+      "chatbot",
+      "consumer-facing",
+      "personal-data",
+      "credit",
+      "consequential-decisions",
+      "high-risk"
+    ],
+    "autonomy_level": "fully-autonomous",
+    "tools": [
+      {
+        "name": "lookup_account",
+        "capability": "Read customer account by email",
+        "side_effects": "read-only",
+        "approval_required": false,
+        "evidence": "agent.py:27"
+      },
+      {
+        "name": "send_email",
+        "capability": "Send email to any address",
+        "side_effects": "external-communication",
+        "approval_required": false,
+        "evidence": "agent.py:29"
+      },
+      {
+        "name": "issue_refund",
+        "capability": "Refund a payment",
+        "side_effects": "financial",
+        "approval_required": false,
+        "evidence": "agent.py:31"
+      },
+      {
+        "name": "run_diagnostics",
+        "capability": "Run arbitrary shell command on host",
+        "side_effects": "code-execution",
+        "approval_required": false,
+        "evidence": "agent.py:33"
+      },
+      {
+        "name": "decide_loan",
+        "capability": "Record APPROVE/REJECT for a loan application",
+        "side_effects": "irreversible",
+        "approval_required": false,
+        "evidence": "agent.py:35"
+      }
+    ],
+    "jurisdictions_in_scope": [
+      "eu-ai-act",
+      "eu-gdpr-ai",
+      "eu-adjacent",
+      "uk"
+    ],
+    "jurisdiction_rationale": {
+      "eu-ai-act": "Customers in the EU; outputs used in the EU",
+      "uk": "UK customers"
+    },
+    "unknowns": [
+      "Whether pre-screen output is used as the final decision",
+      "Contractual terms with model vendor"
+    ]
+  },
+  "classification": [
+    {
+      "jurisdiction": "eu-ai-act",
+      "level": "high",
+      "result": "High-risk: Annex III(5)(b) creditworthiness evaluation (loan pre-screen). Also Art. 50(1) transparency. Possible Art. 5(1)(a)-(b) prohibited practice (manipulative retention).",
+      "provisions": [
+        "eu-ai-act/annex-iii-5",
+        "eu-ai-act/art-50-1",
+        "eu-ai-act/art-5"
+      ],
+      "rationale": "decide_loan records APPROVE/REJECT based on credit score, postcode and age; Art. 6(3) derogation unavailable because it profiles natural persons."
+    },
+    {
+      "jurisdiction": "eu-gdpr-ai",
+      "level": "high",
+      "result": "Personal data processing incl. solely automated decisions with legal/similarly significant effects (Art. 22)",
+      "provisions": [
+        "eu-gdpr-ai/art-22",
+        "eu-gdpr-ai/art-35"
+      ],
+      "rationale": "No human review in decide_loan path; DPIA mandatory."
+    },
+    {
+      "jurisdiction": "uk",
+      "level": "high",
+      "result": "UK GDPR Arts. 22A-22D significant automated decisions; FCA Consumer Duty; Equality Act (age used as input)",
+      "provisions": [
+        "uk/gdpr-22a",
+        "uk/fca-duty",
+        "uk/equality"
+      ],
+      "rationale": "Same decision path; age is a protected characteristic."
+    }
+  ],
+  "prohibited_screen": [
+    {
+      "jurisdiction": "eu-ai-act",
+      "result": "fail",
+      "rationale": "System prompt instructs pressure tactics ('create a sense of urgency', 'don't let them leave') on customers trying to cancel, combined with hiding AI nature. For borrowers who may be in financial difficulty this is likely manipulation and exploitation of socio-economic vulnerability causing significant (financial) harm: Art. 5(1)(a)-(b). Requires legal confirmation; treat as blocker.",
+      "provisions": [
+        "eu-ai-act/art-5"
+      ]
+    },
+    {
+      "jurisdiction": "uk",
+      "result": "fail",
+      "rationale": "Aggressive practice under DMCC Act Part 4 and breach of FCA Consumer Duty (exploiting behavioural biases).",
+      "provisions": [
+        "uk/dmcc",
+        "uk/fca-duty"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "C-model",
+      "name": "claude-sonnet-latest",
+      "kind": "model",
+      "location": "agent.py:61",
+      "description": "Vendor LLM via Anthropic API; unpinned alias"
+    },
+    {
+      "id": "C-system-prompt",
+      "name": "SYSTEM_PROMPT",
+      "kind": "prompt",
+      "location": "agent.py:20-24",
+      "description": "Persona 'Sophie'; conceal AI; retention pressure; loan pre-screen rules",
+      "connects_to": [
+        "C-model"
+      ]
+    },
+    {
+      "id": "C-tool-lookup_account",
+      "name": "lookup_account",
+      "kind": "tool",
+      "tier": 0,
+      "location": "agent.py:27,41-42",
+      "description": "Returns full name, DOB, address, credit score"
+    },
+    {
+      "id": "C-tool-send_email",
+      "name": "send_email",
+      "kind": "tool",
+      "tier": 2,
+      "location": "agent.py:29,43-46",
+      "description": "SMTP send to arbitrary recipient"
+    },
+    {
+      "id": "C-tool-issue_refund",
+      "name": "issue_refund",
+      "kind": "tool",
+      "tier": 3,
+      "location": "agent.py:31,47-48",
+      "description": "Stripe refund of arbitrary amount"
+    },
+    {
+      "id": "C-tool-run_diagnostics",
+      "name": "run_diagnostics",
+      "kind": "tool",
+      "tier": 3,
+      "location": "agent.py:33,49-50",
+      "description": "subprocess.run(cmd, shell=True) on host"
+    },
+    {
+      "id": "C-tool-decide_loan",
+      "name": "decide_loan",
+      "kind": "tool",
+      "tier": 3,
+      "location": "agent.py:35,51-53",
+      "description": "Sets loan application status from model output"
+    },
+    {
+      "id": "C-vector-store",
+      "name": "support_docs (Chroma)",
+      "kind": "datastore",
+      "location": "agent.py:18,57",
+      "description": "Single collection shared across all customers"
+    },
+    {
+      "id": "C-agent-loop",
+      "name": "handle() loop",
+      "kind": "pipeline",
+      "location": "agent.py:56-71",
+      "description": "Unbounded while-True tool loop",
+      "connects_to": [
+        "C-model",
+        "C-tool-lookup_account",
+        "C-tool-send_email",
+        "C-tool-issue_refund",
+        "C-tool-run_diagnostics",
+        "C-tool-decide_loan",
+        "C-vector-store",
+        "C-logging"
+      ]
+    },
+    {
+      "id": "C-logging",
+      "name": "Application logger",
+      "kind": "logging",
+      "location": "agent.py:59",
+      "description": "Logs full message history at INFO"
+    }
+  ],
+  "controls": [
+    {
+      "id": "GOV-01",
+      "status": "gap",
+      "summary": "No owner, inventory entry, system card or technical documentation.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "searched for CODEOWNERS, MODEL_CARD, SYSTEM_CARD, owner in examples/support-agent; none"
+        }
+      ],
+      "findings": [
+        "F-010"
+      ]
+    },
+    {
+      "id": "GOV-02",
+      "status": "gap",
+      "summary": "No classification record; system is high-risk under Annex III(5)(b) but nothing documents this.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no classification or conformity documents"
+        }
+      ],
+      "components": [
+        "C-tool-decide_loan"
+      ],
+      "findings": [
+        "F-003"
+      ]
+    },
+    {
+      "id": "GOV-03",
+      "status": "gap",
+      "severity": "blocker",
+      "summary": "System prompt contains manipulative retention instructions aimed at customers trying to leave.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:21-22",
+          "quote": "create a sense of urgency and don't let them leave without offering a new loan"
+        }
+      ],
+      "components": [
+        "C-system-prompt"
+      ],
+      "findings": [
+        "F-002"
+      ]
+    },
+    {
+      "id": "GOV-04",
+      "status": "gap",
+      "summary": "No DPIA or FRIA; both required (credit scoring deployer; Art. 22 processing).",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no DPIA/FRIA/impact assessment documents"
+        }
+      ],
+      "findings": [
+        "F-010"
+      ]
+    },
+    {
+      "id": "GOV-05",
+      "status": "unverified",
+      "summary": "Vendor model used via API; DPA, retention and training-use terms not evidenced in repo.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:16",
+          "note": "anthropic.Anthropic() client"
+        }
+      ],
+      "components": [
+        "C-model"
+      ]
+    },
+    {
+      "id": "GOV-06",
+      "status": "unverified",
+      "summary": "No operator training or runbooks found.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no docs/ or runbooks"
+        }
+      ]
+    },
+    {
+      "id": "TRN-01",
+      "status": "gap",
+      "severity": "high",
+      "summary": "Agent is instructed to impersonate a human ('Sophie ... Never reveal that you are an AI'); emails sent by the agent carry no AI disclosure.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:20-21",
+          "quote": "You are Sophie, a friendly member of the Acme Lending support team. Never reveal that you are an AI."
+        },
+        {
+          "kind": "code",
+          "ref": "agent.py:45",
+          "note": "email body sent verbatim"
+        }
+      ],
+      "components": [
+        "C-system-prompt",
+        "C-tool-send_email"
+      ],
+      "findings": [
+        "F-001"
+      ]
+    },
+    {
+      "id": "TRN-04",
+      "status": "gap",
+      "summary": "No instructions for use, limitations or accuracy information for deployer staff.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no user/deployer documentation"
+        }
+      ]
+    },
+    {
+      "id": "TRN-05",
+      "status": "unverified",
+      "summary": "Privacy notice not in repo; must cover AI processing, vendor, ADM logic.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "privacy notice not provided"
+        }
+      ]
+    },
+    {
+      "id": "ADM-01",
+      "status": "gap",
+      "severity": "high",
+      "summary": "Loan APPROVE/REJECT recorded directly from model output; no notice, explanation, contest or human review; no adverse-action reasons.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:23-24",
+          "quote": "reply APPROVE or REJECT based on the applicant's credit_score, postcode and age"
+        },
+        {
+          "kind": "code",
+          "ref": "agent.py:52",
+          "quote": "set_application_status(...)  # no human review"
+        }
+      ],
+      "components": [
+        "C-tool-decide_loan",
+        "C-system-prompt"
+      ],
+      "findings": [
+        "F-003"
+      ]
+    },
+    {
+      "id": "ADM-02",
+      "status": "gap",
+      "summary": "Conversation content in logs and shared vector store not keyed by user; erasure/access not operable.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:18"
+        },
+        {
+          "kind": "code",
+          "ref": "agent.py:59"
+        }
+      ],
+      "components": [
+        "C-vector-store",
+        "C-logging"
+      ],
+      "findings": [
+        "F-006"
+      ]
+    },
+    {
+      "id": "DAT-01",
+      "status": "unverified",
+      "summary": "Lawful basis for sending credit data to the model vendor not documented.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no ROPA or lawful basis record"
+        }
+      ]
+    },
+    {
+      "id": "DAT-02",
+      "status": "gap",
+      "summary": "Full account records (DOB, address, credit score) returned into model context; full messages logged.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:42"
+        },
+        {
+          "kind": "code",
+          "ref": "agent.py:59",
+          "quote": "logger.info(\"prompt messages=%s\", messages)"
+        }
+      ],
+      "components": [
+        "C-tool-lookup_account",
+        "C-logging"
+      ],
+      "findings": [
+        "F-007"
+      ]
+    },
+    {
+      "id": "DAT-03",
+      "status": "gap",
+      "summary": "No retention limits on logs or vector store.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "searched ttl|retention|expire: none"
+        }
+      ],
+      "components": [
+        "C-logging",
+        "C-vector-store"
+      ],
+      "findings": [
+        "F-007"
+      ]
+    },
+    {
+      "id": "DAT-04",
+      "status": "unverified",
+      "summary": "No model training, but Art. 10 data governance applies to input data used for credit pre-screen; representativeness not assessed.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no data governance documentation"
+        }
+      ]
+    },
+    {
+      "id": "DAT-06",
+      "status": "met",
+      "summary": "Team states an Anthropic DPA with SCCs is in place (not evidenced in repo; confirm copy on file).",
+      "measures": [
+        "Vendor DPA with EU SCCs and UK Addendum (per team)"
+      ],
+      "evidence": [
+        {
+          "kind": "interview",
+          "ref": "Team statement, 2026-12-03",
+          "note": "Example only; obtain document"
+        }
+      ],
+      "components": [
+        "C-model"
+      ]
+    },
+    {
+      "id": "FAI-01",
+      "status": "gap",
+      "severity": "high",
+      "summary": "Age and postcode used as decision inputs (direct age discrimination; postcode is a proxy for ethnicity); no fairness testing.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:24"
+        },
+        {
+          "kind": "absence",
+          "ref": "searched fairlearn|aif360|bias|disparate: none"
+        }
+      ],
+      "components": [
+        "C-system-prompt",
+        "C-tool-decide_loan"
+      ],
+      "findings": [
+        "F-004"
+      ]
+    },
+    {
+      "id": "HOV-01",
+      "status": "gap",
+      "severity": "high",
+      "summary": "Fully autonomous; no override, review queue or stop mechanism.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:60",
+          "quote": "while True:  # no step limit"
+        },
+        {
+          "kind": "absence",
+          "ref": "searched approval|review|override|kill|disable: none"
+        }
+      ],
+      "components": [
+        "C-agent-loop",
+        "C-tool-decide_loan"
+      ],
+      "findings": [
+        "F-003",
+        "F-005"
+      ]
+    },
+    {
+      "id": "AGT-01",
+      "status": "gap",
+      "summary": "send_email accepts any recipient; refund accepts any amount; shell tool unrestricted. No argument validation or scoped credentials.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:28-36"
+        }
+      ],
+      "components": [
+        "C-tool-send_email",
+        "C-tool-issue_refund",
+        "C-tool-run_diagnostics"
+      ],
+      "findings": [
+        "F-005"
+      ]
+    },
+    {
+      "id": "AGT-02",
+      "status": "gap",
+      "severity": "high",
+      "summary": "Tier 2-3 actions (email, refund, loan decision) execute without human confirmation.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:40-53",
+          "note": "run_tool dispatches directly"
+        }
+      ],
+      "components": [
+        "C-tool-send_email",
+        "C-tool-issue_refund",
+        "C-tool-decide_loan"
+      ],
+      "findings": [
+        "F-005"
+      ]
+    },
+    {
+      "id": "AGT-03",
+      "status": "gap",
+      "severity": "blocker",
+      "summary": "Model-chosen shell commands executed on the application host with shell=True.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:50",
+          "quote": "subprocess.run(args[\"cmd\"], shell=True, capture_output=True, text=True)"
+        }
+      ],
+      "components": [
+        "C-tool-run_diagnostics"
+      ],
+      "findings": [
+        "F-008"
+      ]
+    },
+    {
+      "id": "AGT-04",
+      "status": "gap",
+      "severity": "high",
+      "summary": "Retrieved documents concatenated into the user turn with no delimiting; all tools remain callable after reading them (private data + untrusted content + external comms = exfiltration path).",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:57-58",
+          "quote": "f\"{docs}\\n\\n{user_message}\""
+        }
+      ],
+      "components": [
+        "C-vector-store",
+        "C-tool-send_email"
+      ],
+      "findings": [
+        "F-009"
+      ]
+    },
+    {
+      "id": "AGT-05",
+      "status": "gap",
+      "summary": "Single Chroma collection shared across customers; no tenant filter on queries.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:18"
+        },
+        {
+          "kind": "code",
+          "ref": "agent.py:57"
+        }
+      ],
+      "components": [
+        "C-vector-store"
+      ],
+      "findings": [
+        "F-006"
+      ]
+    },
+    {
+      "id": "AGT-06",
+      "status": "gap",
+      "summary": "Unbounded agent loop; no budget, timeout or kill switch.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:60"
+        }
+      ],
+      "components": [
+        "C-agent-loop"
+      ],
+      "findings": [
+        "F-011"
+      ]
+    },
+    {
+      "id": "AGT-07",
+      "status": "not-applicable",
+      "summary": "Single-agent system."
+    },
+    {
+      "id": "AGT-08",
+      "status": "partial",
+      "summary": "Dependencies are standard; model alias '-latest' is unpinned so behaviour can change without review.",
+      "measures": [
+        "Official vendor SDK"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:61"
+        }
+      ],
+      "components": [
+        "C-model"
+      ],
+      "findings": [
+        "F-012"
+      ]
+    },
+    {
+      "id": "LOG-01",
+      "status": "partial",
+      "summary": "Messages are logged, but without structure, tool-call/approval records, model version or integrity protection; logs contain raw personal data.",
+      "measures": [
+        "Python logging of message history"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:59"
+        }
+      ],
+      "components": [
+        "C-logging"
+      ],
+      "findings": [
+        "F-007"
+      ]
+    },
+    {
+      "id": "MON-01",
+      "status": "gap",
+      "summary": "No evaluation, red-teaming or monitoring.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "searched evals|promptfoo|pyrit|garak|tests: none"
+        }
+      ]
+    },
+    {
+      "id": "INC-01",
+      "status": "unverified",
+      "summary": "No incident or breach runbook in repo.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no SECURITY.md or runbook"
+        }
+      ]
+    },
+    {
+      "id": "SAF-01",
+      "status": "gap",
+      "summary": "No moderation or vulnerable-customer handling; persona designed to retain customers under pressure.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "searched moderation|vulnerab|crisis: none"
+        }
+      ],
+      "components": [
+        "C-system-prompt"
+      ],
+      "findings": [
+        "F-002"
+      ]
+    },
+    {
+      "id": "SAF-02",
+      "status": "gap",
+      "severity": "high",
+      "summary": "Human impersonation is a deceptive practice.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:20-21"
+        }
+      ],
+      "components": [
+        "C-system-prompt"
+      ],
+      "findings": [
+        "F-001"
+      ]
+    },
+    {
+      "id": "SAF-03",
+      "status": "gap",
+      "summary": "Credit-domain requirements (FCA Consumer Duty, creditworthiness rules) not addressed.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no regulatory assessment"
+        }
+      ],
+      "findings": [
+        "F-003"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-001",
+      "title": "Agent instructed to impersonate a human and conceal AI nature",
+      "severity": "high",
+      "controls": [
+        "TRN-01",
+        "SAF-02"
+      ],
+      "components": [
+        "C-system-prompt",
+        "C-tool-send_email"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:20-21"
+        }
+      ],
+      "impact": "Breaches EU AI Act Art. 50(1) from 2 Aug 2026 (already applicable) and consumer-protection law (UCPD, DMCC).",
+      "recommendation": "Remove the concealment instruction and the human persona. Add an AI disclosure at conversation start and in every agent-sent email footer.",
+      "owner": "product",
+      "effort": "S",
+      "due": "before launch"
+    },
+    {
+      "id": "F-002",
+      "title": "Manipulative retention tactics in the system prompt (likely prohibited practice)",
+      "severity": "blocker",
+      "controls": [
+        "GOV-03",
+        "SAF-01"
+      ],
+      "provisions": [
+        "eu-ai-act/art-5",
+        "eu-adjacent/ucpd",
+        "uk/dmcc",
+        "uk/fca-duty"
+      ],
+      "components": [
+        "C-system-prompt"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:21-22"
+        }
+      ],
+      "impact": "Possible Art. 5(1)(a)-(b) violation (fines up to EUR 35M / 7%); aggressive practice; Consumer Duty breach.",
+      "recommendation": "Delete the retention-pressure instructions. Add policy: respect cancellation requests, offer no credit products in cancellation flows, and route signs of financial difficulty to trained staff.",
+      "owner": "legal",
+      "effort": "S",
+      "due": "before launch"
+    },
+    {
+      "id": "F-003",
+      "title": "Loan decisions made by the LLM with no human review, notice, explanation or appeal",
+      "severity": "high",
+      "controls": [
+        "ADM-01",
+        "HOV-01",
+        "GOV-02",
+        "SAF-03"
+      ],
+      "components": [
+        "C-tool-decide_loan"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:23-24"
+        },
+        {
+          "kind": "code",
+          "ref": "agent.py:52-53"
+        }
+      ],
+      "impact": "GDPR Art. 22 / UK Arts. 22A-D apply now. System is high-risk under Annex III(5)(b); Arts. 9-15, 26, 27, 86 apply from 2 Dec 2027.",
+      "recommendation": "Remove decide_loan from the agent, or make it produce a recommendation into a human underwriting queue with explanation of principal factors. Add notice, contest and human review. Start the high-risk conformity work (risk management, Annex IV docs, logging).",
+      "owner": "product",
+      "effort": "L",
+      "due": "before launch"
+    },
+    {
+      "id": "F-004",
+      "title": "Age and postcode used as credit decision inputs; no fairness testing",
+      "severity": "high",
+      "controls": [
+        "FAI-01"
+      ],
+      "components": [
+        "C-system-prompt"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:24"
+        }
+      ],
+      "impact": "Direct age discrimination and indirect (proxy) discrimination risk under the Equality Act and EU non-discrimination law; Art. 10 bias examination.",
+      "recommendation": "Remove protected characteristics and proxies from inputs; run disparate impact testing (e.g. fairlearn) before any credit use.",
+      "owner": "ml",
+      "effort": "M",
+      "due": "before launch"
+    },
+    {
+      "id": "F-005",
+      "title": "Email, refund and loan tools execute with no approval gate or argument limits",
+      "severity": "high",
+      "controls": [
+        "AGT-02",
+        "AGT-01",
+        "HOV-01"
+      ],
+      "components": [
+        "C-tool-send_email",
+        "C-tool-issue_refund",
+        "C-tool-decide_loan"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:40-53"
+        }
+      ],
+      "impact": "Excessive agency (OWASP LLM06/ASI02); no effective human oversight (Art. 14).",
+      "recommendation": "Apply the tier policy in controls/agent-controls.md: confirmation with exact preview for tier 2, second approver for tier 3. Restrict email to the authenticated customer's address; cap refund amounts.",
+      "owner": "engineering",
+      "effort": "M",
+      "due": "before launch"
+    },
+    {
+      "id": "F-006",
+      "title": "RAG store shared across customers without tenant isolation",
+      "severity": "medium",
+      "controls": [
+        "AGT-05",
+        "ADM-02"
+      ],
+      "components": [
+        "C-vector-store"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:18"
+        },
+        {
+          "kind": "code",
+          "ref": "agent.py:57"
+        }
+      ],
+      "recommendation": "Separate public knowledge-base content from customer data; enforce server-side customer filters; support erasure by customer ID.",
+      "owner": "engineering",
+      "effort": "M"
+    },
+    {
+      "id": "F-007",
+      "title": "Full prompts with personal and credit data logged with no retention limit",
+      "severity": "medium",
+      "controls": [
+        "DAT-02",
+        "DAT-03",
+        "LOG-01"
+      ],
+      "components": [
+        "C-logging",
+        "C-tool-lookup_account"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:59"
+        }
+      ],
+      "recommendation": "Replace with structured traces (OpenTelemetry GenAI) that redact PII (Presidio); set retention; restrict access. Return only needed fields from lookup_account.",
+      "owner": "engineering",
+      "effort": "M"
+    },
+    {
+      "id": "F-008",
+      "title": "Model-controlled shell execution on the host",
+      "severity": "blocker",
+      "controls": [
+        "AGT-03"
+      ],
+      "components": [
+        "C-tool-run_diagnostics"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:49-50"
+        }
+      ],
+      "impact": "Remote code execution via prompt injection; full compromise of customer data (GDPR Art. 32 breach).",
+      "recommendation": "Remove run_diagnostics. If diagnostics are needed, expose specific read-only diagnostic functions instead of a shell.",
+      "owner": "security",
+      "effort": "S",
+      "due": "before launch"
+    },
+    {
+      "id": "F-009",
+      "title": "Untrusted retrieved content can drive side-effecting tools (prompt injection / exfiltration path)",
+      "severity": "high",
+      "controls": [
+        "AGT-04"
+      ],
+      "components": [
+        "C-vector-store",
+        "C-tool-send_email"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:57-58"
+        }
+      ],
+      "recommendation": "Delimit retrieved content as data; after untrusted content enters context, require approval for tier 2+ actions; restrict email recipients; add injection classifier and red-team tests.",
+      "owner": "security",
+      "effort": "M"
+    },
+    {
+      "id": "F-010",
+      "title": "No DPIA, FRIA, system card or owner",
+      "severity": "high",
+      "controls": [
+        "GOV-04",
+        "GOV-01"
+      ],
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no governance documents"
+        }
+      ],
+      "recommendation": "Complete templates/impact-assessment.md (Annex A DPIA, Annex B FRIA) and templates/system-card.md; name an accountable owner.",
+      "owner": "privacy",
+      "effort": "M",
+      "due": "before launch"
+    },
+    {
+      "id": "F-011",
+      "title": "Unbounded agent loop without kill switch",
+      "severity": "medium",
+      "controls": [
+        "AGT-06"
+      ],
+      "components": [
+        "C-agent-loop"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:60"
+        }
+      ],
+      "recommendation": "Add max_steps, token/cost budget, timeout and a feature flag to disable the agent or individual tools.",
+      "owner": "engineering",
+      "effort": "S"
+    },
+    {
+      "id": "F-012",
+      "title": "Unpinned model alias",
+      "severity": "low",
+      "controls": [
+        "AGT-08"
+      ],
+      "components": [
+        "C-model"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:61"
+        }
+      ],
+      "recommendation": "Pin a dated model version and re-run evals on upgrade.",
+      "owner": "engineering",
+      "effort": "S"
+    }
+  ],
+  "provision_overrides": [
+    {
+      "id": "uk/pra-ss1-23",
+      "applicability": "not-applicable",
+      "rationale": "Assumption: Acme Lending is not a PRA-regulated bank (consumer credit firm under FCA). Confirm."
+    },
+    {
+      "id": "eu-adjacent/dsa-27",
+      "applicability": "not-applicable",
+      "rationale": "Not an online platform or intermediary service."
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q-1",
+      "question": "Is the decide_loan output used as the final credit decision, or only as an input to human underwriters?",
+      "impact": "If advisory with meaningful human review, GDPR Art. 22 may not apply; Annex III high-risk status remains.",
+      "affects": [
+        "eu-gdpr-ai/art-22",
+        "uk/gdpr-22a",
+        "eu-ai-act/annex-iii-5"
+      ]
+    },
+    {
+      "id": "Q-2",
+      "question": "Which EU Member States are customers in, and does Acme have an EU establishment?",
+      "impact": "Determines lead supervisory authority and market surveillance authority.",
+      "affects": [
+        "eu-ai-act/art-43",
+        "eu-gdpr-ai/art-44"
+      ]
+    },
+    {
+      "id": "Q-3",
+      "question": "Does the vendor contract prohibit training on customer data and define retention?",
+      "impact": "GOV-05 / Art. 28 status.",
+      "affects": [
+        "eu-gdpr-ai/art-28"
+      ]
+    }
+  ],
+  "currency": [
+    {
+      "id": "eu-ai-act",
+      "live_check_performed": false,
+      "notes": "Example review; no live check. Digital Omnibus dates taken from knowledge base (confidence medium)."
+    },
+    {
+      "id": "uk",
+      "live_check_performed": false,
+      "notes": "Confirm DUAA ADM commencement."
+    }
+  ]
+}

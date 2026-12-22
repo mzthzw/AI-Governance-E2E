@@ -1,0 +1,19 @@
+{
+  "url": "https://www.legislation.gov.uk/uksi/2003/2426",
+  "fetched_from": "https://www.legislation.gov.uk/uksi/2003/2426/data.xml",
+  "licence": "Contains public sector information licensed under the Open Government Licence v3.0 (legislation.gov.uk).",
+  "version": "revised (latest available), publisher updated 2026-10-01",
+  "unapplied_effects": 2,
+  "id": "uk-pecr-text",
+  "regime": "uk",
+  "title": "Privacy and Electronic Communications (EC Directive) Regulations 2003",
+  "retrieved": "2026-12-04T10:12:55+00:00",
+  "sha256": "81a542ef2dabe54b9c40e191e9ec98bb11286514fddca307c7ead1644860f52e",
+  "counts": {
+    "act": 1,
+    "section": 50,
+    "paragraph": 274,
+    "schedule": 3,
+    "part": 5
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "url": "https://www.legislation.gov.uk/ukpga/2024/13",
+  "fetched_from": "https://www.legislation.gov.uk/ukpga/2024/13/data.xml",
+  "licence": "Contains public sector information licensed under the Open Government Licence v3.0 (legislation.gov.uk).",
+  "version": "revised (latest available), publisher updated 2026-11-02",
+  "unapplied_effects": 4,
+  "id": "uk-dmcc-text",
+  "regime": "uk",
+  "title": "Digital Markets, Competition and Consumers Act 2024",
+  "retrieved": "2026-12-04T10:12:47+00:00",
+  "sha256": "30ceab84e09d5ead4b7565c31383cfe19c6d8451f1784f0c45e2bae95f07607c",
+  "counts": {
+    "act": 1,
+    "part": 24,
+    "chapter": 28,
+    "section": 340,
+    "paragraph": 2688,
+    "heading": 61,
+    "schedule": 30
+  }
+}

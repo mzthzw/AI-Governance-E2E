@@ -1,0 +1,174 @@
+# Triage of the Consumer Credit Act 1974 (revised text, legislation.gov.uk, publisher update 30 Sep 2026).
+# Format: laws/README.md. Since 1 Apr 2014 consumer credit is an FCA-regulated activity under FSMA 2000:
+# the licensing regime (Parts I and III), advertising rules (most of Part IV) and creditworthiness
+# (ss. 55A-55B) are repealed and replaced by FCA rules (CONC), which this text does not contain.
+# What remains binds creditors, owners, credit-brokers and credit reference agencies in relation to
+# regulated agreements; whether an agreement is regulated (s. 8(3), RAO Ch. 14A, exemptions) is a
+# reviewer decision. Regulated deferred payment (BNPL) agreements carry specific carve-outs.
+instrument: uk-cca-1974-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Part I (repealed)
+  part-i: {kind: reference, note: "Repealed: OFT functions transferred to FCA under FSMA 2000."}
+
+  # ---------------------------------------------------------------- Part II Definitions
+  part-ii: {kind: definitions, note: "Credit, regulated agreement types, linked transactions, total charge for credit."}
+  s-8: {kind: classification, requires: [credit], decide: reviewer, controls: [GOV-02, SAF-03], note: "Decide whether the agreements the system originates, brokers or services are regulated credit agreements (s. 8(3), RAO Ch. 14A)."}
+  s-16: {kind: reference, note: "Repealed; exemptions now in the RAO."}
+  s-16a: {kind: reference, note: "Repealed."}
+  s-16b: {kind: reference, note: "Repealed."}
+  s-16c: {kind: reference, note: "Repealed."}
+
+  # ---------------------------------------------------------------- Part III (repealed)
+  part-iii: {kind: reference, note: "Repealed: licensing replaced by FCA authorisation (FSMA s. 19); unauthorised lending/broking makes agreements unenforceable under FSMA ss. 26-27."}
+
+  # ---------------------------------------------------------------- Part IV Seeking business
+  part-iv: {kind: reference, note: "Ss. 43-47, 51-54 repealed (financial promotions now FCA CONC 3)."}
+  s-48: {kind: definitions}
+  s-49: {kind: prohibition, requires: [credit], decide: reviewer, note: "Offence to canvass debtor-creditor agreements off trade premises (in-person visits); rarely relevant to online AI."}
+  s-50:
+    kind: prohibition
+    requires: [credit]
+    applies_if: [direct-marketing, outbound-communications, children, consumer-facing]
+    decide: reviewer
+    controls: [DAT-05, SAF-01]
+    note: "Offence to send a minor, for gain, any document inviting them to borrow or seek credit; covers AI-generated or targeted marketing that reaches under-18s."
+
+  # ---------------------------------------------------------------- Part V Entry into agreements
+  part-v:
+    kind: obligation
+    requires: [credit]
+    decide: reviewer
+    controls: [TRN-04, SAF-03]
+    note: "Pre-contract disclosure, form and execution of agreements, copies, withdrawal and cancellation; regulated agreements only. Electronic execution allowed."
+  s-55: {kind: obligation, requires: [credit], decide: reviewer, controls: [TRN-04, SAF-03], note: "Prescribed pre-contract information (Disclosure Regs 2010); non-compliance makes the agreement enforceable only by court order. Explanations and creditworthiness are now FCA CONC 4/5."}
+  s-55a: {kind: reference, note: "Repealed (adequate explanations now CONC 4.2)."}
+  s-55b: {kind: reference, note: "Repealed (creditworthiness assessment now CONC 5.2A)."}
+  s-56:
+    kind: obligation
+    requires: [credit]
+    decide: reviewer
+    controls: [SAF-02, TRN-04, LOG-01]
+    note: "Antecedent negotiations by a broker or supplier are deemed done as the creditor's agent and include representations in communications/ads; chatbot statements to prospective debtors can bind the creditor. Exclusion terms void (subs. 3)."
+  s-59: {kind: reference, note: "Agreements to enter future regulated agreements are void."}
+  s-65: {kind: enforcement}
+  s-66a: {kind: right, requires: [credit], decide: reviewer, controls: [ADM-02], note: "14-day right to withdraw without reason; ensure the withdrawal route (oral or electronic) works through AI channels."}
+  s-74: {kind: scope}
+
+  # ---------------------------------------------------------------- Part VA (repealed)
+  part-va: {kind: reference, note: "Repealed."}
+
+  # ---------------------------------------------------------------- Part VI During currency
+  part-vi:
+    kind: obligation
+    requires: [credit]
+    decide: reviewer
+    controls: [TRN-04]
+    note: "Statements, notices of variation, arrears and default sums; regulated agreements only."
+  s-75: {kind: obligation, requires: [credit], decide: reviewer, note: "Creditor jointly liable for supplier misrepresentation/breach on items £100-£30,000 financed under DCS agreements."}
+  s-75a: {kind: obligation, requires: [credit], decide: reviewer, note: "Linked-credit liability where s. 75 does not apply (cash price over £30,000); see s. 75A(6)-(8) limits."}
+  s-81: {kind: reference, note: "Repealed."}
+  s-82a: {kind: reference, note: "Repealed."}
+  s-83: {kind: right, requires: [credit], decide: reviewer, controls: [AGT-02], note: "Debtor not liable for misuse of a credit facility by an unauthorised person; relevant to agents initiating payments."}
+  s-84: {kind: right, requires: [credit], decide: reviewer, controls: [AGT-02]}
+  s-86a: {kind: authorities}
+  s-86b: {kind: obligation, requires: [credit], decide: reviewer, controls: [TRN-04, SAF-01], note: "Arrears notices; automated collections must still send prescribed notices (CONC 7 adds vulnerability treatment)."}
+
+  # ---------------------------------------------------------------- Part VII Default and termination
+  part-vii:
+    kind: obligation
+    requires: [credit]
+    decide: reviewer
+    controls: [ADM-01, HOV-01, AGT-02]
+    note: "Default notices before enforcement, early settlement, termination statements; automated enforcement steps must follow these."
+  s-94: {kind: right, requires: [credit], decide: reviewer, note: "Right to settle early."}
+  s-99: {kind: right, requires: [credit], decide: reviewer}
+  s-101: {kind: right, requires: [credit], decide: reviewer}
+  s-104: {kind: scope}
+
+  # ---------------------------------------------------------------- Part VIII Security
+  part-viii: {kind: obligation, requires: [credit], decide: reviewer, note: "Securities, sureties and pawn (ss. 114-122 pawnbrokers only)."}
+  s-106: {kind: enforcement}
+  s-112: {kind: reference, note: "Repealed."}
+  s-113: {kind: scope}
+  s-115: {kind: reference, note: "Repealed."}
+  s-125: {kind: reference}
+  s-126: {kind: enforcement}
+
+  # ---------------------------------------------------------------- Part IX Judicial control
+  part-ix: {kind: enforcement, note: "Court orders: enforcement, time orders, protection orders, variation."}
+  s-137: {kind: reference, note: "Repealed (extortionate credit replaced by unfair relationships)."}
+  s-138: {kind: reference, note: "Repealed."}
+  s-139: {kind: reference, note: "Repealed."}
+  s-140: {kind: reference, note: "Repealed."}
+  s-140a:
+    kind: obligation
+    requires: [credit]
+    decide: reviewer
+    controls: [FAI-01, SAF-02, ADM-01, GOV-03]
+    note: "Court may reopen any credit agreement (regulated or not) whose relationship is unfair because of terms, enforcement or anything done by or for the creditor, e.g. opaque AI pricing, undisclosed commissions, exploiting vulnerability."
+  s-140b: {kind: enforcement}
+  s-140c: {kind: definitions}
+  s-140d: {kind: reference, note: "Repealed."}
+
+  # ---------------------------------------------------------------- Part X Ancillary credit businesses
+  part-x: {kind: reference, note: "Ss. 146-152, 156, 160A repealed; ancillary credit activities now FCA-authorised."}
+  s-145: {kind: definitions, note: "Credit-brokerage, debt-adjusting, debt-counselling, credit reference agencies etc."}
+  s-153: {kind: definitions}
+  s-154: {kind: prohibition, requires: [credit], decide: reviewer, note: "Offence to canvass credit-brokerage, debt or credit-information services off trade premises."}
+  s-155: {kind: right, requires: [credit], decide: reviewer, note: "Brokerage fees above £5 recoverable if the introduction does not lead to a relevant agreement within the period in subs. (1)."}
+  s-157:
+    kind: obligation
+    requires: [credit, uses-consumer-reports]
+    decide: reviewer
+    controls: [ADM-01, TRN-05]
+    note: "If a creditor declines on the basis of credit reference agency information (incl. as an input to an AI decision), it must say so and give the agency's details; on request, disclose agencies consulted. Decide whether the prospective agreements are regulated (s. 8) and not excluded (consumer hire, secured on land: subs. (4))."
+  s-158: {kind: obligation, requires: [consumer-reporting-agency], controls: [ADM-02], note: "Credit reference agencies only: supply the consumer's file (partnerships/unincorporated bodies; individuals use UK GDPR Art. 15)."}
+  s-159: {kind: obligation, requires: [consumer-reporting-agency], controls: [ADM-02], note: "Credit reference agencies: remove/amend or add a correction notice on objection."}
+  s-160: {kind: obligation, requires: [consumer-reporting-agency], decide: reviewer, note: "Credit reference agencies with an FCA direction only. Decide whether the agency holds such a direction."}
+
+  # ---------------------------------------------------------------- Part XI Enforcement
+  part-xi: {kind: enforcement}
+  s-161: {kind: authorities}
+  s-166: {kind: authorities}
+  s-172: {kind: reference, note: "Statements under ss. 77-79, 97, 107-110 bind the creditor; errors in automated statements matter."}
+  s-173: {kind: reference, note: "Terms inconsistent with the Act's protections are void."}
+
+  # ---------------------------------------------------------------- Part XII Supplemental
+  s-174: {kind: reference, note: "Repealed."}
+  s-174a: {kind: authorities}
+  s-175: {kind: obligation, requires: [credit], decide: reviewer, note: "Persons deemed agents must pass on notices and payments to the creditor or owner."}
+  s-176: {kind: reference, note: "Service of documents."}
+  s-176a: {kind: reference, note: "Electronic transmission of documents permitted with consent; relevant to AI-channel delivery of notices."}
+  s-177: {kind: scope}
+  s-178: {kind: scope}
+  s-179: {kind: authorities}
+  s-180: {kind: authorities}
+  s-181: {kind: authorities}
+  s-182: {kind: authorities}
+  s-183: {kind: authorities}
+  s-184: {kind: definitions}
+  s-185: {kind: definitions}
+  s-186: {kind: definitions}
+  s-187: {kind: definitions}
+  s-187a: {kind: definitions}
+  s-188: {kind: definitions}
+  s-189: {kind: definitions}
+  s-189a: {kind: reference, note: "Repealed."}
+  s-189b: {kind: definitions}
+  s-189c: {kind: definitions}
+  s-189d: {kind: final}
+  s-190: {kind: final}
+  s-191: {kind: scope}
+  s-192: {kind: final}
+  s-193: {kind: final}
+
+  # ---------------------------------------------------------------- Schedules
+  sch-a1: {kind: authorities, note: "Consumer Credit Appeals Tribunal (functions transferred to the First-tier Tribunal)."}
+  sch-1: {kind: enforcement, note: "Table of offences and penalties."}
+  sch-2: {kind: reference, note: "Examples of terminology."}
+  sch-2a: {kind: definitions}
+  sch-3: {kind: final}
+  "sch-4.": {kind: amending}
+  sch-5: {kind: final}

@@ -1,0 +1,21 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006L0054-20260619",
+  "fetched_from": "https://publications.europa.eu/resource/celex/02006L0054-20260619",
+  "celex": "02006L0054-20260619",
+  "version": "consolidated 2026-06-19",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "id": "eu-gender-eq-text",
+  "regime": "eu-adjacent",
+  "title": "Directive 2006/54/EC (Gender Equality Recast Directive)",
+  "retrieved": "2026-12-04T10:10:34+00:00",
+  "sha256": "ad5898110833a4e3edb464b57bcb5e98d73d0cd06522ea51d5383c48e2ae43da",
+  "counts": {
+    "act": 1,
+    "title": 4,
+    "article": 35,
+    "paragraph": 37,
+    "chapter": 6,
+    "division": 2,
+    "annex": 2
+  }
+}

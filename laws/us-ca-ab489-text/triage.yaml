@@ -1,0 +1,16 @@
+# Triage of California AB 489 (Stats. 2025, ch. 615), Bus. & Prof. Code 4999.8-4999.9 (Health
+# Advice From Artificial Intelligence), in force 1 Jan 2026 (publisher's history note; default
+# effective date for non-urgency statutes).
+instrument: us-ca-ab489-text
+rules:
+  root: {kind: reference}
+  s-4999.8: {kind: definitions}
+  s-4999.9:
+    kind: prohibition
+    applies_if: [healthcare, chatbot, consumer-facing]
+    applies_from: 2026-01-01
+    controls: [SAF-02, TRN-01]
+    provisions: [us-ca/ab489]
+    note: "No term, letter or phrase in the advertising or functionality of an AI system that indicates or implies that care, advice, reports or assessments come from a licensed health care professional (c); licensure title-protection rules apply to AI developers and deployers (b); each use is a separate violation (d)."
+  s-4999.9.a: {kind: enforcement}
+  s-4999.9.d: {kind: enforcement}

@@ -1,0 +1,74 @@
+# Triage of Directive (EU) 2024/2853 (Product Liability Directive), consolidated 18 Nov 2024.
+# Format: laws/README.md. A strict-liability directive: it creates no conduct duties as such.
+# Dates: Art. 2(1) (products placed on the market after 8 Dec 2026), Art. 22 (transposition by 9 Dec 2026), Art. 21.
+instrument: eu-pld-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope}
+  art-2: {kind: scope, note: "Applies to products placed on the market or put into service after 8 Dec 2026; excludes non-commercial FOSS (para. 2)."}
+  art-3: {kind: scope, note: "Maximum harmonisation."}
+  art-4: {kind: definitions, note: "'Product' includes software (incl. AI systems) and digital manufacturing files; 'component' includes related services."}
+
+  # ---------------------------------------------------------------- Chapter II
+  art-5:
+    kind: right
+    applies_if: [consumer-facing, digital-product, connected-product, medical-device]
+    roles: [provider, importer, distributor]
+    applies_from: 2026-12-09
+    decide: reviewer
+    provisions: [eu-adjacent/pld]
+    note: "Natural persons harmed by a defective product may claim compensation (via national transposition); confirm the system is placed on the EU market as a product after 8 Dec 2026."
+  art-6: {kind: definitions, note: "Compensable damage: death, personal injury incl. psychological health, property, destruction or corruption of non-professional data."}
+  art-7:
+    kind: obligation
+    applies_if: [consumer-facing, digital-product, connected-product, medical-device]
+    roles: [provider, importer, distributor]
+    applies_from: 2026-12-09
+    controls: [MON-01, SAF-01, AGT-08, INC-01, TRN-04]
+    provisions: [eu-adjacent/pld]
+    decide: reviewer
+    note: "Not a conduct duty but the liability standard: product must give the safety persons are entitled to expect or that law requires, incl. continued learning (2(c)), interconnection (2(d)), cybersecurity (2(f)). Via national transposition."
+  art-8:
+    kind: classification
+    roles: [provider, importer, distributor]
+    applies_from: 2026-12-09
+    decide: reviewer
+    provisions: [eu-adjacent/pld]
+    controls: [GOV-05]
+    note: "Who is liable: manufacturer, component manufacturer, importer/EU rep/fulfilment provider, substantial modifier (para. 2), subsidiarily distributors and marketplaces (paras. 3-4). Record the organisation's position."
+  art-8.5: {kind: authorities}
+  art-9: {kind: enforcement, note: "Court-ordered disclosure of evidence; confidentiality safeguards."}
+  art-9.1:
+    kind: obligation
+    roles: [provider, importer, distributor]
+    applies_from: 2026-12-09
+    decide: reviewer
+    controls: [LOG-01, TRN-04, GOV-01]
+    note: "Defendant must disclose relevant evidence on court order; failure presumes defectiveness (Art. 10(2)(a)). Keep design, eval and log records able to be produced."
+  art-10: {kind: enforcement, note: "Burden of proof and presumptions; non-compliance with mandatory safety requirements (e.g. AI Act, CRA) presumes defect (para. 2(b)); technical complexity eases proof (para. 4)."}
+  art-11: {kind: enforcement, note: "Exemptions. Para. 2: no 'later defect' defence for software, updates, or missing safety updates within the manufacturer's control."}
+
+  # ---------------------------------------------------------------- Chapter III
+  art-12: {kind: enforcement}
+  art-13: {kind: enforcement}
+  art-14: {kind: enforcement}
+  art-15:
+    kind: obligation
+    roles: [provider, importer, distributor]
+    applies_from: 2026-12-09
+    decide: reviewer
+    note: "Liability to the injured person cannot be excluded or limited by contract (e.g. ToS disclaimers); check terms do not purport to."
+  art-16: {kind: enforcement}
+  art-17: {kind: enforcement}
+
+  # ---------------------------------------------------------------- Chapter IV
+  art-18: {kind: authorities, note: "Member State option to remove the development-risk defence; check national law."}
+  art-19: {kind: authorities}
+  art-20: {kind: authorities}
+  art-21: {kind: final, note: "Directive 85/374/EEC repealed from 9 Dec 2026 but still governs products placed on the market before then."}
+  art-22: {kind: final}
+  art-23: {kind: final}
+  art-24: {kind: final}
+  annex-1: {kind: reference, note: "Correlation table."}

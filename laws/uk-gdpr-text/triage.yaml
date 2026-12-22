@@ -1,0 +1,208 @@
+# Triage of the UK GDPR (retained Regulation (EU) 2016/679), legislation.gov.uk revised text
+# as updated to 24 Nov 2026, incl. amendments by the Data (Use and Access) Act 2025 (DUAA):
+# Art. 6(1)(ea) + Annex 1 (recognised legitimate interests), Art. 8A (compatible purposes),
+# Arts. 22A-22D (automated decision-making, replacing Art. 22), Art. 25(1A) (children),
+# Chapter 5 transfer test, Chapter 8A (research). Triaged as the text stands; the publisher
+# lists 5 unapplied effects, so check the live text for later changes.
+# Articles shown as omitted (". . .") are kept as reference. Read with the DPA 2018.
+instrument: uk-gdpr-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope}
+  art-2: {kind: scope, note: "Material scope; household exemption; law enforcement and intelligence processing fall under DPA 2018 Parts 3-4."}
+  art-3: {kind: scope, note: "Applies to non-UK controllers/processors offering goods or services to, or monitoring, people in the UK (3(2))."}
+  art-4: {kind: definitions}
+  art-4a: {kind: definitions}
+
+  # ---------------------------------------------------------------- Chapter II
+  art-5:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [controller]
+    controls: [DAT-01, DAT-02, DAT-03, MON-01]
+    provisions: [uk/gdpr-5-6]
+    note: "Lawfulness, purpose limitation, minimisation, accuracy (incl. AI outputs about people), storage limitation, security; 5(2) accountability."
+  art-6: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [DAT-01], provisions: [uk/gdpr-5-6], note: "Lawful basis per purpose; (ea) recognised legitimate interests only for Annex 1 conditions; (f) needs a balancing test."}
+  art-6.3: {kind: scope}
+  art-6.6: {kind: authorities}
+  art-6.7: {kind: authorities}
+  art-6.8: {kind: authorities}
+  art-6.9: {kind: authorities}
+  art-6.10: {kind: authorities}
+  art-6.11: {kind: scope, note: "Examples of legitimate interests: direct marketing, intra-group transmission, network security."}
+  art-6.12: {kind: definitions}
+  art-7: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [DAT-01], decide: reviewer, note: "Only where consent is the basis: demonstrable, distinguishable, withdrawable, freely given."}
+  art-8:
+    kind: obligation
+    applies_if: [children]
+    requires: [personal-data]
+    roles: [controller]
+    controls: [DAT-05]
+    decide: reviewer
+    note: "Consent-based information society services offered directly to children: parental consent below 13."
+  art-8.2a: {kind: authorities}
+  art-8.2b: {kind: authorities}
+  art-8.3: {kind: scope}
+  art-8.4: {kind: scope}
+  art-8za: {kind: authorities, note: "Power to make age-verification regulations; none assumed in force. Check."}
+  art-8a: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [DAT-01], note: "Compatibility test before re-using data for a new purpose (e.g. training on user content); consent-based data only per 8A(4)."}
+  art-8a.5: {kind: authorities}
+  art-8a.6: {kind: authorities}
+  art-8a.7: {kind: authorities}
+  art-8a.8: {kind: authorities}
+  art-9: {kind: obligation, applies_if: [special-category-data, biometrics], requires: [personal-data], roles: [controller], controls: [DAT-05], note: "Prohibition unless an Art. 9(2) condition (and DPA 2018 Sch. 1 condition where required) applies."}
+  art-9.3a: {kind: definitions}
+  art-9.4: {kind: scope}
+  art-9.5: {kind: scope}
+  art-10: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [DAT-05], decide: reviewer, note: "Only if criminal convictions/offences data is processed: official authority or DPA 2018 Sch. 1 condition."}
+  art-11: {kind: scope}
+  art-11a: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter III
+  chap-iii: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02], provisions: [uk/gdpr-15]}
+  art-12: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-02, TRN-05], note: "Concise, intelligible information; respond within the applicable time period (Art. 12A)."}
+  art-12.6a: {kind: authorities}
+  art-12.6b: {kind: authorities}
+  art-12a.: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-02], note: "One month from the relevant time, extendable by two months with reasons."}
+  art-13: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [TRN-05], provisions: [uk/gdpr-13], note: "Privacy notice at collection; 13(2)(f) automated decision-making information."}
+  art-14: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [TRN-05], provisions: [uk/gdpr-13], note: "Data not obtained from the data subject (scraped, third-party, RAG sources); 14(5) exemptions, 14(7) public notice when relied on."}
+  art-15: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02, ADM-01], provisions: [uk/gdpr-15], note: "Access; reasonable and proportionate search (15(1A))."}
+  art-16: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02], provisions: [uk/gdpr-15], note: "Rectification, incl. inaccurate AI outputs about a person."}
+  art-17: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02, DAT-03], provisions: [uk/gdpr-15]}
+  art-17.4: {kind: definitions}
+  art-17.5: {kind: definitions}
+  art-18: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02]}
+  art-19: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-02]}
+  art-20: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02]}
+  art-21: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02, ADM-03], provisions: [uk/gdpr-15], note: "Objection to processing based on 6(1)(e), (ea) or (f), incl. profiling."}
+  art-21.2: {kind: right, applies_if: [direct-marketing], requires: [personal-data], roles: [controller], controls: [ADM-03], note: "Absolute right to object to direct marketing incl. related profiling."}
+  art-21.3: {kind: right, applies_if: [direct-marketing], requires: [personal-data], roles: [controller], controls: [ADM-03]}
+  art-21.4: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [TRN-05, ADM-03], note: "Bring the right to object explicitly to attention at the first communication."}
+  art-22: {kind: reference, note: "Omitted by DUAA 2025; replaced by Arts. 22A-22D."}
+  art-22a:
+    kind: classification
+    applies_if: [consequential-decisions, employment, credit, insurance, housing, education, public-sector]
+    requires: [personal-data]
+    roles: [controller]
+    controls: [ADM-01, HOV-01]
+    provisions: [uk/gdpr-22a]
+    decide: reviewer
+    note: "Decide whether decisions are solely automated (no meaningful human involvement) and significant (legal or similarly significant effect); record the outcome."
+  art-22b:
+    kind: prohibition
+    applies_if: [consequential-decisions, employment, credit, insurance, housing, education, public-sector]
+    requires: [personal-data]
+    roles: [controller]
+    controls: [ADM-01, HOV-01, DAT-05]
+    provisions: [uk/gdpr-22a]
+    decide: reviewer
+    note: "No solely automated significant decision based on special-category data (unless 22B(2)-(3)) or on processing relying on recognised legitimate interests (22B(4))."
+  art-22c:
+    kind: obligation
+    applies_if: [consequential-decisions, employment, credit, insurance, housing, education, public-sector]
+    requires: [personal-data]
+    roles: [controller]
+    controls: [ADM-01, HOV-01, AGT-02]
+    provisions: [uk/gdpr-22a]
+    decide: reviewer
+    note: "Solely automated significant decisions: information, representations, human intervention and contest."
+  art-22d: {kind: authorities}
+  art-23: {kind: scope, note: "Restrictions by regulations; see DPA 2018 Schs. 2-4 exemptions."}
+
+  # ---------------------------------------------------------------- Chapter IV
+  art-24: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [GOV-01, GOV-04]}
+  art-25: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [DAT-02, DAT-03, AGT-01, AGT-05], provisions: [uk/gdpr-25-32]}
+  art-25.1a: {kind: obligation, applies_if: [children], requires: [personal-data], roles: [controller], controls: [DAT-05], provisions: [uk/aadc], decide: reviewer, note: "Information society services likely to be accessed by children: take account of the children's higher protection matters."}
+  art-25.1b: {kind: definitions}
+  art-25.3: {kind: reference}
+  art-25.4: {kind: scope}
+  art-25.5: {kind: definitions}
+  art-26: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [GOV-05], decide: reviewer, note: "Only for joint controllers."}
+  art-27: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-01], decide: reviewer, note: "Only for non-UK controllers/processors caught by Art. 3(2): appoint a UK representative."}
+  art-28: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-05, AGT-08], note: "Processor contracts with model API, hosting and observability vendors; sub-processor authorisation."}
+  art-28.5: {kind: reference}
+  art-28.6: {kind: reference}
+  art-28.7: {kind: reference, note: "Omitted."}
+  art-28.8: {kind: authorities}
+  art-29: {kind: obligation, applies_if: [personal-data], roles: [processor, controller], controls: [GOV-05, AGT-01]}
+  art-30: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-01, DAT-01], note: "Records of processing; <250 staff exemption rarely covers regular AI processing."}
+  art-31: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-01], note: "Cooperate with the Information Commission on request."}
+  art-32: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [AGT-01, AGT-03, AGT-04, AGT-05, DAT-02], provisions: [uk/gdpr-25-32]}
+  art-32.3: {kind: reference}
+  art-33: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [INC-01, LOG-01], note: "Notify the Information Commission within 72 hours; processor informs controller; document breaches."}
+  art-34: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [INC-01]}
+  art-35: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [GOV-04], provisions: [uk/gdpr-35], note: "DPIA before likely high-risk processing; ICO list names innovative technology, profiling and children's data."}
+  art-35.4: {kind: authorities}
+  art-35.5: {kind: authorities}
+  art-35.6: {kind: reference, note: "Omitted."}
+  art-35.10: {kind: scope}
+  art-36: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [GOV-04], decide: reviewer, note: "Prior consultation only if the DPIA shows high residual risk."}
+  art-36.4: {kind: authorities}
+  art-36.4a: {kind: definitions}
+  art-36.5: {kind: scope}
+  art-37: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-01], decide: reviewer, note: "DPO mandatory for public bodies, large-scale systematic monitoring or large-scale special-category processing as a core activity."}
+  art-38: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-01], decide: reviewer, note: "Only where a DPO is designated."}
+  art-39: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-01], decide: reviewer, note: "Only where a DPO is designated."}
+  art-40: {kind: reference, note: "Codes of conduct are voluntary."}
+  art-41: {kind: authorities}
+  art-42: {kind: reference, note: "Certification is voluntary."}
+  art-43: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter V
+  chap-v: {kind: authorities}
+  art-44: {kind: reference, note: "Omitted; see Art. 44A."}
+  art-44a: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [DAT-06, GOV-05], provisions: [uk/transfers], note: "Transfers outside the UK only under regulations (Art. 45A), appropriate safeguards (Art. 46) or derogations (Art. 49)."}
+  art-45: {kind: reference, note: "Omitted; see Art. 45A."}
+  art-45a: {kind: authorities, note: "Secretary of State adequacy-type regulations (e.g. EEA, UK-US data bridge)."}
+  art-45b: {kind: authorities}
+  art-45c: {kind: authorities}
+  art-46: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [DAT-06], provisions: [uk/transfers], note: "IDTA, Addendum or other safeguards plus a reasonable and proportionate data protection test (46(1A), (6))."}
+  art-47: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [DAT-06], decide: reviewer, note: "Only where binding corporate rules are relied on."}
+  art-47a: {kind: authorities}
+  art-48: {kind: reference, note: "Omitted."}
+  art-49: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [DAT-06], decide: reviewer, note: "Derogations are narrow and not for systematic transfers."}
+  art-49.4a: {kind: authorities}
+  art-49.5: {kind: reference, note: "Omitted."}
+  art-49.5a: {kind: reference, note: "Omitted."}
+  art-49a: {kind: authorities}
+  art-50: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapters VI-VII
+  chap-vi: {kind: authorities, note: "The Information Commission (formerly the Information Commissioner)."}
+  chap-vii: {kind: reference, note: "EU cooperation and consistency; omitted in the UK text."}
+
+  # ---------------------------------------------------------------- Chapter VIII
+  chap-viii: {kind: enforcement}
+  art-82: {kind: enforcement, note: "Civil liability of controllers and processors."}
+  art-83: {kind: enforcement, note: "Fines up to GBP 17.5m / 4% of worldwide turnover."}
+
+  # ---------------------------------------------------------------- Chapter 8A
+  chap-8a: {kind: scope}
+  art-84b:
+    kind: obligation
+    applies_if: [trains-models]
+    requires: [personal-data]
+    roles: [controller]
+    controls: [DAT-02, DAT-04]
+    decide: reviewer
+    note: "Only where processing relies on research, archiving or statistical purposes (e.g. model training as scientific research, incl. commercial)."
+  art-84c:
+    kind: obligation
+    applies_if: [trains-models]
+    requires: [personal-data]
+    roles: [controller]
+    controls: [DAT-02, DAT-04]
+    decide: reviewer
+    note: "Safeguards must ensure minimisation; no decisions about individuals; no substantial damage or distress."
+  art-84d: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapters IX-XI, annexes
+  chap-ix: {kind: scope}
+  chap-9a: {kind: authorities}
+  chap-x: {kind: reference, note: "Omitted."}
+  chap-xi: {kind: final}
+  art-95: {kind: scope, note: "No extra UK GDPR obligations where PECR imposes specific ones with the same objective."}
+  annex-1: {kind: reference, note: "Recognised legitimate interests for Art. 6(1)(ea): read with Art. 6."}
+  annex-2: {kind: reference, note: "Further processing treated as compatible under Art. 8A(3)(d): read with Art. 8A."}

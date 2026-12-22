@@ -1,0 +1,209 @@
+# Triage of the Digital Markets, Competition and Consumers Act 2024 (c. 13), revised text as
+# published on legislation.gov.uk (4 unapplied effects, all to the Sch. 15 table).
+# Format: laws/README.md. Commencement: s. 339 (by regulations). Part 1 in force 1 Jan 2025;
+# Part 3 and Part 4 Ch. 1 and Ch. 3 from 6 Apr 2025; Part 4 Ch. 4 (ADR) from 6 Apr 2026 (SI 2026/263);
+# Part 4 Ch. 2 (subscription contracts) not yet in force: government announced January 2027,
+# commencement regulations not verified. Check dates before relying on them.
+instrument: uk-dmcc-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Part 1: digital markets (SMS firms)
+  part-1: {kind: authorities, note: "CMA digital markets regime; binds only undertakings designated with strategic market status."}
+  part-1.chap-1: {kind: reference}
+  part-1.chap-2: {kind: authorities, note: "SMS designation tests (ss.2-8) and procedure; the CMA designates."}
+  s-17: {kind: final}
+  s-19:
+    kind: obligation
+    applies_from: 2025-01-01
+    decide: reviewer
+    controls: [GOV-02, SAF-02]
+    note: "Only for an undertaking designated with SMS in a digital activity (e.g. general search incl. AI features, mobile platforms): comply with conduct requirements the CMA imposes by notice."
+  s-20: {kind: authorities, note: "Permitted types of conduct requirement (fair terms, transparency, no self-preferencing, interoperability)."}
+  part-1.chap-3.h-enforcement-of-conduct-requirements: {kind: enforcement}
+  part-1.chap-3.h-commitments-relating-to-conduct-requirem: {kind: enforcement}
+  part-1.chap-3.h-final-offer-mechanism: {kind: enforcement}
+  part-1.chap-4: {kind: enforcement, note: "Pro-competition interventions imposed by CMA order on SMS firms."}
+  s-57:
+    kind: obligation
+    applies_from: 2025-01-01
+    decide: reviewer
+    controls: [GOV-01]
+    note: "SMS-designated undertakings only: report qualifying acquisitions (incl. of AI firms) to the CMA before completion."
+  s-58: {kind: definitions}
+  s-59: {kind: definitions}
+  s-60: {kind: obligation, applies_from: 2025-01-01, decide: reviewer, controls: [GOV-01], note: "SMS-designated undertakings only: content of merger report."}
+  s-61: {kind: scope}
+  s-62: {kind: authorities}
+  s-63: {kind: obligation, applies_from: 2025-01-01, decide: reviewer, note: "SMS-designated undertakings only: standstill until the CMA accepts the report."}
+  s-64: {kind: definitions}
+  s-65: {kind: reference}
+  s-66: {kind: enforcement}
+  s-67: {kind: authorities}
+  s-68: {kind: authorities}
+  part-1.chap-6: {kind: enforcement}
+  s-83: {kind: obligation, applies_from: 2025-01-01, decide: reviewer, controls: [GOV-01], note: "SMS-designated undertakings only: nominated compliance officer."}
+  s-84: {kind: obligation, applies_from: 2025-01-01, decide: reviewer, controls: [GOV-01], note: "SMS-designated undertakings only: periodic compliance reports to the CMA."}
+  part-1.chap-7: {kind: enforcement}
+  part-1.chap-8: {kind: authorities}
+  part-1.chap-8.h-interpretation: {kind: definitions}
+  s-111: {kind: scope}
+
+  # ---------------------------------------------------------------- Part 2: competition (amends CA 1998 / EA 2002)
+  part-2: {kind: amending, note: "Amends the Competition Act 1998 and Enterprise Act 2002 (anti-trust, mergers, markets, CMA powers); general competition law, not AI-specific."}
+
+  # ---------------------------------------------------------------- Part 3: enforcement of consumer protection law
+  part-3: {kind: enforcement, note: "Court-based and CMA direct enforcement (fines up to 10% of global turnover) of the enactments in Schedules 15-16."}
+  part-3.chap-1: {kind: reference}
+  part-3.chap-2: {kind: scope}
+  s-214: {kind: amending}
+  s-215: {kind: final}
+  part-3.chap-8: {kind: definitions}
+
+  # ---------------------------------------------------------------- Part 4 Ch. 1: unfair commercial practices
+  part-4: {kind: reference}
+  s-224: {kind: reference}
+  s-225:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    roles: [provider, deployer, operator, distributor]
+    applies_from: 2025-04-06
+    controls: [SAF-02, TRN-01, GOV-03]
+    provisions: [uk/dmcc]
+    note: "Unfair commercial practices prohibited: misleading actions/omissions, aggressive practices, lack of professional diligence, and all Schedule 20 practices. Covers AI-generated marketing and chatbot sales claims."
+  s-226: {kind: prohibition, applies_if: [consumer-facing], roles: [provider, deployer, operator, distributor], applies_from: 2025-04-06, controls: [SAF-02, TRN-01], provisions: [uk/dmcc], note: "Misleading actions: false or misleading information, incl. by an AI assistant or about AI capabilities."}
+  s-227: {kind: prohibition, applies_if: [consumer-facing], roles: [provider, deployer, operator, distributor], applies_from: 2025-04-06, controls: [SAF-02, TRN-01, TRN-04], provisions: [uk/dmcc], note: "Misleading omissions, incl. failing to identify commercial intent."}
+  s-228: {kind: prohibition, applies_if: [consumer-facing], roles: [provider, deployer, operator, distributor], applies_from: 2025-04-06, controls: [SAF-02, SAF-01, GOV-03], provisions: [uk/dmcc], note: "Aggressive practices incl. exploiting consumer vulnerability; relevant to persuasive or personalised AI nudging."}
+  s-229: {kind: prohibition, applies_if: [consumer-facing], roles: [provider, deployer, operator, distributor], applies_from: 2025-04-06, controls: [SAF-02, MON-01], provisions: [uk/dmcc]}
+  s-230: {kind: prohibition, applies_if: [consumer-facing], roles: [provider, deployer, operator, distributor], applies_from: 2025-04-06, controls: [SAF-02, TRN-04], provisions: [uk/dmcc], note: "Invitations to purchase must give material information incl. total price with unavoidable fees (drip pricing)."}
+  s-231: {kind: enforcement}
+  s-232: {kind: right, applies_if: [consumer-facing], applies_from: 2025-04-06, controls: [ADM-01], note: "Consumers' rights to unwind, discount or damages for misleading or aggressive practices."}
+  s-233: {kind: right, applies_if: [consumer-facing], applies_from: 2025-04-06, controls: [ADM-01]}
+  s-234: {kind: enforcement}
+  s-235: {kind: reference}
+  s-236: {kind: right, applies_if: [consumer-facing], applies_from: 2025-04-06, controls: [SAF-02], note: "No payment due for unsolicited products (inertia selling)."}
+  s-237: {kind: prohibition, applies_if: [consumer-facing], roles: [provider, deployer, operator, distributor], applies_from: 2025-04-06, controls: [SAF-02, GOV-03], note: "Criminal offences for traders engaging in most unfair commercial practices."}
+  s-238: {kind: enforcement}
+  s-239: {kind: enforcement}
+  s-240: {kind: enforcement}
+  s-241: {kind: enforcement}
+  s-242: {kind: authorities}
+  s-243: {kind: scope}
+  s-244: {kind: reference}
+  part-4.chap-1.h-interpretation: {kind: definitions}
+  s-247: {kind: definitions, note: "Average consumer: vulnerable groups (incl. age, credulity) where the practice is likely to affect them."}
+  s-251: {kind: amending}
+  s-252: {kind: final}
+
+  # ---------------------------------------------------------------- Part 4 Ch. 2: subscription contracts (not yet in force)
+  part-4.chap-2: {kind: reference}
+  s-253: {kind: reference}
+  s-254: {kind: definitions}
+  s-255: {kind: scope}
+  part-4.chap-2.h-duties-of-traders:
+    kind: obligation
+    applies_if: [consumer-facing]
+    roles: [provider, deployer, operator]
+    applies_from: 2027-01-01
+    decide: reviewer
+    controls: [TRN-04, SAF-02]
+    note: "Only if consumers buy subscriptions. Not yet in force: January 2027 announced, commencement regulations unverified."
+  s-256: {kind: obligation, applies_if: [consumer-facing], roles: [provider, deployer, operator], applies_from: 2027-01-01, decide: reviewer, controls: [TRN-04, SAF-02], note: "Key and full pre-contract information (Sch. 23). Not yet in force; date unverified."}
+  s-257: {kind: obligation, applies_if: [consumer-facing], roles: [provider, deployer, operator], applies_from: 2027-01-01, decide: reviewer, controls: [TRN-04], note: "Not yet in force; date unverified."}
+  s-258: {kind: obligation, applies_if: [consumer-facing], roles: [provider, deployer, operator], applies_from: 2027-01-01, decide: reviewer, controls: [TRN-04], note: "Reminder notices before renewals and after free/discounted periods. Not yet in force."}
+  s-259: {kind: obligation, applies_if: [consumer-facing], roles: [provider, deployer, operator], applies_from: 2027-01-01, decide: reviewer, controls: [TRN-04], note: "Not yet in force; date unverified."}
+  s-260: {kind: obligation, applies_if: [consumer-facing], roles: [provider, deployer, operator], applies_from: 2027-01-01, decide: reviewer, controls: [SAF-02], note: "Straightforward exit, incl. in a single communication; no dark patterns. Not yet in force."}
+  s-261: {kind: obligation, applies_if: [consumer-facing], roles: [provider, deployer, operator], applies_from: 2027-01-01, decide: reviewer, controls: [SAF-02], note: "Not yet in force; date unverified."}
+  part-4.chap-2.h-rights-of-consumers-to-cancel-contract-f: {kind: right, applies_if: [consumer-facing], applies_from: 2027-01-01, decide: reviewer, controls: [SAF-02], note: "Subscription contracts only; not yet in force."}
+  part-4.chap-2.h-cooling-off-rights: {kind: right, applies_if: [consumer-facing], applies_from: 2027-01-01, decide: reviewer, controls: [SAF-02], note: "14-day initial and renewal cooling-off; not yet in force."}
+  part-4.chap-2.h-cancellation-of-contracts-under-this-cha: {kind: right, applies_if: [consumer-facing], applies_from: 2027-01-01, decide: reviewer}
+  s-268: {kind: prohibition, applies_if: [consumer-facing], applies_from: 2027-01-01, decide: reviewer, note: "Offence: off-premises subscription contracts without cooling-off information. Not yet in force."}
+  s-269: {kind: enforcement}
+  s-270: {kind: enforcement}
+  s-271: {kind: enforcement}
+  s-272: {kind: reference}
+  s-273: {kind: right, applies_if: [consumer-facing], applies_from: 2027-01-01, decide: reviewer, note: "Terms excluding the Chapter's protections have no effect."}
+  s-274: {kind: right, applies_if: [consumer-facing], applies_from: 2027-01-01, decide: reviewer}
+  s-275: {kind: scope}
+  s-276: {kind: scope}
+  s-277: {kind: authorities}
+  s-278: {kind: amending}
+  s-279: {kind: amending}
+  part-4.chap-2.h-general-interpretation: {kind: definitions}
+
+  # ---------------------------------------------------------------- Part 4 Ch. 3: consumer savings schemes
+  part-4.chap-3: {kind: definitions}
+  s-284: {kind: scope}
+  s-285: {kind: obligation, applies_if: [consumer-facing, financial-services], applies_from: 2025-04-06, decide: reviewer, note: "Only traders operating consumer savings (prepayment) schemes: insolvency protection."}
+  s-286: {kind: obligation, applies_if: [consumer-facing, financial-services], applies_from: 2025-04-06, decide: reviewer}
+  s-287: {kind: obligation, applies_if: [consumer-facing, financial-services], applies_from: 2025-04-06, decide: reviewer}
+  s-288: {kind: obligation, applies_if: [consumer-facing, financial-services], applies_from: 2025-04-06, decide: reviewer, controls: [TRN-04]}
+  s-289: {kind: amending}
+
+  # ---------------------------------------------------------------- Part 4 Ch. 4: ADR
+  part-4.chap-4: {kind: authorities, note: "Accreditation of ADR providers (in force 6 Apr 2026)."}
+  part-4.chap-4.h-interpretation-of.chap-4: {kind: definitions}
+  s-293: {kind: prohibition, applies_from: 2026-04-06, decide: reviewer, note: "Only if the organisation itself acts as an ADR provider for consumer disputes (e.g. an AI dispute-resolution service)."}
+  s-294: {kind: prohibition, applies_from: 2026-04-06, decide: reviewer, note: "ADR providers only: limits on charging consumers."}
+  s-295: {kind: scope}
+  s-302: {kind: enforcement}
+  s-308: {kind: obligation, applies_if: [consumer-facing], roles: [provider, deployer, operator], applies_from: 2026-04-06, controls: [ADM-01, TRN-04], note: "When responding to a consumer complaint, tell the consumer about ADR arrangements; relevant if AI handles complaints."}
+  s-309: {kind: amending}
+  s-310: {kind: final}
+
+  # ---------------------------------------------------------------- Parts 5-6
+  part-5: {kind: authorities}
+  part-5.chap-1: {kind: enforcement, note: "Road fuel information notices (CMA)."}
+  s-329: {kind: amending}
+  part-6: {kind: reference}
+  s-330: {kind: definitions}
+  s-331: {kind: reference, note: "Duties under the Act do not require processing that contravenes data protection law."}
+  s-335: {kind: amending}
+  s-336: {kind: authorities}
+  s-337: {kind: authorities}
+  s-338: {kind: final}
+  s-339: {kind: final}
+  s-340: {kind: final}
+
+  # ---------------------------------------------------------------- Schedules
+  sch-1: {kind: enforcement}
+  sch-2: {kind: definitions}
+  sch-3: {kind: amending}
+  sch-4: {kind: amending}
+  sch-5: {kind: amending}
+  sch-6: {kind: amending}
+  sch-7: {kind: amending}
+  sch-8: {kind: amending}
+  sch-9: {kind: amending}
+  sch-10: {kind: amending}
+  sch-11: {kind: amending}
+  sch-12: {kind: amending}
+  sch-13: {kind: amending}
+  sch-14: {kind: amending}
+  sch-15: {kind: scope, note: "Consumer protection enactments enforceable under Part 3."}
+  sch-16: {kind: scope, note: "Enactments the CMA can enforce directly."}
+  sch-17: {kind: enforcement}
+  sch-18: {kind: amending}
+  sch-19: {kind: final}
+  sch-20:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    roles: [provider, deployer, operator, distributor]
+    applies_from: 2025-04-06
+    controls: [SAF-02, GOV-03]
+    provisions: [uk/dmcc]
+    note: "32 practices banned in all circumstances; screen each against the product and its marketing."
+  sch-20.para-13: {kind: prohibition, applies_if: [consumer-facing, generates-text-public], roles: [provider, deployer, operator, distributor], applies_from: 2025-04-06, controls: [SAF-02, TRN-03, GOV-03], provisions: [uk/dmcc], note: "Fake or concealed-incentivised reviews, incl. AI-generated reviews; publishers must take reasonable steps to prevent and remove them."}
+  sch-20.para-25: {kind: prohibition, applies_if: [consumer-facing, chatbot, agentic], roles: [provider, deployer, operator, distributor], applies_from: 2025-04-06, controls: [TRN-01, SAF-02], note: "Falsely representing oneself as a consumer, or that the trader is not acting for business: relevant to undisclosed AI personas."}
+  sch-20.para-28: {kind: prohibition, applies_if: [consumer-facing, outbound-communications, direct-marketing], roles: [provider, deployer, operator, distributor], applies_from: 2025-04-06, controls: [SAF-02, AGT-06], note: "Persistent unwanted solicitations, incl. by automated agents."}
+  sch-20.para-30: {kind: prohibition, requires: [children], applies_if: [consumer-facing], roles: [provider, deployer, operator, distributor], applies_from: 2025-04-06, controls: [SAF-01, SAF-02], note: "Direct exhortation to children in advertising."}
+  sch-21: {kind: amending}
+  sch-22: {kind: scope}
+  sch-23: {kind: obligation, applies_if: [consumer-facing], roles: [provider, deployer, operator], applies_from: 2027-01-01, decide: reviewer, controls: [TRN-04], note: "Content of subscription pre-contract information and reminder notices. Not yet in force; date unverified."}
+  sch-24: {kind: scope}
+  sch-25: {kind: scope}
+  sch-26: {kind: authorities}
+  sch-27: {kind: amending}
+  sch-28: {kind: authorities}
+  sch-29: {kind: authorities}
+  sch-30: {kind: amending}

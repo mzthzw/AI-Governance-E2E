@@ -1,0 +1,22 @@
+{
+  "url": "https://uscode.house.gov/us/usc/t47/s227/",
+  "fetched_from": "https://uscode.house.gov/download/releasepoints/us/pl/119/149/xml_usc47@119-149.zip",
+  "version": "US Code release point 119-149: current through Public Law 119-149 (November 23, 2026)",
+  "publication": "Online@119-149",
+  "licence": "Public domain (17 U.S.C. 105): a work of the US Government, published by the Office of the Law Revision Counsel of the US House of Representatives. Only titles enacted as positive law are legal evidence of the law; for other titles the Statutes at Large are authoritative.",
+  "citation": "47 U.S.C. 227",
+  "format": "USLM XML; editorial and statutory notes, source credits and tables of contents omitted",
+  "id": "us-tcpa-text",
+  "regime": "us-federal",
+  "title": "Telephone Consumer Protection Act (47 U.S.C. 227)",
+  "retrieved": "2026-12-04T11:03:47+00:00",
+  "sha256": "6699d70f67bc8a3915f6bcd4f330575093f96561e3b4f01158fab2b95c01390b",
+  "counts": {
+    "act": 1,
+    "chapter": 1,
+    "subchapter": 1,
+    "part": 1,
+    "section": 1,
+    "paragraph": 10
+  }
+}

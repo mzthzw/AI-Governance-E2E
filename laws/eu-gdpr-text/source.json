@@ -1,0 +1,19 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02016R0679-20160504",
+  "fetched_from": "https://publications.europa.eu/resource/celex/02016R0679-20160504",
+  "celex": "02016R0679-20160504",
+  "version": "consolidated 2016-05-04",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "id": "eu-gdpr-text",
+  "regime": "eu-gdpr-ai",
+  "title": "Regulation (EU) 2016/679 (General Data Protection Regulation)",
+  "retrieved": "2026-12-04T10:12:10+00:00",
+  "sha256": "a681ff22f32f125749af6e96947224369efc132edb8a95b12637e357df1056de",
+  "counts": {
+    "act": 1,
+    "chapter": 11,
+    "article": 99,
+    "paragraph": 372,
+    "division": 15
+  }
+}

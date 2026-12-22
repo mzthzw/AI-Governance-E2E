@@ -1,0 +1,180 @@
+# Triage of 45 CFR part 164 (HIPAA Security Rule subpart C, Breach Notification Rule subpart D,
+# Privacy Rule subpart E; eCFR as of 30 Nov 2026). Format: laws/README.md. Part 160 (general
+# provisions, definitions of covered entity and business associate, enforcement) is not
+# imported. The rules bind covered entities (health plans, clearinghouses, providers that bill
+# electronically) and business associates (incl. AI vendors and model API providers that
+# create, receive, maintain or transmit PHI for them). 164.104 is the classification point
+# (health context plus personal data): its answer is recorded as the 'hipaa-covered' tag, which
+# conditions every substantive duty.
+# Pending: "HIPAA Privacy Rule: Changes To Support Coordinated Care and Individual Engagement
+# and Reduce Regulatory Burdens", 91 FR 74848 (19 Nov 2026), effective 19 Jan 2027, amends
+# 164.501, .502, .506, .512, .514, .520, .524, .532 and adds 164.525. The imported text is the
+# version before it; the eCFR links the amendments (see source.json). Compliance dates for the
+# amended provisions are set in that rule and were not verified here: re-import after
+# 19 Jan 2027 and re-check. A 2024 amendment adding reproductive health care protections
+# (incl. 164.509 attestations) was reported vacated by a federal district court in June 2025
+# (Purl v. HHS, N.D. Tex.; not verified here against an HHS notice) but still appears in the
+# eCFR text; treat it as a reviewer point.
+instrument: us-hipaa-rules-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Subpart A
+  sec-164.102: {kind: reference}
+  sec-164.103: {kind: definitions, note: "'Hybrid entity', 'plan sponsor', 'required by law'."}
+  sec-164.104:
+    kind: classification
+    requires: [healthcare]
+    applies_if: [personal-data, special-category-data]
+    decide: reviewer
+    controls: [GOV-02, GOV-05]
+    provisions: [us-federal/hipaa]
+    note: "Decide whether the organisation is a covered entity or a business associate (45 CFR 160.103) for the system, and whether the system creates, receives, maintains or transmits protected health information. If so, set the hipaa-covered tag, which drives the duties below. Consumer health apps outside HIPAA fall under the FTC Act and the FTC Health Breach Notification Rule instead."
+  sec-164.105:
+    kind: obligation
+    requires: [hipaa-covered]
+    decide: reviewer
+    controls: [GOV-01]
+    note: "Hybrid and affiliated entities: designate and document health care components. Decide whether the organisation is a hybrid or affiliated entity."
+  sec-164.106: {kind: scope}
+
+  # ---------------------------------------------------------------- Subpart C Security Rule
+  sec-164.302: {kind: scope}
+  sec-164.304: {kind: definitions}
+  sec-164.306:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [DAT-02, AGT-01, LOG-01]
+    provisions: [us-federal/hipaa]
+    note: "Ensure confidentiality, integrity and availability of ePHI; protect against reasonably anticipated threats, incl. to ePHI in prompts, logs, embeddings and model provider systems."
+  sec-164.308:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [GOV-04, INC-01, GOV-06, AGT-01]
+    provisions: [us-federal/hipaa]
+    note: "Administrative safeguards: risk analysis and risk management (covering AI systems that touch ePHI), sanctions, activity review, security officer, workforce access, training, incident procedures, contingency plans, evaluation."
+  sec-164.308.b:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [GOV-05]
+    provisions: [us-federal/hipaa]
+    note: "Business associate contracts with satisfactory assurances before an AI vendor or subcontractor handles ePHI."
+  sec-164.310:
+    kind: obligation
+    requires: [hipaa-covered]
+    decide: reviewer
+    note: "Physical safeguards: facility access, workstation use and security, device and media controls (often inherited from the hosting provider)."
+  sec-164.312:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [AGT-01, LOG-01, DAT-02]
+    provisions: [us-federal/hipaa]
+    note: "Technical safeguards: access control (unique user IDs, also for agents and service accounts), audit controls, integrity, authentication, transmission security."
+  sec-164.314:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [GOV-05]
+    provisions: [us-federal/hipaa]
+    note: "Content of business associate contracts (security incident reporting, subcontractors) and group health plan documents."
+  sec-164.316:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [GOV-01, DAT-03]
+    note: "Written policies and procedures and documentation retained for 6 years."
+  sec-164.318: {kind: final}
+  app-a: {kind: reference, note: "Security standards matrix."}
+
+  # ---------------------------------------------------------------- Subpart D Breach notification
+  sec-164.400: {kind: scope}
+  sec-164.402: {kind: definitions, note: "'Breach' (presumed unless a 4-factor risk assessment shows low probability of compromise), 'unsecured PHI'."}
+  sec-164.404:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [INC-01]
+    provisions: [us-federal/hipaa]
+    note: "Notify affected individuals without unreasonable delay and within 60 days of discovering a breach of unsecured PHI (incl. disclosure to an unauthorised model provider or leakage through model outputs)."
+  sec-164.406: {kind: obligation, requires: [hipaa-covered], controls: [INC-01], note: "Media notice for breaches affecting more than 500 residents of a state or jurisdiction."}
+  sec-164.408: {kind: obligation, requires: [hipaa-covered], controls: [INC-01], note: "Notify HHS (immediately for 500+, annually for smaller breaches)."}
+  sec-164.410: {kind: obligation, requires: [hipaa-covered], controls: [INC-01, GOV-05], note: "Business associates notify the covered entity within 60 days of discovery."}
+  sec-164.412: {kind: scope, note: "Law enforcement delay."}
+  sec-164.414: {kind: obligation, requires: [hipaa-covered], controls: [INC-01, LOG-01], note: "Burden of proof that notifications were made or that no breach occurred: keep the risk assessments."}
+
+  # ---------------------------------------------------------------- Subpart E Privacy Rule
+  sec-164.500: {kind: scope}
+  sec-164.501: {kind: definitions, note: "'Health care operations', 'marketing', 'designated record set', 'research', 'psychotherapy notes'. Amended from 19 Jan 2027 (91 FR 74848)."}
+  sec-164.502:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [DAT-01, DAT-02, GOV-05]
+    provisions: [us-federal/hipaa]
+    note: "Use or disclose PHI only as permitted or required; minimum necessary (b); de-identified data (d); business associate assurances before disclosing PHI to an AI vendor (e); no sale of PHI without authorisation. Amended from 19 Jan 2027."
+  sec-164.502.b:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [DAT-02]
+    provisions: [us-federal/hipaa]
+    note: "Minimum necessary: limit PHI in prompts, retrieval context and logs to what the purpose needs."
+  sec-164.502.e:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [GOV-05]
+    provisions: [us-federal/hipaa]
+    note: "BAA with every AI vendor or model API provider that receives PHI; business associates likewise with subcontractors."
+  sec-164.504:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [GOV-05]
+    provisions: [us-federal/hipaa]
+    note: "Required content of business associate contracts (permitted uses, safeguards, reporting, return or destruction of PHI, no use for the vendor's own purposes such as model training unless permitted); group health plans."
+  sec-164.504.a: {kind: definitions}
+  sec-164.504.b-d: {kind: reference, note: "Reserved."}
+  sec-164.506: {kind: scope, note: "Permitted uses and disclosures for treatment, payment and health care operations (no authorisation needed). Amended from 19 Jan 2027."}
+  sec-164.508:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [DAT-01]
+    note: "Authorisation required for uses not otherwise permitted, incl. psychotherapy notes, marketing and sale of PHI (and, depending on the facts, use of PHI to train models for purposes beyond health care operations)."
+  sec-164.509:
+    kind: obligation
+    requires: [hipaa-covered]
+    decide: reviewer
+    controls: [DAT-01]
+    note: "Attestations for disclosures of PHI potentially related to reproductive health care (2024 rule). Reported vacated nationwide by a federal district court in June 2025; confirm whether it is enforceable before relying on it."
+  sec-164.510: {kind: scope, note: "Uses and disclosures requiring an opportunity to agree or object (directories, family involvement)."}
+  sec-164.512: {kind: scope, note: "Uses and disclosures without authorisation for public interest purposes (incl. research with IRB waiver, (i)). Amended from 19 Jan 2027."}
+  sec-164.514:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [DAT-02, DAT-04]
+    provisions: [us-federal/hipaa]
+    note: "De-identification standards (expert determination or safe harbor) before using data outside HIPAA (e.g. model training), re-identification codes, minimum necessary policies, limited data sets with data use agreements, verification. Amended from 19 Jan 2027."
+  sec-164.514.a: {kind: definitions}
+  sec-164.520:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [TRN-05]
+    note: "Notice of privacy practices. Amended from 19 Jan 2027."
+  sec-164.522:
+    kind: right
+    requires: [hipaa-covered]
+    controls: [ADM-02]
+    note: "Right to request restrictions and confidential communications."
+  sec-164.524:
+    kind: right
+    requires: [hipaa-covered]
+    controls: [ADM-02]
+    provisions: [us-federal/hipaa]
+    note: "Right of access to PHI in designated record sets (incl. AI-generated clinical notes or summaries that are part of them) within 30 days. Amended from 19 Jan 2027."
+  sec-164.525: {kind: reference, note: "Placeholder in the eCFR for a section added by 91 FR 74848 with effect from 19 Jan 2027; its text is not yet in the imported version. Re-import after that date and triage."}
+  sec-164.526: {kind: right, requires: [hipaa-covered], controls: [ADM-02], note: "Right to amend PHI in designated record sets."}
+  sec-164.528: {kind: right, requires: [hipaa-covered], controls: [ADM-02, LOG-01], note: "Right to an accounting of disclosures for 6 years."}
+  sec-164.530:
+    kind: obligation
+    requires: [hipaa-covered]
+    controls: [GOV-01, GOV-06, DAT-03, INC-01]
+    provisions: [us-federal/hipaa]
+    note: "Privacy official, workforce training, safeguards, complaints, sanctions, mitigation, non-retaliation, policies and procedures, documentation retained for 6 years."
+  sec-164.530.k: {kind: scope}
+  sec-164.532: {kind: final, note: "Transition provisions. Amended from 19 Jan 2027."}
+  sec-164.534: {kind: final}
+  sec-164.535: {kind: final}

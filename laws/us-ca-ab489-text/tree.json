@@ -1,0 +1,127 @@
+{
+"source": {
+"url": "https://leginfo.legislature.ca.gov/faces/codes.xhtml",
+"fetched_from": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip (LAW_SECTION_TBL and one XML member per section)",
+"version": "code sections as currently in force per the Legislative Counsel's pubinfo archive (archive last modified Mon, 30 Nov 2026 05:26:04 GMT); each section ends with its history note",
+"licence": "Official California Legislative Information published by the Legislative Counsel Bureau (pubinfo bulk download; the XML is marked 'Copyright © Legislative Counsel Bureau, State of California'). No separate reuse licence is stated. Enacted legislative text is not subject to copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).",
+"id": "us-ca-ab489-text",
+"regime": "us-ca",
+"title": "California AB 489: Health advice from artificial intelligence, Bus. & Prof. Code 4999.8-4999.9, current text",
+"retrieved": "2026-12-04T11:11:13+00:00",
+"sha256": "6d11d6ededfc0a74cfa4bf621f96ed705ba5095fb82d87756c64603b992fc6f4",
+"counts": {
+"act": 1,
+"chapter": 1,
+"section": 2,
+"paragraph": 9
+}
+},
+"tree": {
+"id": "root",
+"type": "act",
+"num": "",
+"heading": "California AB 489: Health advice from artificial intelligence, Bus. & Prof. Code 4999.8-4999.9, current text",
+"text": "",
+"children": [
+{
+"id": "bpc-chap-15-5",
+"type": "chapter",
+"num": "Chapter 15.5",
+"heading": "Health Advice From Artificial Intelligence",
+"text": "",
+"children": [
+{
+"id": "s-4999.8",
+"type": "section",
+"num": "Bus. & Prof. Code § 4999.8",
+"heading": "",
+"text": "For purposes of this chapter, the following definitions apply:",
+"children": [
+{
+"id": "s-4999.8.a",
+"type": "paragraph",
+"num": "(a)",
+"heading": "",
+"text": "“Artificial intelligence” or “AI” has the same meaning as set forth in Section 11546.45.5 of the Government Code.",
+"children": []
+},
+{
+"id": "s-4999.8.b",
+"type": "paragraph",
+"num": "(b)",
+"heading": "",
+"text": "“Generative artificial intelligence” or “GenAI” has the same meaning as set forth in Section 11549.64 of the Government Code.",
+"children": []
+},
+{
+"id": "s-4999.8.c",
+"type": "paragraph",
+"num": "(c)",
+"heading": "",
+"text": "“Health care profession” means any profession that is the subject of licensure or regulation under this division or under any initiative act referred to in this division.",
+"children": []
+},
+{
+"id": "s-4999.8.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Added by Stats. 2025, Ch. 615, Sec. 1. (AB 489) Effective January 1, 2026.",
+"children": []
+}
+]
+},
+{
+"id": "s-4999.9",
+"type": "section",
+"num": "Bus. & Prof. Code § 4999.9",
+"heading": "",
+"text": "",
+"children": [
+{
+"id": "s-4999.9.a",
+"type": "paragraph",
+"num": "(a)",
+"heading": "",
+"text": "(1) A violation of this chapter is subject to the jurisdiction of the appropriate health care professional licensing board or enforcement agency.\n(2) The appropriate health care professional licensing board may pursue an injunction or restraining order to enforce the provisions of this chapter, as authorized by Section 125.5.\n(3) Nothing in this section limits the authority for a health care professional licensing board or enforcement agency to pursue any remedy otherwise authorized under the law.",
+"children": []
+},
+{
+"id": "s-4999.9.b",
+"type": "paragraph",
+"num": "(b)",
+"heading": "",
+"text": "Any provision of this division that prohibits the use of specified terms, letters, or phrases to indicate or imply possession of a license or certificate to practice a health care profession, without at that time having the appropriate license or certificate required for that practice or profession, shall be enforceable against a person or entity who develops or deploys a system or device that uses one or more of those terms, letters, or phrases in the advertising or functionality of an artificial intelligence or generative artificial intelligence system, program, device, or similar technology.",
+"children": []
+},
+{
+"id": "s-4999.9.c",
+"type": "paragraph",
+"num": "(c)",
+"heading": "",
+"text": "The use of a term, letter, or phrase in the advertising or functionality of an AI or GenAI system, program, device, or similar technology that indicates or implies that the care, advice, reports, or assessments being offered through the AI or GenAI technology is being provided by a natural person in possession of the appropriate license or certificate to practice as a health care professional, is prohibited.",
+"children": []
+},
+{
+"id": "s-4999.9.d",
+"type": "paragraph",
+"num": "(d)",
+"heading": "",
+"text": "Each use of a prohibited term, letter, or phrase shall constitute a separate violation of this chapter.",
+"children": []
+},
+{
+"id": "s-4999.9.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Added by Stats. 2025, Ch. 615, Sec. 1. (AB 489) Effective January 1, 2026.",
+"children": []
+}
+]
+}
+]
+}
+]
+}
+}

@@ -1,0 +1,100 @@
+# Triage of Regulation B, 12 CFR part 1002 (eCFR as of 2 Dec 2026). Format: laws/README.md.
+# Subpart A (1002.1-1002.16) is in force and binds every creditor; the 'credit' tag is the
+# trigger. 1002.4(b) (discouragement) also covers statements made by chatbots and in marketing
+# to prospective applicants. 1002.9 (notifications) carries the adverse action notice with
+# specific reasons, the main explainability duty for AI credit models; Supplement I comment
+# 9(b)(2) explains that reasons must reflect the factors actually considered.
+# Subpart B (1002.101-1002.114, small business lending data, ECOA s. 704B) applies only to
+# covered financial institutions; compliance from 1 Jan 2028 at the earliest (1002.114(b)).
+# Appendices and Supplement I (official interpretations) are not separate obligations: they
+# are model forms and authoritative interpretation, triaged as reference.
+instrument: us-reg-b-text
+rules:
+  root: {kind: reference}
+
+  sec-1002.1: {kind: scope}
+  sec-1002.2: {kind: definitions, note: "'Adverse action', 'applicant', 'application', 'creditor' (incl. arrangers), 'empirically derived, demonstrably and statistically sound, credit scoring system' (1002.2(p)), 'prohibited basis'."}
+  sec-1002.3: {kind: scope, note: "Partial exemptions for public utilities, securities, incidental and government credit."}
+  sec-1002.4:
+    kind: prohibition
+    requires: [credit]
+    controls: [FAI-01, SAF-02]
+    provisions: [us-federal/ecoa]
+    note: "No discrimination on a prohibited basis in any aspect of a credit transaction (a); no oral or written statements, incl. chatbot or AI-generated marketing, that would discourage a reasonable person on a prohibited basis from applying (b); written-application, foreign-language and electronic-disclosure rules (c)-(e)."
+  sec-1002.5:
+    kind: prohibition
+    requires: [credit]
+    controls: [DAT-01, DAT-05, FAI-01]
+    note: "Limits on requesting information: no asking about race, colour, religion, national origin or sex (with exceptions), spouse, marital status, childbearing; matters an AI intake agent or form must not ask or infer."
+  sec-1002.6:
+    kind: obligation
+    requires: [credit]
+    controls: [FAI-01, DAT-04, MON-01]
+    provisions: [us-federal/ecoa]
+    note: "Rules for evaluating applications: prohibited bases may not be considered; age only in empirically derived, demonstrably and statistically sound scoring systems (b)(2); no assumptions about childbearing; part-time and public assistance income treated fairly. Applies to scoring models and their features."
+  sec-1002.7:
+    kind: prohibition
+    requires: [credit]
+    controls: [FAI-01]
+    note: "Rules on extensions of credit: individual accounts, names, signature of spouse, insurance."
+  sec-1002.8: {kind: scope, note: "Special purpose credit programs."}
+  sec-1002.9:
+    kind: obligation
+    requires: [credit]
+    controls: [ADM-01, TRN-04]
+    provisions: [us-federal/ecoa]
+    note: "Notify action taken within 30 days; adverse action notices must include a statement of specific reasons (or the right to one) and the ECOA notice; reasons must be the principal reasons actually used by the model, not generic categories."
+  sec-1002.10:
+    kind: obligation
+    requires: [credit]
+    decide: reviewer
+    controls: [DAT-04]
+    note: "Creditors that furnish credit information to CRAs must designate accounts shared by spouses and report in both names."
+  sec-1002.11: {kind: scope, note: "Relation to state law."}
+  sec-1002.12:
+    kind: obligation
+    requires: [credit]
+    controls: [LOG-01, DAT-03]
+    note: "Retain applications, notices, reasons and supporting records for 25 months (consumer) or 12 months (business), incl. model inputs and outputs relied on, and longer when notified of an investigation."
+  sec-1002.13:
+    kind: obligation
+    requires: [credit]
+    applies_if: [housing, credit]
+    decide: reviewer
+    controls: [DAT-05, FAI-01]
+    note: "Collect ethnicity, race, sex, marital status and age for applications for credit to purchase or refinance a principal dwelling secured by it, for monitoring purposes."
+  sec-1002.14:
+    kind: obligation
+    requires: [credit]
+    applies_if: [housing, credit]
+    decide: reviewer
+    controls: [TRN-04]
+    note: "First-lien dwelling-secured credit: provide copies of appraisals and other written valuations (incl. automated valuation model reports) and a notice of the right to copies."
+  sec-1002.15: {kind: reference, note: "Incentives for self-testing and self-correction (privilege); supports FAI-01."}
+  sec-1002.16: {kind: enforcement}
+
+  subpart-b:
+    kind: obligation
+    requires: [credit]
+    decide: reviewer
+    applies_from: 2028-01-01
+    controls: [DAT-01, FAI-01, LOG-01]
+    note: "Small business lending data collection: covered financial institutions (at least 1,000 covered originations for small businesses in each of the two preceding years, 1002.105(b)) must collect and report application data incl. demographic data. Compliance from 1 Jan 2028 for the largest lenders (1002.114(b)); the CFPB has repeatedly extended and is revising this subpart, so check the current text."
+  sec-1002.101: {kind: scope}
+  sec-1002.102: {kind: definitions}
+  sec-1002.103: {kind: scope}
+  sec-1002.104: {kind: scope}
+  sec-1002.105: {kind: classification, requires: [credit], decide: reviewer, controls: [GOV-02], note: "Covered financial institution thresholds and exempt institutions."}
+  sec-1002.106: {kind: definitions}
+  sec-1002.108: {kind: obligation, requires: [credit], decide: reviewer, applies_from: 2028-01-01, controls: [DAT-05, AGT-01], note: "Firewall: employees and officers (and by extension automated underwriting) involved in decisions may not access applicants' protected demographic data unless a notice is given."}
+  sec-1002.112: {kind: enforcement}
+  sec-1002.113: {kind: final}
+  sec-1002.114: {kind: final, note: "Effective 29 Aug 2023; compliance from 1 Jan 2028 (1,000+ covered originations in 2026 and 2027) or later."}
+
+  app-a: {kind: reference, note: "Agencies to list in adverse action notices."}
+  app-b: {kind: reference, note: "Model application forms."}
+  app-c: {kind: reference, note: "Sample adverse action notices (C-1 to C-10); use of the sample forms satisfies 1002.9 only if the reasons listed are the ones actually used."}
+  app-d: {kind: reference}
+  app-e: {kind: reference, note: "Sample data collection form for subpart B (published as an image, no text in the eCFR XML)."}
+  app-f: {kind: reference}
+  supp-i: {kind: reference, note: "Official Interpretations: read with the section they interpret (e.g. comment 9(b)(2)-1 to -9 on specific reasons, 6(b)(2) on scoring systems)."}

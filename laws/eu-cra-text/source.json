@@ -1,0 +1,19 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R2847-20241120",
+  "fetched_from": "https://publications.europa.eu/resource/celex/02024R2847-20241120",
+  "celex": "02024R2847-20241120",
+  "version": "consolidated 2024-11-20",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "id": "eu-cra-text",
+  "regime": "eu-adjacent",
+  "title": "Regulation (EU) 2024/2847 (Cyber Resilience Act)",
+  "retrieved": "2026-12-04T10:10:18+00:00",
+  "sha256": "55e0efc4c6451553c7d440d45691bf49fbd2ea57406c88fb631ec84a88e4b8c3",
+  "counts": {
+    "act": 1,
+    "chapter": 8,
+    "article": 71,
+    "paragraph": 288,
+    "annex": 8
+  }
+}

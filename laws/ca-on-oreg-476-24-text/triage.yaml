@@ -1,0 +1,26 @@
+# Triage of O. Reg. 476/24, Rules and Exemptions re Job Postings, made under Ontario's Employment
+# Standards Act, 2000; e-Laws consolidation from 1 Jan 2026 (no amendments). Filed 29 Nov 2024.
+# Under its commencement section (s. 6, omitted from the consolidation; see the as-filed text),
+# s. 1, s. 2(1) and ss. 3-4 commence with Working for Workers Four Act, 2024, Sched. 2, s. 2(1),
+# and s. 2(2) and s. 5 with Working for Workers Five Act, 2024, Sched. 2, s. 1: both 1 Jan 2026
+# according to the ESA amendment table on e-Laws.
+instrument: ca-on-oreg-476-24-text
+rules:
+  root: {kind: reference}
+  s-1: {kind: scope, applies_from: 2026-01-01, note: "Part III.1 of the ESA (job postings, incl. the s. 8.4 AI disclosure) does not apply to an employer with fewer than 25 employees on the day the posting is posted."}
+  s-2: {kind: definitions, applies_from: 2026-01-01, note: "'Artificial intelligence': a machine-based system that, for explicit or implicit objectives, infers from input how to generate outputs such as predictions, content, recommendations or decisions (OECD-style). 'Publicly advertised job posting' excludes general recruitment campaigns, internal-only postings and positions outside Ontario."}
+  s-3: {kind: scope, applies_from: 2026-01-01, note: "Exception to the ESA s. 8.2 compensation disclosure for positions above CAD 200,000."}
+  s-4:
+    kind: obligation
+    requires: [recruitment]
+    applies_from: 2026-01-01
+    decide: reviewer
+    note: "Assess with ESA s. 8.2 only if the system drafts job postings: a compensation range may not exceed CAD 50,000."
+  s-5:
+    kind: obligation
+    requires: [recruitment]
+    applies_from: 2026-01-01
+    controls: [FAI-02]
+    decide: reviewer
+    note: "Assess with ESA s. 8.6 only if the system manages applicant communications: tell interviewed applicants whether a hiring decision has been made within 45 days of the (last) interview, in person, in writing or by technology."
+  s-6: {kind: final}

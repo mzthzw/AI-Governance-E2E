@@ -1,0 +1,44 @@
+# Triage of the Telephone Consumer Protection Act, 47 U.S.C. 227 (US Code release point
+# 119-149, OLRC). Format: laws/README.md. In force. The detailed rules are in 47 CFR 64.1200
+# (imported as us-tcpa-rule-text). The FCC's Declaratory Ruling of 8 Feb 2024 (FCC 24-17)
+# holds that AI-generated or cloned voices are an "artificial or prerecorded voice" under
+# s. 227(b), so AI voice calls need prior express consent (prior express written consent for
+# telemarketing); the ruling is not imported. Text messages are "calls" for s. 227(b) purposes.
+# The trigger is a system that places calls or sends texts to telephone numbers
+# ('telephone-outreach'); with 'voice' the AI-voice duties apply, with 'direct-marketing' the
+# telephone-solicitation (do-not-call) duties. s. 227(b) stays a reviewer decision for systems
+# that only send texts or use human callers: then it turns on whether an autodialer is used.
+instrument: us-tcpa-text
+rules:
+  root: {kind: reference}
+
+  s-227: {kind: reference}
+  s-227.a: {kind: definitions, note: "'Automatic telephone dialing system', 'telephone solicitation', 'unsolicited advertisement'."}
+  s-227.b:
+    kind: prohibition
+    requires: [telephone-outreach]
+    decide: reviewer
+    controls: [DAT-01, TRN-01, ADM-03]
+    provisions: [us-federal/tcpa]
+    note: "No calls (incl. texts) using an autodialer or an artificial or prerecorded voice (incl. AI voices) to mobile numbers and emergency lines without prior express consent, and no artificial or prerecorded voice calls to residential lines without consent unless exempt; honour revocation of consent. Private action: $500-$1,500 per call (b)(3). Applies to AI-voice calls (FCC 24-17); for text-only or human-voice outreach decide whether an automatic telephone dialing system is used (Facebook v. Duguid, 2021)."
+  s-227.c:
+    kind: obligation
+    requires: [telephone-outreach, direct-marketing]
+    controls: [ADM-03, DAT-01]
+    note: "Telephone solicitation and the national do-not-call registry: the FCC's rules (47 CFR 64.1200(c)-(d)) bind telemarketers; private action for more than one call in 12 months to a DNC-listed number (c)(5)."
+  s-227.d:
+    kind: obligation
+    requires: [telephone-outreach, voice]
+    controls: [TRN-01]
+    provisions: [us-federal/tcpa]
+    note: "Artificial or prerecorded voice messages must state at the start the identity of the entity initiating the call and give a telephone number or address (FCC standards under (d)(3), 47 CFR 64.1200(b)); autodialer and fax technical standards."
+  s-227.e:
+    kind: prohibition
+    requires: [telephone-outreach]
+    controls: [TRN-01, SAF-02]
+    note: "No knowingly transmitting misleading or inaccurate caller ID information with intent to defraud, cause harm or wrongfully obtain anything of value (spoofing), for voice and text messaging."
+  s-227.f: {kind: scope, note: "Effect on state law: no preemption of more restrictive intrastate rules, except technical standards."}
+  s-227.g: {kind: enforcement}
+  s-227.h: {kind: authorities}
+  s-227.i: {kind: authorities}
+  s-227.j: {kind: authorities, note: "Robocall blocking services: duties on voice service providers via FCC action."}

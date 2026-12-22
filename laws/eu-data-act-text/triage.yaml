@@ -1,0 +1,147 @@
+# Triage of Regulation (EU) 2023/2854 (Data Act), original OJ text.
+# Format: laws/README.md. Dates: Art. 50 (applies from 12 Sep 2025; Art. 3(1) design duty for
+# connected products and related services placed on the market after 12 Sep 2026; Chapter IV
+# for contracts concluded after 12 Sep 2025, and from 12 Sep 2027 for certain older ones).
+# Later amendments (e.g. any Digital Omnibus changes) are not reflected in this text: verify.
+# Addressees: manufacturers of connected products and providers of related services (incl.
+# virtual assistants interacting with them, Art. 1(4)), data holders, data recipients/third
+# parties, providers of data processing (cloud/edge, IaaS/PaaS/SaaS) services, data-space
+# participants and smart-contract vendors. No profile tag marks a cloud provider: decide: reviewer.
+instrument: eu-data-act-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope, note: "Para. 4: virtual assistants interacting with a connected product or related service are covered."}
+  art-2: {kind: definitions}
+
+  # ---------------------------------------------------------------- Chapter II: B2C/B2B data sharing (IoT)
+  chap-ii:
+    kind: obligation
+    requires: [connected-product]
+    applies_from: 2025-09-12
+    controls: [ADM-02, TRN-05]
+    note: "Manufacturers of connected products, providers of related services and data holders. Micro/small enterprises exempt (Art. 7(1))."
+  art-3:
+    kind: obligation
+    requires: [connected-product]
+    roles: [provider, developer, distributor]
+    applies_from: 2025-09-12
+    controls: [ADM-02, TRN-05, TRN-04]
+    note: "Pre-contract information on product and related-service data (paras. 2-3) from 12 Sep 2025."
+  art-3.1:
+    kind: obligation
+    requires: [connected-product]
+    roles: [provider, developer]
+    applies_from: 2026-09-12
+    controls: [ADM-02]
+    note: "Access-by-design of product and related-service data; only products/services placed on the market after 12 Sep 2026 (Art. 50)."
+  art-4: {kind: right, requires: [connected-product], applies_from: 2025-09-12, controls: [ADM-02, SAF-02, DAT-01], note: "User's right to access readily available data; no dark patterns (para. 4); data holder's use of non-personal data only by contract (para. 13)."}
+  art-4.3: {kind: enforcement}
+  art-4.9: {kind: enforcement}
+  art-4.10: {kind: reference, note: "Limits on the user's own use of the data."}
+  art-4.11: {kind: reference, note: "Limits on the user's own means of access."}
+  art-5: {kind: right, requires: [connected-product], applies_from: 2025-09-12, controls: [ADM-02, DAT-01], note: "User's right to have data shared with a third party; gatekeepers excluded (para. 3)."}
+  art-5.12: {kind: enforcement}
+  art-6:
+    kind: obligation
+    applies_if: [connected-product, personal-data]
+    applies_from: 2025-09-12
+    decide: reviewer
+    controls: [DAT-01, SAF-02, ADM-03]
+    note: "Only if the organisation receives connected-product data as a third party at the user's request: purpose limits, no dark patterns, no profiling unless necessary (para. 2(b))."
+  art-7: {kind: scope, note: "Micro and small enterprises (and recent medium-sized ones) exempt from Chapter II; terms derogating to the user's detriment not binding."}
+
+  # ---------------------------------------------------------------- Chapter III
+  chap-iii:
+    kind: obligation
+    applies_from: 2025-09-12
+    decide: reviewer
+    controls: [GOV-05, DAT-01]
+    note: "Only data holders legally obliged to make data available (Art. 5 or other Union/national law entering into force after 12 Sep 2025): FRAND terms, non-discrimination, reasonable compensation."
+  art-10: {kind: enforcement, note: "Certified dispute settlement bodies; certification by Member States."}
+  art-11: {kind: obligation, applies_from: 2025-09-12, decide: reviewer, controls: [DAT-01, AGT-01], note: "Data holders may apply technical protection; recipients that obtained or used data unlawfully must erase it and stop derived products (para. 2)."}
+  art-12: {kind: scope}
+
+  # ---------------------------------------------------------------- Chapter IV
+  chap-iv:
+    kind: obligation
+    applies_from: 2025-09-12
+    decide: reviewer
+    controls: [GOV-05]
+    note: "Unfair data-access/use terms unilaterally imposed on another enterprise are not binding; contracts after 12 Sep 2025, older long-term ones from 12 Sep 2027 (Art. 50)."
+
+  # ---------------------------------------------------------------- Chapter V: B2G exceptional need
+  chap-v: {kind: authorities}
+  art-14: {kind: obligation, applies_from: 2025-09-12, decide: reviewer, controls: [DAT-01, DAT-02], note: "Data holders (legal persons) must make data available to public bodies demonstrating an exceptional need; micro/small exempt except public emergencies (Art. 15(2))."}
+  art-18: {kind: obligation, applies_from: 2025-09-12, decide: reviewer, controls: [DAT-01, DAT-02], note: "Only on receipt of a request: comply without undue delay; anonymise personal data where possible (para. 4)."}
+  art-20: {kind: reference, note: "Compensation entitlement of data holders."}
+
+  # ---------------------------------------------------------------- Chapter VI: cloud switching
+  chap-vi:
+    kind: obligation
+    roles: [provider, processor]
+    applies_from: 2025-09-12
+    decide: reviewer
+    controls: [GOV-05, TRN-04]
+    note: "Only providers of data processing services (IaaS/PaaS/SaaS, incl. hosted AI/model APIs) to customers in the EU."
+  art-24: {kind: scope}
+  art-27: {kind: obligation, roles: [provider, processor], applies_from: 2025-09-12, decide: reviewer, controls: [GOV-05], note: "All parties, incl. destination providers, cooperate in good faith on switching."}
+  art-28: {kind: obligation, roles: [provider, processor], applies_from: 2025-09-12, decide: reviewer, controls: [DAT-06, TRN-04], note: "Publish infrastructure jurisdiction and measures against international governmental access."}
+  art-29: {kind: obligation, roles: [provider, processor], applies_from: 2025-09-12, decide: reviewer, controls: [GOV-05, TRN-04], note: "Switching charges limited to cost until 12 Jan 2027, banned from then (para. 1)."}
+  art-29.1: {kind: obligation, roles: [provider, processor], applies_from: 2027-01-12, decide: reviewer, controls: [GOV-05], note: "No switching charges from 12 Jan 2027."}
+  art-29.6: {kind: authorities}
+  art-31: {kind: scope, note: "Custom-built and non-production test services partly exempt; inform customers (para. 3)."}
+
+  # ---------------------------------------------------------------- Chapter VII
+  art-32:
+    kind: obligation
+    roles: [provider, processor]
+    applies_from: 2025-09-12
+    decide: reviewer
+    controls: [DAT-06]
+    note: "Providers of data processing services: prevent unlawful third-country governmental access to non-personal data held in the EU."
+
+  # ---------------------------------------------------------------- Chapter VIII
+  art-33: {kind: obligation, applies_from: 2025-09-12, decide: reviewer, controls: [TRN-04, DAT-04], note: "Only participants in data spaces offering data or data services: describe datasets, formats, APIs."}
+  art-33.2: {kind: authorities}
+  art-33.3: {kind: reference}
+  art-33.4: {kind: authorities}
+  art-33.5: {kind: authorities}
+  art-33.6: {kind: authorities}
+  art-33.7: {kind: authorities}
+  art-33.8: {kind: reference}
+  art-33.9: {kind: authorities}
+  art-33.10: {kind: authorities}
+  art-33.11: {kind: authorities}
+  art-34: {kind: obligation, roles: [provider, processor], applies_from: 2025-09-12, decide: reviewer, controls: [GOV-05], note: "Switching rules apply mutatis mutandis to in-parallel use; egress charges at cost only."}
+  art-35: {kind: authorities, note: "Interoperability specifications and standards."}
+  art-36: {kind: obligation, applies_from: 2025-09-12, decide: reviewer, controls: [AGT-06, LOG-01, AGT-01], note: "Only vendors/deployers of smart contracts executing data-sharing agreements: robustness, safe termination, archiving, access control; EU declaration of conformity."}
+  art-36.4: {kind: reference}
+  art-36.5: {kind: authorities}
+  art-36.6: {kind: authorities}
+  art-36.7: {kind: authorities}
+  art-36.8: {kind: authorities}
+  art-36.9: {kind: reference}
+  art-36.10: {kind: authorities}
+  art-36.11: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter IX
+  chap-ix: {kind: authorities}
+  art-38: {kind: enforcement}
+  art-39: {kind: enforcement}
+  art-40: {kind: enforcement}
+
+  # ---------------------------------------------------------------- Chapter X
+  chap-x: {kind: reference}
+  art-43: {kind: reference, note: "No database sui generis right over connected-product data."}
+
+  # ---------------------------------------------------------------- Chapter XI
+  chap-xi: {kind: final}
+  art-44: {kind: scope}
+  art-45: {kind: authorities}
+  art-46: {kind: authorities}
+  art-47: {kind: amending}
+  art-48: {kind: amending}
+  art-49: {kind: authorities}
+  art-50: {kind: final, note: "Applies from 12 Sep 2025; Art. 3(1) from 12 Sep 2026 placings; Chapter IV timing."}

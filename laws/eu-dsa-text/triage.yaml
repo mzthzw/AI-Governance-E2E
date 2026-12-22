@@ -1,0 +1,181 @@
+# Triage of Regulation (EU) 2022/2065 (Digital Services Act), OJ text.
+# Format: laws/README.md. Applies from 17 Feb 2024 (Art. 93(2)); VLOP/VLOSE duties from four
+# months after designation (Art. 92). Obligations are layered: all intermediary services
+# (Ch. III s.1) < hosting services (s.2) < online platforms (s.3) < B2C marketplaces (s.4)
+# < very large online platforms / search engines (s.5). A standalone LLM chatbot is not
+# automatically an intermediary service: whether a service is mere conduit, caching, hosting,
+# an online platform or a search engine is a legal question for the reviewer.
+instrument: eu-dsa-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope}
+  art-2: {kind: scope, note: "Applies to intermediary services offered to recipients in the EU, wherever the provider is established."}
+  art-3: {kind: definitions, note: "Intermediary service (mere conduit, caching, hosting), online platform, online search engine, recommender system, content moderation."}
+
+  # ---------------------------------------------------------------- Chapter II
+  chap-ii: {kind: reference, note: "Liability exemptions (safe harbours) for intermediaries; conditions, not duties."}
+  art-6:
+    kind: reference
+    applies_if: [intermediary-service, online-platform, user-to-user-service]
+    note: "Hosting safe harbour is lost on actual knowledge without expeditious removal, and where the AI output is the provider's own content (para. 2)."
+  art-8: {kind: reference, note: "No general monitoring obligation may be imposed on intermediaries."}
+  art-9:
+    kind: obligation
+    applies_if: [intermediary-service, online-platform, user-to-user-service, search-service]
+    roles: [provider, operator]
+    decide: reviewer
+    controls: [INC-01, LOG-01]
+    note: "Inform the issuing authority of the effect given to orders against illegal content (para. 1) and the affected recipient (para. 5)."
+  art-9.2: {kind: authorities}
+  art-9.3: {kind: authorities}
+  art-9.4: {kind: authorities}
+  art-9.6: {kind: scope}
+  art-10:
+    kind: obligation
+    applies_if: [intermediary-service, online-platform, user-to-user-service, search-service]
+    roles: [provider, operator]
+    decide: reviewer
+    controls: [INC-01, DAT-01]
+    note: "Respond to orders to provide information about specific recipients (para. 1) and inform the recipient (para. 5)."
+  art-10.2: {kind: authorities}
+  art-10.3: {kind: authorities}
+  art-10.4: {kind: authorities}
+  art-10.6: {kind: scope}
+
+  # ---------------------------------------------------------------- Chapter III, Section 1: all intermediary services
+  chap-iii.sec-1:
+    kind: obligation
+    applies_if: [intermediary-service, online-platform, user-to-user-service, search-service]
+    roles: [provider, operator]
+    decide: reviewer
+    note: "Only if the service is an intermediary service (mere conduit, caching or hosting) offered in the EU."
+  art-11: {kind: obligation, applies_if: [intermediary-service, online-platform, user-to-user-service, search-service], roles: [provider, operator], decide: reviewer, controls: [GOV-01], note: "Single electronic point of contact for authorities; publish it and the languages used."}
+  art-12: {kind: obligation, applies_if: [intermediary-service, online-platform, user-to-user-service, search-service], roles: [provider, operator], decide: reviewer, controls: [GOV-01], note: "Point of contact for recipients; not solely automated tools (para. 1)."}
+  art-13: {kind: obligation, applies_if: [intermediary-service, online-platform, user-to-user-service, search-service], roles: [provider, operator], decide: reviewer, controls: [GOV-01], note: "Only providers not established in the EU: designate a legal representative."}
+  art-14: {kind: obligation, applies_if: [intermediary-service, online-platform, user-to-user-service, search-service], roles: [provider, operator], decide: reviewer, controls: [TRN-04, SAF-01], note: "T&Cs must describe content moderation incl. algorithmic decision-making and human review; minors (para. 3)."}
+  art-14.5: {kind: obligation, applies_if: [online-platform, search-service], roles: [provider, operator], decide: reviewer, controls: [TRN-04], note: "VLOPs/VLOSEs only: machine-readable summary of T&Cs."}
+  art-14.6: {kind: obligation, applies_if: [online-platform, search-service], roles: [provider, operator], decide: reviewer, controls: [TRN-04], note: "VLOPs/VLOSEs only: T&Cs in all official languages where offered."}
+  art-15: {kind: obligation, applies_if: [intermediary-service, online-platform, user-to-user-service, search-service], roles: [provider, operator], decide: reviewer, controls: [TRN-04, MON-01], note: "Annual content-moderation transparency report incl. accuracy/error rates of automated moderation (point e). Micro/small enterprises exempt unless VLOP (para. 2)."}
+  art-15.2: {kind: scope, note: "Micro and small enterprise exemption (Recommendation 2003/361/EC) unless VLOP."}
+  art-15.3: {kind: authorities}
+
+  # ---------------------------------------------------------------- Section 2: hosting services
+  chap-iii.sec-2:
+    kind: obligation
+    applies_if: [intermediary-service, online-platform, user-to-user-service]
+    roles: [provider, operator]
+    decide: reviewer
+    note: "Only hosting services (storage of information provided by recipients), incl. online platforms."
+  art-16: {kind: obligation, applies_if: [intermediary-service, online-platform, user-to-user-service], roles: [provider, operator], decide: reviewer, controls: [SAF-01, INC-01], note: "Notice-and-action mechanism; disclose use of automated means in processing notices (para. 6)."}
+  art-17: {kind: obligation, applies_if: [intermediary-service, online-platform, user-to-user-service], roles: [provider, operator], decide: reviewer, controls: [ADM-01, SAF-01], note: "Statement of reasons for moderation restrictions, incl. use of automated means (para. 3(c))."}
+  art-18: {kind: obligation, applies_if: [intermediary-service, online-platform, user-to-user-service], roles: [provider, operator], decide: reviewer, controls: [INC-01, SAF-01], note: "Notify law enforcement of suspected offences threatening life or safety."}
+
+  # ---------------------------------------------------------------- Section 3: online platforms
+  chap-iii.sec-3:
+    kind: obligation
+    requires: [online-platform]
+    roles: [provider, operator]
+    decide: reviewer
+    note: "Online platforms only (hosting that disseminates to the public). Micro/small enterprises exempt except Art. 24(3), unless VLOP (Art. 19)."
+  art-19: {kind: scope, note: "Micro and small enterprise exemption from Section 3, except Art. 24(3); not for VLOPs."}
+  art-20: {kind: obligation, requires: [online-platform], roles: [provider, operator], decide: reviewer, controls: [ADM-01, HOV-01], note: "Free internal complaint-handling for 6 months; decisions not solely automated, under qualified staff supervision (para. 6)."}
+  art-21: {kind: obligation, requires: [online-platform], roles: [provider, operator], decide: reviewer, controls: [ADM-01], note: "Inform users of and engage in good faith with certified out-of-court dispute settlement; certification itself is for DSCs."}
+  art-22: {kind: obligation, requires: [online-platform], roles: [provider, operator], decide: reviewer, controls: [SAF-01], note: "Priority handling of trusted-flagger notices; awarding status is for DSCs."}
+  art-23: {kind: obligation, requires: [online-platform], roles: [provider, operator], decide: reviewer, controls: [SAF-01, TRN-04], note: "Suspension policy for manifestly illegal content and abusive notices, set out in T&Cs."}
+  art-24: {kind: obligation, requires: [online-platform], roles: [provider, operator], decide: reviewer, controls: [TRN-04], note: "Extra transparency reporting; publish average monthly active recipients every 6 months (para. 2); submit statements of reasons to the DSA database (para. 5)."}
+  art-24.2: {kind: obligation, applies_if: [online-platform, search-service], roles: [provider, operator], decide: reviewer, controls: [TRN-04], note: "Also online search engines; applies regardless of size."}
+  art-24.3: {kind: obligation, applies_if: [online-platform, search-service], roles: [provider, operator], decide: reviewer, controls: [TRN-04], note: "Applies to micro/small platforms too (Art. 19(1))."}
+  art-24.4: {kind: authorities}
+  art-24.6: {kind: authorities}
+  art-25: {kind: prohibition, requires: [online-platform], roles: [provider, operator], decide: reviewer, controls: [SAF-02], note: "No dark patterns that deceive or manipulate; does not apply to practices covered by the UCPD or GDPR (para. 2)."}
+  art-25.3: {kind: authorities}
+  art-26: {kind: obligation, requires: [online-platform], roles: [provider, operator], decide: reviewer, controls: [TRN-04, ADM-03], note: "Only if ads are presented: ad labelling, advertiser, targeting parameters; commercial-communication declaration (para. 2)."}
+  art-26.3: {kind: prohibition, requires: [online-platform], applies_if: [personalisation, special-category-data, direct-marketing], roles: [provider, operator], decide: reviewer, controls: [DAT-05, ADM-03], note: "No ads based on profiling with GDPR special-category data."}
+  art-27:
+    kind: obligation
+    requires: [online-platform]
+    applies_if: [personalisation]
+    roles: [provider, operator]
+    decide: reviewer
+    controls: [ADM-03, TRN-04]
+    provisions: [eu-adjacent/dsa-27]
+    note: "Explain main recommender parameters in T&Cs and offer a functionality to select among options where several exist."
+  art-28: {kind: obligation, requires: [online-platform], applies_if: [children, consumer-facing], roles: [provider, operator], decide: reviewer, controls: [SAF-01, DAT-05], note: "Platforms accessible to minors: high privacy, safety and security for minors (para. 1)."}
+  art-28.2: {kind: prohibition, requires: [online-platform], applies_if: [children, personalisation, direct-marketing], roles: [provider, operator], decide: reviewer, controls: [DAT-05, ADM-03], note: "No profiling-based ads when aware with reasonable certainty the recipient is a minor."}
+  art-28.3: {kind: scope}
+  art-28.4: {kind: authorities}
+
+  # ---------------------------------------------------------------- Section 4: B2C marketplaces
+  chap-iii.sec-4:
+    kind: obligation
+    requires: [online-platform, consumer-facing]
+    roles: [provider, operator]
+    decide: reviewer
+    controls: [GOV-05, TRN-04]
+    note: "Only online platforms allowing consumers to conclude distance contracts with traders. Micro/small exempt unless VLOP (Art. 29)."
+  art-29: {kind: scope, note: "Micro and small enterprise exemption from Section 4; not for VLOPs."}
+
+  # ---------------------------------------------------------------- Section 5: VLOPs / VLOSEs
+  chap-iii.sec-5:
+    kind: obligation
+    applies_if: [online-platform, search-service]
+    roles: [provider, operator]
+    decide: reviewer
+    note: "Only VLOPs/VLOSEs designated by the Commission (45m+ average monthly active EU recipients), from four months after designation (Art. 92)."
+  art-33: {kind: classification, applies_if: [online-platform, search-service], decide: reviewer, controls: [GOV-02], note: "Is the service designated (or likely to be) a VLOP/VLOSE? Designation is by Commission decision (para. 4)."}
+  art-33.2: {kind: authorities}
+  art-33.3: {kind: authorities}
+  art-33.4: {kind: authorities}
+  art-33.5: {kind: authorities}
+  art-33.6: {kind: authorities}
+  art-34: {kind: obligation, applies_if: [online-platform, search-service], roles: [provider, operator], decide: reviewer, controls: [GOV-04, MON-01], note: "VLOP/VLOSE only: annual systemic-risk assessment incl. recommender and algorithmic systems; also before deploying functionalities with critical impact."}
+  art-35: {kind: obligation, applies_if: [online-platform, search-service], roles: [provider, operator], decide: reviewer, controls: [SAF-01, TRN-03, MON-01], note: "VLOP/VLOSE only: risk mitigation, incl. testing algorithmic systems and marking generated or manipulated media (para. 1(k))."}
+  art-35.2: {kind: authorities}
+  art-35.3: {kind: authorities}
+  art-36: {kind: obligation, applies_if: [online-platform, search-service], roles: [provider, operator], decide: reviewer, controls: [INC-01], note: "Only if the Commission adopts a crisis decision addressed to the provider."}
+  art-37: {kind: obligation, applies_if: [online-platform, search-service], roles: [provider, operator], decide: reviewer, controls: [GOV-01, MON-01], note: "VLOP/VLOSE only: annual independent audit and audit implementation report."}
+  art-37.7: {kind: authorities}
+  art-38:
+    kind: obligation
+    applies_if: [online-platform, search-service]
+    requires: [personalisation]
+    roles: [provider, operator]
+    decide: reviewer
+    controls: [ADM-03]
+    provisions: [eu-adjacent/dsa-27]
+    note: "VLOP/VLOSE only: at least one recommender option not based on profiling."
+  art-39: {kind: obligation, applies_if: [online-platform, search-service], roles: [provider, operator], decide: reviewer, controls: [TRN-04, LOG-01], note: "VLOP/VLOSE only, if ads are presented: public ad repository."}
+  art-40: {kind: obligation, applies_if: [online-platform, search-service], roles: [provider, operator], decide: reviewer, controls: [TRN-04, LOG-01], note: "VLOP/VLOSE only: data access for regulators and vetted researchers; explain algorithmic systems on request (para. 3)."}
+  art-40.2: {kind: authorities}
+  art-40.6: {kind: authorities}
+  art-40.8: {kind: authorities}
+  art-40.9: {kind: authorities}
+  art-40.10: {kind: authorities}
+  art-40.11: {kind: authorities}
+  art-40.13: {kind: authorities}
+  art-41: {kind: obligation, applies_if: [online-platform, search-service], roles: [provider, operator], decide: reviewer, controls: [GOV-01], note: "VLOP/VLOSE only: independent compliance function."}
+  art-42: {kind: obligation, applies_if: [online-platform, search-service], roles: [provider, operator], decide: reviewer, controls: [TRN-04], note: "VLOP/VLOSE only: six-monthly reports, risk assessment and audit reports."}
+  art-43: {kind: enforcement, note: "Annual supervisory fee charged by the Commission to VLOPs/VLOSEs."}
+
+  # ---------------------------------------------------------------- Section 6
+  chap-iii.sec-6: {kind: reference, note: "Standards, voluntary codes of conduct and crisis protocols; voluntary for providers."}
+  art-44: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter IV
+  chap-iv: {kind: authorities}
+  art-52: {kind: enforcement, note: "Penalties up to 6% of annual worldwide turnover."}
+  art-53: {kind: enforcement, note: "Right of recipients to complain to the Digital Services Coordinator."}
+  art-54: {kind: enforcement, note: "Right to compensation from providers for infringements."}
+  chap-iv.sec-4: {kind: enforcement, note: "Commission supervision and enforcement for VLOPs/VLOSEs."}
+  art-64: {kind: authorities}
+  art-86: {kind: enforcement, note: "Representation of recipients by bodies, organisations or associations."}
+
+  # ---------------------------------------------------------------- Chapter V
+  chap-v: {kind: final}
+  art-89: {kind: amending}
+  art-90: {kind: amending}
+  art-91: {kind: authorities}
+  art-92: {kind: final, note: "VLOP/VLOSE duties apply from four months after designation notice."}
+  art-93: {kind: final, note: "Applies from 17 Feb 2024; some provisions from 16 Nov 2022."}

@@ -1,0 +1,20 @@
+{
+  "url": "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/",
+  "fetched_from": "https://laws-lois.justice.gc.ca/eng/XML/P-8.6.xml",
+  "licence": "Reproduced from the Justice Laws Website (laws-lois.justice.gc.ca), Department of Justice Canada. Reproduction is permitted without charge or request for permission under the Reproduction of Federal Law Order (SI/97-5), provided due diligence is exercised to ensure accuracy and the reproduction is not represented as an official version. The consolidated XML published on the Justice Laws Website is an official version under s. 31 of the Legislation Revision and Consolidation Act; this copy is not.",
+  "version": "consolidated, current to 2026-03-31, point-in-time 2026-03-26, last amended 2025-03-04",
+  "not_in_force_amendments": 9,
+  "id": "ca-pipeda-text",
+  "regime": "ca",
+  "title": "Personal Information Protection and Electronic Documents Act (S.C. 2000, c. 5)",
+  "retrieved": "2026-12-04T10:53:42+00:00",
+  "sha256": "f19a69c256d4454b49516a9f78f10642361204534c1da37d0f64c7afbd24d6a1",
+  "counts": {
+    "act": 1,
+    "heading": 20,
+    "section": 71,
+    "part": 6,
+    "paragraph": 198,
+    "schedule": 4
+  }
+}

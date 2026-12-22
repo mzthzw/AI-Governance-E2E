@@ -1,0 +1,21 @@
+{
+  "url": "https://www.legislation.gov.uk/ukpga/2015/15",
+  "fetched_from": "https://www.legislation.gov.uk/ukpga/2015/15/data.xml",
+  "licence": "Contains public sector information licensed under the Open Government Licence v3.0 (legislation.gov.uk).",
+  "version": "revised (latest available), publisher updated 2026-10-29",
+  "unapplied_effects": 31,
+  "id": "uk-cra-2015-text",
+  "regime": "uk",
+  "title": "Consumer Rights Act 2015",
+  "retrieved": "2026-12-04T10:12:47+00:00",
+  "sha256": "5190d54dbf25fa2cef3bd0d63f982748a8e5a5983feccecc9776731ec3931020",
+  "counts": {
+    "act": 1,
+    "part": 14,
+    "chapter": 11,
+    "section": 101,
+    "paragraph": 1496,
+    "heading": 140,
+    "schedule": 10
+  }
+}

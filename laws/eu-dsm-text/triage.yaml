@@ -1,0 +1,81 @@
+# Triage of Directive (EU) 2019/790 (Copyright in the Digital Single Market).
+# Format: laws/README.md. A directive: it binds organisations through national copyright law
+# (transposition deadline 7 June 2021, Art. 29), which varies by Member State. Most articles
+# instruct Member States to create exceptions or rights; the triage marks as assessed only those
+# that shape what an AI developer or online service must do.
+instrument: eu-dsm-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Title I
+  art-1: {kind: scope}
+  art-2: {kind: definitions, note: "Text and data mining, research organisation, press publication, online content-sharing service provider (point 6)."}
+
+  # ---------------------------------------------------------------- Title II: exceptions
+  title-ii: {kind: reference, note: "Copyright exceptions transposed into national law; conditions on users, not duties."}
+  art-3:
+    kind: reference
+    applies_if: [trains-models]
+    note: "TDM for scientific research by research organisations and cultural heritage institutions only; cannot be overridden by contract (Art. 7(1))."
+  art-3.2:
+    kind: obligation
+    applies_if: [trains-models]
+    decide: reviewer
+    controls: [DAT-04, AGT-01]
+    note: "Only research organisations / cultural heritage institutions relying on Art. 3: store copies with appropriate security. Via national transposition."
+  art-4:
+    kind: obligation
+    applies_if: [trains-models]
+    roles: [provider, gpai-provider, developer]
+    controls: [DAT-04, TRN-06]
+    provisions: [eu-adjacent/dsm-4]
+    note: "General TDM exception for lawfully accessible content applies only where the rightholder has not expressly reserved it (para. 3), e.g. machine-readable opt-out online. Via national transposition; AI Act Art. 53(1)(c) requires GPAI providers to honour it."
+  art-4.4: {kind: scope}
+  art-7: {kind: scope, note: "Contract terms overriding Arts. 3, 5, 6 unenforceable; Art. 4 can be reserved by contract."}
+
+  # ---------------------------------------------------------------- Title III
+  title-iii: {kind: reference, note: "Out-of-commerce works, collective licensing, VOD negotiation, public-domain visual art: cultural heritage institutions, CMOs and Member States."}
+  art-10: {kind: authorities}
+  art-11: {kind: authorities}
+  art-13: {kind: authorities}
+
+  # ---------------------------------------------------------------- Title IV
+  title-iv.chap-1: {kind: reference}
+  art-15:
+    kind: obligation
+    applies_if: [rag, search-service, generates-text-public]
+    roles: [provider, deployer, operator]
+    decide: reviewer
+    controls: [DAT-04, GOV-05]
+    note: "Press publishers' right over online use of press publications (< 2 years old) by information society services; licence needed beyond hyperlinks or very short extracts. Via national transposition."
+  art-16: {kind: reference}
+
+  art-17:
+    kind: obligation
+    applies_if: [user-to-user-service, online-platform]
+    roles: [provider, operator]
+    decide: reviewer
+    controls: [SAF-01, ADM-01, TRN-04]
+    note: "Only online content-sharing service providers (Art. 2(6)): licence or best efforts plus notice-and-staydown; respect exceptions; complaint mechanism with human review (para. 9). Via national transposition."
+  art-17.5: {kind: scope, note: "Proportionality factors for para. 4."}
+  art-17.6: {kind: scope, note: "Lighter regime for services under 3 years old with turnover below EUR 10m."}
+  art-17.10: {kind: authorities}
+
+  title-iv.chap-3:
+    kind: obligation
+    decide: reviewer
+    controls: [GOV-05]
+    note: "Only if the organisation licenses or acquires exploitation rights from authors or performers. Via national transposition."
+  art-18: {kind: right, decide: reviewer, controls: [GOV-05], note: "Appropriate and proportionate remuneration of authors and performers."}
+  art-20: {kind: right, decide: reviewer, controls: [GOV-05], note: "Contract adjustment where remuneration is disproportionately low."}
+  art-21: {kind: authorities}
+  art-22: {kind: right, decide: reviewer, controls: [GOV-05], note: "Revocation of rights for lack of exploitation."}
+  art-23: {kind: scope}
+
+  # ---------------------------------------------------------------- Title V
+  title-v: {kind: final}
+  art-24: {kind: amending}
+  art-25: {kind: scope}
+  art-28: {kind: scope}
+  art-29: {kind: authorities, note: "Transposition by 7 June 2021."}
+  art-30: {kind: authorities}

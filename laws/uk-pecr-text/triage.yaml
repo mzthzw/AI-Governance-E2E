@@ -1,0 +1,125 @@
+# Triage of the Privacy and Electronic Communications (EC Directive) Regulations 2003 (PECR),
+# legislation.gov.uk revised text as updated to 1 Oct 2026, incl. DUAA 2025 amendments
+# (reg. 6 + Schedule A1 device-access exceptions, reg. 22(3A) charity soft opt-in, regs. 32A-32C
+# codes, Schedule 1 DPA 2018 enforcement with UK GDPR-level fines). In force since 11 Dec 2003
+# (reg. 1). Triaged as the text stands; the publisher lists 2 unapplied effects.
+# Regs. 5-18 mostly bind providers of public electronic communications services/networks
+# (telecoms) only; kept as reference with a note. Reg. 6 and regs. 19-24 bind any person.
+instrument: uk-pecr-text
+rules:
+  root: {kind: reference}
+
+  reg-1: {kind: final}
+  reg-2: {kind: definitions, note: "'Electronic mail' includes SMS and voice messages; 'call' is a real-time two-way connection."}
+  reg-3: {kind: final}
+  reg-4: {kind: scope, note: "PECR applies in addition to UK GDPR and DPA 2018."}
+
+  reg-5: {kind: reference, note: "Security duties of public electronic communications service providers only."}
+  reg-5a: {kind: reference, note: "Breach notification by public electronic communications service providers only (others notify under UK GDPR Art. 33)."}
+  reg-5b: {kind: reference, note: "Omitted."}
+  reg-5c: {kind: enforcement}
+
+  reg-6:
+    kind: obligation
+    applies_if: [device-access]
+    controls: [DAT-01, TRN-05]
+    note: "No storing or reading information on a user's device (cookies, local storage, SDKs, fingerprinting, automatically emitted data) unless a Schedule A1 exception applies."
+  reg-6.2: {kind: definitions}
+  reg-6a: {kind: authorities}
+  sch-a1:
+    kind: obligation
+    applies_if: [device-access]
+    controls: [DAT-01, TRN-05]
+    note: "Exceptions to reg. 6(1): consent with clear information (para. 2), or analytics/appearance with information and a free objection (paras. 5-6)."
+  sch-a1.para-1: {kind: definitions, note: "'Website' includes mobile apps and other platforms."}
+  sch-a1.para-3: {kind: scope, note: "Transmission exemption."}
+  sch-a1.para-4: {kind: scope, note: "Strictly necessary exemption (security, fraud, faults, authentication, remembering inputs)."}
+  sch-a1.para-7: {kind: scope, note: "Emergency assistance exemption."}
+
+  reg-7: {kind: reference, note: "Traffic data: providers of public networks/services only."}
+  reg-8: {kind: reference, note: "Traffic data: providers and persons acting under their authority."}
+  reg-9: {kind: reference, note: "Itemised billing: telecoms providers."}
+  reg-10: {kind: reference, note: "Calling line identification: telecoms providers."}
+  reg-11: {kind: reference, note: "Calling/connected line identification: telecoms providers."}
+  reg-12: {kind: reference, note: "Telecoms providers."}
+  reg-13: {kind: reference, note: "Telecoms providers."}
+  reg-14: {kind: reference, note: "Network location data: binds whoever processes it (providers, value-added services). Assess only if the system obtains location data from a network operator."}
+  reg-15: {kind: reference, note: "Tracing nuisance calls: telecoms providers."}
+  reg-16: {kind: reference, note: "Emergency calls: telecoms providers."}
+  reg-16a: {kind: reference, note: "Emergency alerts: public communications providers."}
+  reg-17: {kind: reference, note: "Call forwarding: telecoms providers."}
+  reg-18: {kind: reference, note: "Public subscriber directories: directory producers only."}
+
+  reg-19:
+    kind: prohibition
+    requires: [telephone-outreach, direct-marketing, voice]
+    controls: [DAT-01, ADM-03]
+    note: "Automated marketing calls with recorded matter need prior consent and caller ID; AI-generated voice calls are likely 'sounds which are not live speech' (ICO view; not tested in court)."
+  reg-19.4: {kind: definitions}
+  reg-20:
+    kind: prohibition
+    applies_if: [telephone-outreach, outbound-communications]
+    requires: [direct-marketing]
+    controls: [DAT-01, ADM-03]
+    decide: reviewer
+    note: "Marketing faxes: consent for individuals; respect objections and the FPS register. Decide whether the system sends faxes."
+  reg-21:
+    kind: prohibition
+    requires: [telephone-outreach, direct-marketing]
+    controls: [DAT-01, ADM-03]
+    decide: reviewer
+    note: "Live marketing calls: present caller ID (A1); not to numbers that objected or are on the TPS register. Decide whether the system makes marketing calls (SMS alone falls under reg. 22)."
+  reg-21a:
+    kind: prohibition
+    requires: [telephone-outreach, direct-marketing]
+    controls: [DAT-01]
+    decide: reviewer
+    note: "Unsolicited claims-management marketing calls need prior consent. Decide whether the calls concern claims-management services."
+  reg-21b:
+    kind: prohibition
+    requires: [telephone-outreach, direct-marketing]
+    controls: [DAT-01]
+    decide: reviewer
+    note: "Unsolicited pension-scheme marketing calls only by authorised persons/trustees with consent or an existing client relationship. Decide whether the calls concern pension schemes."
+  reg-22:
+    kind: prohibition
+    applies_if: [outbound-communications, telephone-outreach]
+    requires: [direct-marketing]
+    controls: [DAT-01, ADM-03]
+    decide: reviewer
+    note: "Marketing email/SMS to individuals needs prior consent, unless soft opt-in (own similar products, 22(3)) or charity soft opt-in (22(3A)); opt-out each time. Decide whether recipients include individual subscribers (consumers, sole traders, unincorporated partnerships)."
+  reg-22.5: {kind: definitions}
+  reg-23:
+    kind: prohibition
+    applies_if: [outbound-communications, telephone-outreach]
+    requires: [direct-marketing]
+    controls: [SAF-02, ADM-03]
+    note: "No marketing email that disguises the sender or lacks a valid opt-out address."
+  reg-24:
+    kind: obligation
+    requires: [telephone-outreach, direct-marketing]
+    controls: [SAF-02]
+    decide: reviewer
+    note: "Provide sender name and address/freephone number with marketing calls and faxes (regs. 19-21). Decide whether the system makes marketing calls or sends faxes (SMS alone is not covered)."
+
+  reg-25: {kind: authorities, note: "OFCOM fax preference register."}
+  reg-26: {kind: authorities, note: "OFCOM telephone preference register."}
+  reg-27: {kind: reference, note: "Contract terms between telecoms providers and subscribers."}
+  reg-28: {kind: scope, note: "National security exemption."}
+  reg-29: {kind: scope, note: "Legal requirements and law enforcement exemption."}
+  reg-29a: {kind: reference, note: "Communications providers' procedures for access requests."}
+  reg-30: {kind: enforcement}
+  reg-31: {kind: enforcement}
+  reg-31a: {kind: enforcement}
+  reg-31b: {kind: enforcement}
+  reg-32: {kind: enforcement}
+  reg-32a: {kind: authorities}
+  reg-32b: {kind: authorities}
+  reg-32c: {kind: reference, note: "Adherence to an approved code may demonstrate compliance."}
+  reg-33: {kind: authorities}
+  reg-34: {kind: amending}
+  reg-35: {kind: amending}
+  reg-36: {kind: final}
+  reg-37: {kind: authorities}
+  sch-1: {kind: enforcement, note: "DPA 2018 Parts 5-7 enforcement applied to PECR, incl. penalties up to GBP 17.5m / 4% of turnover."}
+  sch-2: {kind: final}

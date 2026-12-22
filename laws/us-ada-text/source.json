@@ -1,0 +1,21 @@
+{
+  "url": "https://uscode.house.gov/us/usc/t42/s12101/",
+  "fetched_from": "https://uscode.house.gov/download/releasepoints/us/pl/119/149/xml_usc42@119-149.zip",
+  "version": "US Code release point 119-149: current through Public Law 119-149 (November 23, 2026)",
+  "publication": "Online@119-149",
+  "licence": "Public domain (17 U.S.C. 105): a work of the US Government, published by the Office of the Law Revision Counsel of the US House of Representatives. Only titles enacted as positive law are legal evidence of the law; for other titles the Statutes at Large are authoritative.",
+  "citation": "42 U.S.C. 12101–12103, 12111–12117, 12181–12189",
+  "format": "USLM XML; editorial and statutory notes, source credits and tables of contents omitted",
+  "id": "us-ada-text",
+  "regime": "us-federal",
+  "title": "Americans with Disabilities Act: general provisions, Title I (employment) and Title III (public accommodations) (42 U.S.C. 12101–12103, 12111–12117, 12181–12189)",
+  "retrieved": "2026-12-04T11:03:50+00:00",
+  "sha256": "34a28c1d89bca8c224a53d69d55349a0f6c473e44f40dedd87569cea25300f20",
+  "counts": {
+    "act": 1,
+    "chapter": 1,
+    "section": 19,
+    "paragraph": 63,
+    "subchapter": 2
+  }
+}

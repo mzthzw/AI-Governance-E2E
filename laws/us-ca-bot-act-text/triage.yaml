@@ -1,0 +1,14 @@
+# Triage of the California BOT Act (SB 1001, Stats. 2018, ch. 892), Bus. & Prof. Code
+# 17940-17943, operative 1 Jul 2019 (17943).
+instrument: us-ca-bot-act-text
+rules:
+  root: {kind: reference}
+  s-17940: {kind: definitions, note: "'Bot' = automated online account where all or substantially all actions or posts are not the result of a person."}
+  s-17941:
+    kind: prohibition
+    applies_if: [chatbot, outbound-communications, voice]
+    controls: [TRN-01, SAF-02]
+    provisions: [us-ca/bot-act]
+    note: "No using a bot to communicate online with a person in California with intent to mislead about its artificial identity to incentivise a commercial sale or influence an election vote; a clear and conspicuous bot disclosure is a complete defence (a)-(b)."
+  s-17942: {kind: scope, note: "Cumulative with other law; no duty on online platform service providers."}
+  s-17943: {kind: final}

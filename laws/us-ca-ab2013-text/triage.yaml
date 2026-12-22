@@ -1,0 +1,18 @@
+# Triage of California AB 2013 (Stats. 2024, ch. 817), Artificial Intelligence Training Data
+# Transparency, Civ. Code 3110-3111 as currently in force (3111 amended by AB 1170, Stats. 2025,
+# ch. 67, effective 1 Jan 2026). Date from the text: documentation due on or before
+# 1 Jan 2026 for GenAI systems released on or after 1 Jan 2022, and before each later release or
+# substantial modification made available to Californians (3111).
+instrument: us-ca-ab2013-text
+rules:
+  root: {kind: reference}
+  s-3110: {kind: definitions, note: "'Developer' = designs, codes, produces or substantially modifies an AI system or service for use by members of the public; training includes testing, validation and fine-tuning."}
+  s-3111:
+    kind: obligation
+    applies_if: [trains-models, gpai-provider]
+    roles: [developer, provider, gpai-provider]
+    applies_from: 2026-01-01
+    controls: [TRN-06, DAT-04]
+    provisions: [us-ca/ab2013]
+    note: "Post on the developer's website a high-level summary of the training datasets (sources, purpose, size, data-point types, IP-protected data, purchased/licensed, personal information, aggregate consumer information, cleaning, collection period, first use dates, synthetic data) for each GenAI system or substantial modification made available to Californians. Fine-tuning a model for public use can make you a developer."
+  s-3111.b: {kind: scope, note: "Exemptions: security and integrity, aircraft operation, national-security systems for federal entities only."}

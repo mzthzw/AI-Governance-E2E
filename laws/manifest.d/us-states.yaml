@@ -1,0 +1,30 @@
+# US state and local AI laws: full official text, imported by scripts/law_import.py.
+# Sources (scripts/law_sources/): co-leg (leg.colorado.gov act PDFs), tx-capitol (Texas
+# Legislature Online enrolled bill HTML), ca-pubinfo (California Legislative Counsel bulk
+# "pubinfo" download: chaptered bills and current code sections), ca-cppa (CPPA consolidated
+# CCPA regulations PDF), ut-le (Utah Code XML, le.utah.gov), ny-lrs (New York Legislative
+# Retrieval System, consolidated laws), nyc-council (NYC Council Legistar, local law PDF).
+instruments:
+  # ---------------------------------------------------------------- Colorado
+  - {id: us-co-sb26-189-text, regime: us-co, source: co-leg, bill: SB26-189, file_id: 116432, signed: "2026-05-14", session_law: "2026 Colo. Sess. Laws ch. 131", form: act, title: "Colorado SB 26-189: Automated Decision-Making Technology in Consequential Decisions (C.R.S. 6-1-1701 to 6-1-1709, repealing and reenacting SB 24-205)"}
+  # ---------------------------------------------------------------- Texas
+  - {id: us-tx-traiga-text, regime: us-tx, source: tx-capitol, session: 89R, bill: HB149, signed: "2025-06-22", form: act, title: "Texas HB 149 (89th Leg., R.S.): Texas Responsible Artificial Intelligence Governance Act (TRAIGA), enrolled"}
+  # ---------------------------------------------------------------- California
+  - {id: us-ca-sb53-text, regime: us-ca, source: ca-pubinfo, zip: pubinfo_2025.zip, mode: bill, bill_id: 20250SB5390CHP, label: "SB 53", form: act, title: "California SB 53 (Stats. 2025, ch. 138): Transparency in Frontier Artificial Intelligence Act, chaptered"}
+  - {id: us-ca-sb243-text, regime: us-ca, source: ca-pubinfo, zip: pubinfo_2025.zip, mode: bill, bill_id: 20250SB24392CHP, label: "SB 243", form: act, title: "California SB 243 (Stats. 2025, ch. 677): Companion chatbots, chaptered"}
+  - {id: us-ca-sb942-text, regime: us-ca, source: ca-pubinfo, zip: pubinfo_2025.zip, mode: code, select: [{code: BPC, division: "8.", chapter: "25."}], form: act, title: "California AI Transparency Act (SB 942, as amended by AB 853 and SB 1000): Bus. & Prof. Code 22757-22757.6, current text"}
+  - {id: us-ca-ab2013-text, regime: us-ca, source: ca-pubinfo, zip: pubinfo_2025.zip, mode: code, select: [{code: CIV, title: "15.2."}], form: act, title: "California AB 2013: Artificial Intelligence Training Data Transparency, Civ. Code 3110-3111, current text"}
+  - {id: us-ca-ab3030-text, regime: us-ca, source: ca-pubinfo, zip: pubinfo_2025.zip, mode: code, select: [{code: HSC, sections: ["1339.75"]}], form: act, title: "California AB 3030: Generative AI in patient communications, Health & Saf. Code 1339.75, current text"}
+  - {id: us-ca-ab489-text, regime: us-ca, source: ca-pubinfo, zip: pubinfo_2025.zip, mode: code, select: [{code: BPC, division: "2.", chapter: "15.5."}], form: act, title: "California AB 489: Health advice from artificial intelligence, Bus. & Prof. Code 4999.8-4999.9, current text"}
+  - {id: us-ca-bot-act-text, regime: us-ca, source: ca-pubinfo, zip: pubinfo_2025.zip, mode: code, select: [{code: BPC, division: "7.", part: "3.", chapter: "6."}], form: act, title: "California BOT Act (SB 1001): Bus. & Prof. Code 17940-17943, current text"}
+  - {id: us-ca-ccpa-text, regime: us-ca, source: ca-pubinfo, zip: pubinfo_2025.zip, mode: code, select: [{code: CIV, title: "1.81.5."}], form: act, title: "California Consumer Privacy Act of 2018 (as amended by the CPRA): Civ. Code 1798.100-1798.199.100, current text"}
+  - {id: us-ca-ccpa-regs-text, regime: us-ca, source: ca-cppa, pdf: /regulations/pdf/ccpa_statute_eff_20260101.pdf, as_of: "2026-01-01", form: regulation, title: "California Consumer Privacy Act Regulations (Cal. Code Regs., tit. 11, § 7000 et seq.), incl. cybersecurity audits, risk assessments and ADMT, effective 1 Jan 2026"}
+  # ---------------------------------------------------------------- Utah
+  - {id: us-ut-aipa-text, regime: us-ut, source: ut-le, chapters: ["13-72", "13-77"], form: act, title: "Utah Artificial Intelligence Policy Act (Utah Code Title 13, Chapter 72) and Generative Artificial Intelligence consumer disclosures (Chapter 77), current text"}
+  - {id: us-ut-hb452-text, regime: us-ut, source: ut-le, chapters: ["13-72a"], form: act, title: "Utah HB 452 (2025): Artificial Intelligence Applications Relating to Mental Health (Utah Code Title 13, Chapter 72a), current text"}
+  # ---------------------------------------------------------------- New York State
+  - {id: us-ny-raise-text, regime: us-ny, source: ny-lrs, law: GBS, items: [{article: "44-B"}], form: act, title: "New York RAISE Act (Responsible AI Safety and Education Act): General Business Law Article 44-B, §§ 1420-1429, current text"}
+  - {id: us-ny-companions-text, regime: us-ny, source: ny-lrs, law: GBS, items: [{article: "47"}, {article: "48"}], form: act, title: "New York AI companion models (General Business Law Article 47, §§ 1700-1704) and unsafe AI companion features for minors (Article 48, §§ 1800-1805), current text"}
+  - {id: us-ny-pricing-text, regime: us-ny, source: ny-lrs, law: GBS, items: [{section: "349-a", heading: "Pricing."}], form: act, title: "New York Algorithmic Pricing Disclosure Act: General Business Law § 349-a, current text"}
+  # ---------------------------------------------------------------- New York City
+  - {id: us-nyc-ll144-text, regime: us-nyc, source: nyc-council, file_id: 10399761, guid: F99584B7-57C8-469E-9637-46A0E780690E, matter_id: 4344524, matter_guid: B051915D-A9AC-451E-81F8-6596032FA3F9, matter: "Int. No. 1894-A of 2020", local_law: "Local Law No. 144 of 2021", form: act, title: "New York City Local Law 144 of 2021: Automated employment decision tools (NYC Admin. Code §§ 20-870 to 20-874)"}

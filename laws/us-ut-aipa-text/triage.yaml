@@ -1,0 +1,55 @@
+# Triage of the Utah Artificial Intelligence Policy Act (Utah Code 13-72, enacted 2024 ch. 186,
+# as renumbered and amended by 2026 GS ch. 127) and the Generative Artificial Intelligence
+# consumer disclosure chapter (Utah Code 13-77, enacted 2025 ch. 465 (SB 226), amended 2026
+# GS ch. 95), current text from le.utah.gov.
+# Dates: the publisher records chapter 13-72 as effective 1 May 2024 and chapter 13-77 as
+# effective 7 May 2025; it marks chapter 13-72 as repealed on 1 Jul 2027 by Utah Code 63I-2-213
+# (a sunset section outside this text; not imported, recorded from the publisher's chapter
+# metadata). No sunset is recorded for chapter 13-77. Since this is current (consolidated)
+# text, the disclosure duties are in force; applies_from is left unset for them.
+# Note: the KB provision us-ut/aipa cites "Utah Code 13-75"; the AIPA is chapter 13-72 and the
+# disclosure duties now sit in chapter 13-77.
+instrument: us-ut-aipa-text
+rules:
+  root: {kind: reference}
+
+  chap-13-72:
+    kind: authorities
+    until: 2027-07-01
+    note: "Office of Artificial Intelligence Policy, learning laboratory and regulatory mitigation agreements (voluntary). Sunset 1 Jul 2027 per the publisher's note on Utah Code 63I-2-213 (not in this text)."
+  s-13-72-101: {kind: definitions, until: 2027-07-01, note: "'Artificial intelligence' = machine-based system that makes predictions, recommendations or decisions influencing real or virtual environments."}
+  s-13-72-401:
+    kind: reference
+    until: 2027-07-01
+    note: "Regulatory mitigation agreements: optional relief for learning-laboratory participants; relevant only if the organisation applies."
+
+  chap-13-77: {kind: reference}
+  s-13-77-101: {kind: definitions, note: "'Generative artificial intelligence': trained on data, simulates human conversation by text, audio or visual means, non-scripted outputs with limited or no human oversight. 'High-risk AI interaction': collection of health, financial or biometric data, or personalised financial, legal, medical or mental-health advice relied on for significant decisions."}
+  s-13-77-102:
+    kind: obligation
+    applies_if: [uses-llm, chatbot, consumer-facing]
+    controls: [SAF-02, GOV-03]
+    provisions: [us-ut/aipa]
+    note: "The supplier is liable for consumer-protection violations made or furthered by its generative AI; 'the AI said it' is not a defence."
+  s-13-77-103.1:
+    kind: obligation
+    applies_if: [chatbot, voice, consumer-facing]
+    requires: [uses-llm]
+    roles: [deployer, operator]
+    controls: [TRN-01]
+    provisions: [us-ut/aipa]
+    note: "A supplier using generative AI to interact with an individual in a consumer transaction must disclose that it is AI and not a human when the individual clearly and unambiguously asks."
+  s-13-77-103.2:
+    kind: obligation
+    applies_if: [healthcare, legal-advice, financial-services, mental-health]
+    requires: [uses-llm]
+    decide: reviewer
+    controls: [TRN-01, SAF-03]
+    provisions: [us-ut/aipa]
+    note: "Individuals providing services in a regulated occupation (licensed or state-certified, Department of Commerce) must prominently disclose generative AI use in high-risk AI interactions and keep complying with the occupation's rules. Reviewer confirms a Utah regulated occupation is involved (no profile tag)."
+  s-13-77-103.3: {kind: obligation, applies_if: [healthcare, legal-advice, financial-services, mental-health], requires: [uses-llm], decide: reviewer, controls: [TRN-01], provisions: [us-ut/aipa], note: "Regulated-occupation disclosure: verbally at the start of a verbal interaction; in writing before a written one."}
+  s-13-77-104:
+    kind: scope
+    note: "Safe harbour: no enforcement under 13-77-103 if the generative AI clearly and conspicuously discloses at the outset and throughout the interaction that it is generative AI / not human / an AI assistant (design target for TRN-01)."
+  s-13-77-105: {kind: enforcement, note: "Division of Consumer Protection; fines up to $2,500 per violation; $5,000 for violating orders."}
+  s-13-77-106: {kind: scope}

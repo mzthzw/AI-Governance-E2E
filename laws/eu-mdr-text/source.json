@@ -1,0 +1,20 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0745-20261109",
+  "fetched_from": "https://publications.europa.eu/resource/celex/02017R0745-20261109",
+  "celex": "02017R0745-20261109",
+  "version": "consolidated 2026-11-09",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "id": "eu-mdr-text",
+  "regime": "eu-adjacent",
+  "title": "Regulation (EU) 2017/745 (Medical Devices Regulation)",
+  "retrieved": "2026-12-04T10:10:30+00:00",
+  "sha256": "bd269e0a44078ef7a03c81d4770c92958978b77b068801ca86a8b3d027441e24",
+  "counts": {
+    "act": 1,
+    "chapter": 10,
+    "article": 124,
+    "paragraph": 540,
+    "division": 5,
+    "annex": 18
+  }
+}

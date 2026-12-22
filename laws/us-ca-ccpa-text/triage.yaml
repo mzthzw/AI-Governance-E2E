@@ -1,0 +1,84 @@
+# Triage of the California Consumer Privacy Act of 2018 as amended (incl. the CPRA, Prop. 24),
+# Civ. Code 1798.100-1798.199.100, current text from the Legislative Counsel. Operative since
+# 1 Jan 2020 (1798.198); the CPRA amendments became operative 1 Jan 2023 (per the history
+# notes and Prop. 24; not restated in the text imported here). All duties are in force.
+# Scope: duties bind a "business" (1798.140(d): for-profit, does business in California,
+# determines purposes and means, and > $25M revenue as adjusted, or buys/sells/shares PI of
+# >= 100,000 consumers or households, or >= 50% revenue from selling/sharing PI). Whether the
+# organisation is a business is decided once, at 1798.140(d); the duties below are then
+# conditioned on the personal-data tag and the controller role (service providers/contractors:
+# processor).
+instrument: us-ca-ccpa-text
+rules:
+  root: {kind: reference}
+  civ-titl-1-81-5: {kind: reference}
+
+  s-1798.100:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [controller]
+    controls: [TRN-05, DAT-01, DAT-02, DAT-03]
+    provisions: [us-ca/ccpa]
+    note: "Notice at collection (categories, purposes, sale/share, retention periods); collection and use reasonably necessary and proportionate to disclosed purposes; contracts with third parties, service providers and contractors; reasonable security."
+  s-1798.105: {kind: right, applies_if: [personal-data], roles: [controller, processor], controls: [ADM-02, DAT-03], provisions: [us-ca/ccpa], note: "Right to delete, incl. from service providers' and contractors' stores (prompt logs, memory, vector stores, training sets where applicable)."}
+  s-1798.106: {kind: right, applies_if: [personal-data], roles: [controller, processor], controls: [ADM-02], provisions: [us-ca/ccpa], note: "Right to correct inaccurate personal information."}
+  s-1798.110: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02, TRN-05], provisions: [us-ca/ccpa], note: "Right to know what personal information is collected, sources, purposes, recipients and specific pieces."}
+  s-1798.115: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02, TRN-05], provisions: [us-ca/ccpa], note: "Right to know what is sold or shared and to whom."}
+  s-1798.120: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-03], provisions: [us-ca/ccpa], note: "Right to opt out of sale or sharing (cross-context behavioural advertising); opt-in for under-16s."}
+  s-1798.121: {kind: right, applies_if: [personal-data, special-category-data, biometrics], roles: [controller], controls: [ADM-03, DAT-05], provisions: [us-ca/ccpa], note: "Right to limit use and disclosure of sensitive personal information to permitted purposes."}
+  s-1798.125: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [SAF-02], provisions: [us-ca/ccpa], note: "No discrimination or retaliation for exercising rights; financial incentives only with notice and opt-in."}
+  s-1798.130: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-02, TRN-05], provisions: [us-ca/ccpa], note: "Request methods (two or more, incl. toll-free number unless online-only), 45-day response, privacy policy contents updated every 12 months, staff training."}
+  s-1798.135: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-03], provisions: [us-ca/ccpa], note: "'Do Not Sell or Share' and 'Limit the Use of My Sensitive Personal Information' links, or honouring opt-out preference signals."}
+  s-1798.136:
+    kind: reference
+    applies_from: 2027-01-01
+    note: "Browser makers must offer an opt-out preference signal setting (AB 566). Assess only if the organisation develops a web browser; no profile tag. Operative 1 Jan 2027 (subd. (f))."
+
+  s-1798.140: {kind: definitions, note: "Includes 'personal information' (incl. inferences and profiles), 'sensitive personal information', 'profiling', 'service provider', 'contractor', 'sell', 'share'."}
+  s-1798.140.d:
+    kind: classification
+    applies_if: [personal-data]
+    decide: reviewer
+    controls: [GOV-02]
+    provisions: [us-ca/ccpa]
+    note: "Is the organisation a CCPA 'business' (does business in California; > $25M revenue as CPI-adjusted, or buys/sells/shares PI of >= 100,000 consumers or households, or >= 50% revenue from selling/sharing PI; or a commonly branded affiliate)? If not, the CCPA and its regulations do not bind it (except as a service provider or contractor)."
+
+  s-1798.145: {kind: scope, note: "Exemptions (legal compliance, HIPAA/CMIA data, FCRA, GLBA, deidentified data, etc.)."}
+  s-1798.146: {kind: scope}
+  s-1798.148:
+    kind: prohibition
+    applies_if: [healthcare, special-category-data]
+    controls: [DAT-05]
+    provisions: [us-ca/ccpa]
+    note: "No reidentification of deidentified patient information except for listed purposes."
+  s-1798.150: {kind: enforcement, note: "Private right of action for data breaches caused by failure to maintain reasonable security (statutory damages $100-$750 per consumer per incident, as adjusted)."}
+  s-1798.155: {kind: enforcement}
+  s-1798.160: {kind: authorities}
+  s-1798.175: {kind: scope}
+  s-1798.180: {kind: scope}
+  s-1798.185: {kind: authorities, note: "Rule-making mandate, incl. regulations on automated decision-making technology, risk assessments and cybersecurity audits (implemented in 11 CCR 7000 et seq.)."}
+  s-1798.190: {kind: scope}
+  s-1798.192: {kind: scope}
+  s-1798.194: {kind: scope}
+  s-1798.196: {kind: scope}
+  s-1798.198: {kind: final}
+  s-1798.199: {kind: final}
+  s-1798.199.10: {kind: authorities, note: "California Privacy Protection Agency (sections 1798.199.10-1798.199.100)."}
+  s-1798.199.15: {kind: authorities}
+  s-1798.199.20: {kind: authorities}
+  s-1798.199.25: {kind: authorities}
+  s-1798.199.30: {kind: authorities}
+  s-1798.199.35: {kind: authorities}
+  s-1798.199.40: {kind: authorities}
+  s-1798.199.45: {kind: enforcement}
+  s-1798.199.50: {kind: enforcement}
+  s-1798.199.55: {kind: enforcement}
+  s-1798.199.60: {kind: enforcement}
+  s-1798.199.65: {kind: enforcement}
+  s-1798.199.70: {kind: enforcement}
+  s-1798.199.75: {kind: enforcement}
+  s-1798.199.80: {kind: enforcement}
+  s-1798.199.85: {kind: enforcement}
+  s-1798.199.90: {kind: enforcement, note: "Civil penalties up to $2,500 per violation or $7,500 per intentional violation or violation involving minors under 16 (as adjusted)."}
+  s-1798.199.95: {kind: authorities}
+  s-1798.199.100: {kind: enforcement}

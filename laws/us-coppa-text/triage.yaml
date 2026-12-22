@@ -1,0 +1,24 @@
+# Triage of the Children's Online Privacy Protection Act, 15 U.S.C. 6501–6506 (US Code release
+# point 119-149, OLRC). Format: laws/README.md. In force since 21 Apr 2000. The detailed duties
+# are in the FTC's COPPA Rule (16 CFR part 312, imported as us-coppa-rule-text). Binds
+# operators of websites or online services (incl. apps, chatbots and connected services)
+# directed to children under 13, or with actual knowledge that they collect personal
+# information from a child; the 'children' tag is the trigger.
+instrument: us-coppa-text
+rules:
+  root: {kind: reference}
+
+  s-6501: {kind: definitions, note: "'Child' (under 13), 'operator', 'personal information' (incl. persistent identifiers, photos, voice), 'verifiable parental consent'."}
+  s-6502:
+    kind: prohibition
+    requires: [children]
+    controls: [DAT-05, DAT-01, TRN-05]
+    provisions: [us-federal/coppa]
+    note: "Unlawful for an operator directed to children, or with actual knowledge, to collect personal information from a child in violation of the FTC rule: notice, verifiable parental consent, parental review and deletion, no conditioning participation, reasonable security."
+  s-6502.b: {kind: authorities, note: "Rulemaking mandate; the rule is 16 CFR part 312."}
+  s-6502.c: {kind: enforcement}
+  s-6502.d: {kind: scope, note: "Preemption of inconsistent state law."}
+  s-6503: {kind: reference, note: "Safe harbor: compliance with FTC-approved industry guidelines is deemed compliance."}
+  s-6504: {kind: enforcement, note: "State attorneys general actions."}
+  s-6505: {kind: enforcement}
+  s-6506: {kind: authorities}

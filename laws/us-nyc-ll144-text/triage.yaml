@@ -1,0 +1,39 @@
+# Triage of New York City Local Law 144 of 2021 (Int. No. 1894-A of 2020), automated employment
+# decision tools, adding NYC Admin. Code §§ 20-870 to 20-874; certified copy from the NYC Council
+# record. Bill § 2: takes effect 1 Jan 2023. The DCWP implementing rules (6 RCNY 5-300 et seq.,
+# bias-audit method, impact ratios, notice details; enforced from 5 Jul 2023) are not imported:
+# nyc.gov and rules.cityofnewyork.us were not reachable. Read with those rules.
+instrument: us-nyc-ll144-text
+rules:
+  root: {kind: reference}
+  bill-s1: {kind: amending}
+  subch-25: {kind: reference}
+  s-20-870:
+    kind: classification
+    applies_if: [recruitment, employment, consequential-decisions]
+    applies_from: 2023-01-01
+    decide: reviewer
+    controls: [GOV-02]
+    provisions: [us-nyc/ll144-audit]
+    note: "Is the system an 'automated employment decision tool': a computational process (ML, statistics, analytics or AI) issuing simplified output (score, classification, recommendation) used to substantially assist or replace discretionary decision-making to screen candidates for employment or employees for promotion within the city?"
+  s-20-871.a:
+    kind: obligation
+    applies_if: [recruitment, employment]
+    roles: [deployer]
+    applies_from: 2023-01-01
+    controls: [FAI-01, TRN-04]
+    provisions: [us-nyc/ll144-audit]
+    note: "Employers and employment agencies may use an AEDT only if it had an independent bias audit within the past year and a summary of results and the tool's distribution date are published on their website before use."
+  s-20-871.b:
+    kind: obligation
+    applies_if: [recruitment, employment]
+    roles: [deployer]
+    applies_from: 2023-01-01
+    controls: [FAI-02, ADM-01, TRN-05]
+    provisions: [us-nyc/ll144-notice]
+    note: "Notify candidates/employees residing in the city at least 10 business days before use: that an AEDT is used (allowing a request for an alternative process or accommodation) and the job qualifications and characteristics assessed; data type, source and retention on website or within 30 days of a written request."
+  s-20-872: {kind: enforcement, note: "Civil penalties up to $500 first violation, $500-$1,500 subsequent; each day of use and each missing notice is a separate violation."}
+  s-20-873: {kind: enforcement}
+  s-20-874: {kind: scope}
+  bill-s2: {kind: final, note: "Takes effect 1 Jan 2023."}
+  certification: {kind: reference}

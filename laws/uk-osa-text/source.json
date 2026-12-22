@@ -1,0 +1,21 @@
+{
+  "url": "https://www.legislation.gov.uk/ukpga/2023/50",
+  "fetched_from": "https://www.legislation.gov.uk/ukpga/2023/50/data.xml",
+  "licence": "Contains public sector information licensed under the Open Government Licence v3.0 (legislation.gov.uk).",
+  "version": "revised (latest available), publisher updated 2026-11-24",
+  "unapplied_effects": 20,
+  "id": "uk-osa-text",
+  "regime": "uk",
+  "title": "Online Safety Act 2023",
+  "retrieved": "2026-12-04T10:12:46+00:00",
+  "sha256": "bad0b401305573c4358d7f662b24657e149741656866285aaf1925b65680c9d1",
+  "counts": {
+    "act": 1,
+    "part": 34,
+    "section": 247,
+    "paragraph": 2244,
+    "chapter": 22,
+    "heading": 54,
+    "schedule": 17
+  }
+}

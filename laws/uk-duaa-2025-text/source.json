@@ -1,0 +1,21 @@
+{
+  "url": "https://www.legislation.gov.uk/ukpga/2025/18",
+  "fetched_from": "https://www.legislation.gov.uk/ukpga/2025/18/data.xml",
+  "licence": "Contains public sector information licensed under the Open Government Licence v3.0 (legislation.gov.uk).",
+  "version": "revised (latest available), publisher updated 2026-11-09",
+  "unapplied_effects": 19,
+  "id": "uk-duaa-2025-text",
+  "regime": "uk",
+  "title": "Data (Use and Access) Act 2025",
+  "retrieved": "2026-12-04T10:12:46+00:00",
+  "sha256": "9239da306d7d440b778909379264db7e8216afc30da758fa823c3ccd8cbf1713",
+  "counts": {
+    "act": 1,
+    "part": 14,
+    "heading": 38,
+    "section": 144,
+    "paragraph": 1156,
+    "chapter": 2,
+    "schedule": 16
+  }
+}

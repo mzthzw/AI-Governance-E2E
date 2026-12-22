@@ -1,0 +1,18 @@
+{
+  "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53",
+  "fetched_from": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip (member BILL_VERSION_TBL_8965.lob, via BILL_VERSION_TBL id 20250SB5390CHP)",
+  "version": "chaptered bill, Stats. 2025, Ch. 138, approved by the Governor 2025-09-29",
+  "licence": "Official California Legislative Information published by the Legislative Counsel Bureau (pubinfo bulk download; the XML is marked 'Copyright © Legislative Counsel Bureau, State of California'). No separate reuse licence is stated. Enacted legislative text is not subject to copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).",
+  "id": "us-ca-sb53-text",
+  "regime": "us-ca",
+  "title": "California SB 53 (Stats. 2025, ch. 138): Transparency in Frontier Artificial Intelligence Act, chaptered",
+  "retrieved": "2026-12-04T11:10:53+00:00",
+  "sha256": "20c44f4865db314fae2747d998189d47e70bf4cafb4add7be2294d0a73562b3c",
+  "counts": {
+    "act": 1,
+    "section": 14,
+    "paragraph": 83,
+    "division": 3,
+    "chapter": 2
+  }
+}

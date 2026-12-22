@@ -1,0 +1,22 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065",
+  "fetched_from": "https://publications.europa.eu/resource/celex/32022R2065",
+  "celex": "32022R2065",
+  "version": "original act as published in the OJ",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "newer_versions_not_available_as_text": [
+    "02022R2065-20221027"
+  ],
+  "id": "eu-dsa-text",
+  "regime": "eu-adjacent",
+  "title": "Regulation (EU) 2022/2065 (Digital Services Act)",
+  "retrieved": "2026-12-04T10:12:12+00:00",
+  "sha256": "11b119a7d45f3a10cd41714061f9d907839ef5d1634e41774490f00b95856bbf",
+  "counts": {
+    "act": 1,
+    "chapter": 5,
+    "article": 93,
+    "paragraph": 352,
+    "division": 12
+  }
+}

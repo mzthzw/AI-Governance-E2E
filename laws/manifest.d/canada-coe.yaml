@@ -1,0 +1,19 @@
+# Canada (federal, federal government policy, Ontario) and the Council of Europe Framework
+# Convention on AI. Same format as laws/manifest.yaml.
+#
+#   ca-justice  Justice Laws Website XML (laws-lois.justice.gc.ca); key: code
+#   ca-tbs      Treasury Board of Canada Secretariat policy suite XML; key: doc_id
+#   on-elaws    Ontario e-Laws official Word download, converted with LibreOffice; key: doc
+#   eu-celex    the Convention as published in the EU Official Journal (OJ L, 2026/1081),
+#               attached to Council Decision (EU) 2026/1080 on its conclusion by the Union
+#
+# Not imported: Quebec's Act respecting the protection of personal information in the private
+# sector (CQLR c P-39.1, as amended by Law 25): legisquebec.gouv.qc.ca answers 403 (CloudFront).
+# The Canadian Human Rights Act is not imported: no curated provision relies on it.
+
+instruments:
+  - {id: ca-pipeda-text, regime: ca, source: ca-justice, code: P-8.6, form: act, title: "Personal Information Protection and Electronic Documents Act (S.C. 2000, c. 5)"}
+  - {id: ca-dadm-text, regime: ca, source: ca-tbs, doc_id: 32592, form: policy, title: "Treasury Board Directive on Automated Decision-Making"}
+  - {id: ca-on-esa-text, regime: ca, source: on-elaws, doc: 00e41, form: act, title: "Employment Standards Act, 2000 (Ontario, S.O. 2000, c. 41)"}
+  - {id: ca-on-oreg-476-24-text, regime: ca, source: on-elaws, doc: "240476", form: regulation, title: "O. Reg. 476/24: Rules and Exemptions re Job Postings (Ontario, under the Employment Standards Act, 2000)"}
+  - {id: coe-convention-text, regime: coe-convention, source: eu-celex, celex: 22026A01081, original_only: true, form: treaty, title: "Council of Europe Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law (CETS No. 225)"}

@@ -1,0 +1,135 @@
+# Triage of Texas HB 149 (89th Leg., R.S.), the Texas Responsible Artificial Intelligence
+# Governance Act (TRAIGA), enrolled text; signed 22 Jun 2025. Bill § 10: the Act takes effect
+# 1 Jan 2026 (all units below inherit that date). Bill § 8: AG complaint mechanism by
+# 1 Sep 2026.
+# Scope (Bus. & Com. Code 551.002): any person who promotes, advertises or conducts business in
+# Texas, produces a product or service used by Texas residents, or develops or deploys an AI
+# system in Texas. Most private-sector duties are intent-based prohibitions (552.052-552.057);
+# disclosure duties bind government agencies (552.051(b)) and health-care providers
+# (552.051(f)). Enforcement: AG only, 60-day cure, NIST AI RMF safe harbour (552.105(e)).
+instrument: us-tx-traiga-text
+rules:
+  root: {kind: reference}
+
+  bill-s1: {kind: final, note: "Short title."}
+
+  bill-s2: {kind: amending}
+  s-503.001:
+    kind: obligation
+    applies_if: [biometrics]
+    applies_from: 2026-01-01
+    controls: [DAT-05]
+    provisions: [us-tx/cubi]
+    note: "CUBI as amended: public images do not imply consent to capture biometric identifiers unless the individual published them (b-1); AI training exemption (e)(2) ends if the system is used to identify individuals; biometrics captured for training and later used commercially fall under CUBI retention/destruction (f). Only the amended subsections are set out; read with the rest of 503.001."
+  s-503.001.a: {kind: definitions}
+  s-503.001.e: {kind: scope}
+
+  bill-s3: {kind: amending}
+  s-541.104:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [processor]
+    applies_from: 2026-01-01
+    decide: reviewer
+    controls: [ADM-02, GOV-04]
+    note: "Texas Data Privacy and Security Act: processors must assist controllers, incl. with security of personal data processed by an AI system. Reviewer confirms the TDPSA applies (its own thresholds and exemptions)."
+
+  bill-s4: {kind: reference}
+  s-551.001: {kind: definitions, note: "'Artificial intelligence system' = machine-based system that infers from inputs how to generate outputs (content, decisions, predictions, recommendations)."}
+  s-551.002:
+    kind: scope
+    note: "Applies to a person who promotes, advertises or conducts business in Texas, produces a product or service used by Texas residents, or develops/deploys an AI system in Texas."
+  s-551.003: {kind: scope}
+  s-552.001: {kind: definitions}
+  s-552.002: {kind: scope}
+  s-552.003: {kind: scope, note: "Preempts local AI ordinances."}
+
+  s-552.051: {kind: reference}
+  s-552.051.a: {kind: definitions}
+  s-552.051.b:
+    kind: obligation
+    applies_if: [public-sector]
+    applies_from: 2026-01-01
+    controls: [TRN-01]
+    provisions: [us-tx/gov-disclosure]
+    note: "Governmental agencies: disclose AI interaction before or at the time of interaction, even if obvious; clear, conspicuous, plain language, no dark patterns (c)-(e)."
+  s-552.051.c: {kind: obligation, applies_if: [public-sector], applies_from: 2026-01-01, controls: [TRN-01], provisions: [us-tx/gov-disclosure]}
+  s-552.051.d: {kind: obligation, applies_if: [public-sector, healthcare], applies_from: 2026-01-01, controls: [TRN-01], provisions: [us-tx/gov-disclosure, us-tx/health-disclosure]}
+  s-552.051.e: {kind: scope}
+  s-552.051.f:
+    kind: obligation
+    applies_if: [healthcare]
+    applies_from: 2026-01-01
+    controls: [TRN-01]
+    provisions: [us-tx/health-disclosure]
+    note: "Provider of a health-care service or treatment must disclose AI use in relation to it to the patient by the date the service is first provided (emergencies: as soon as reasonably possible)."
+
+  s-552.052:
+    kind: prohibition
+    applies_from: 2026-01-01
+    controls: [GOV-03, SAF-01]
+    provisions: [us-tx/prohibited]
+    note: "No developing or deploying AI that intentionally aims to incite or encourage self-harm (incl. suicide), harm to others or criminal activity. Intent-based; screen design and safeguards."
+  s-552.053:
+    kind: prohibition
+    applies_if: [public-sector]
+    applies_from: 2026-01-01
+    controls: [GOV-03]
+    provisions: [us-tx/prohibited]
+    note: "Governmental entities: no social scoring leading to detrimental treatment or rights infringement."
+  s-552.054:
+    kind: prohibition
+    applies_if: [public-sector]
+    requires: [biometrics]
+    applies_from: 2026-01-01
+    controls: [GOV-03, DAT-05]
+    provisions: [us-tx/prohibited]
+    note: "Governmental entities: no AI to uniquely identify individuals from biometric data or scraped images without consent where it infringes rights."
+  s-552.054.a: {kind: definitions}
+  s-552.054.c: {kind: enforcement}
+  s-552.055:
+    kind: prohibition
+    applies_from: 2026-01-01
+    controls: [GOV-03]
+    provisions: [us-tx/prohibited]
+    note: "No AI developed or deployed with the sole intent to infringe constitutional rights."
+  s-552.055.b: {kind: scope}
+  s-552.056:
+    kind: prohibition
+    applies_from: 2026-01-01
+    controls: [GOV-03, FAI-01]
+    provisions: [us-tx/prohibited]
+    note: "No AI developed or deployed with intent to unlawfully discriminate against a protected class; disparate impact alone does not show intent (c); regulated insurers and federally insured financial institutions carved out (d)-(e)."
+  s-552.056.a: {kind: definitions}
+  s-552.056.c: {kind: scope}
+  s-552.056.d: {kind: scope}
+  s-552.056.e: {kind: scope}
+  s-552.057:
+    kind: prohibition
+    applies_if: [generates-media, chatbot, companion]
+    applies_from: 2026-01-01
+    controls: [GOV-03, SAF-01, DAT-05]
+    provisions: [us-tx/prohibited]
+    note: "No AI developed or distributed with the sole intent to produce child sexual abuse material or unlawful sexual deepfakes, nor a system that intentionally simulates sexual conduct while impersonating a child under 18."
+
+  subtitle-d.chap-552.subch-c: {kind: enforcement}
+  s-552.103: {kind: enforcement, note: "AG civil investigative demands may require a description of the AI system, its purpose, training data, inputs/outputs, metrics, limitations, post-deployment monitoring and safeguards: keep this documentation ready (TRN-04, MON-01)."}
+  s-552.105: {kind: enforcement, note: "Penalties $10k-12k curable, $80k-200k uncurable, $2k-40k/day continuing; no liability where the defendant finds violations through red-teaming or substantially complies with NIST AI RMF GenAI profile or similar (e)."}
+  s-552.106: {kind: enforcement}
+
+  subtitle-d.chap-553: {kind: authorities, note: "Regulatory sandbox (Department of Information Resources); participation is voluntary and does not waive chapter 552 subchapter B."}
+  subtitle-d.chap-553.subch-c: {kind: authorities}
+  s-553.102:
+    kind: reference
+    note: "Sandbox participants file quarterly reports; applies only if the organisation joins the sandbox."
+  subtitle-d.chap-554: {kind: authorities, note: "Texas Artificial Intelligence Council."}
+
+  bill-s5: {kind: amending}
+  s-gov-325.011: {kind: authorities}
+  bill-s6: {kind: amending}
+  s-gov-2054.068: {kind: authorities}
+  bill-s7: {kind: amending}
+  s-gov-2054.0965: {kind: authorities}
+  bill-s8: {kind: authorities, note: "AG online complaint mechanism by 1 Sep 2026."}
+  bill-s9: {kind: final}
+  bill-s10: {kind: final, note: "Effective 1 Jan 2026."}

@@ -1,0 +1,211 @@
+# Triage of the Privacy Act 1988 (Cth), Federal Register of Legislation, Compilation No. 104
+# (C2026C00227), compilation date 4 June 2026. Format: laws/README.md.
+#
+# Not in this text: APP 1.7-1.9 (automated decisions in the APP privacy policy), inserted by
+# Privacy and Other Legislation Amendment Act 2024 Sch. 1 item 88, commencing 10 December 2026
+# (POLA s. 2 table item 7: "the day after the end of the period of 24 months beginning on the day
+# this Act receives the Royal Assent"; assent 10 Dec 2024). Until the Register compiles it, it is
+# triaged in laws/au-pola-2024-text (item 88). The Register also lists uncompiled amendments from
+# 1 Jan 2027 (Interactive Gambling Amendment (Gambling Reform) Act 2026) and 2 Dec 2027 (Online
+# Safety Amendment (Digital Duty of Care) Act 2026): see unapplied-effects.json.
+#
+# The APPs bind "APP entities" (agencies and organisations). Small business operators (annual
+# turnover <= A$3m) are not organisations unless s. 6D(4)/6E/6EA applies (e.g. health services,
+# trading in personal information). That gate is one reviewer decision on s. 15; the APPs
+# themselves are conditioned on the personal-data tag. No controller/processor split in this Act:
+# a service provider handling personal information is itself an APP entity.
+instrument: au-privacy-act-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Part I Preliminary
+  part-i: {kind: reference}
+  s-1: {kind: final}
+  s-2: {kind: final}
+  s-5b: {kind: scope, note: "Extraterritorial: organisations with an 'Australian link' incl. any entity carrying on business in Australia (s. 5B(3))."}
+
+  # ---------------------------------------------------------------- Part II Interpretation
+  part-ii: {kind: definitions}
+  s-6c: {kind: scope, note: "'Organisation' excludes small business operators, registered political parties, agencies and State authorities."}
+  s-6d: {kind: scope, note: "Small business exemption: turnover <= A$3m, unless it provides a health service, trades in personal information, is a Commonwealth contractor or a credit reporting body (s. 6D(4))."}
+  s-6e: {kind: scope}
+  s-6ea: {kind: scope}
+  s-6f: {kind: scope}
+  part-ii.div-3: {kind: scope}
+  s-7b: {kind: scope, note: "Exempt acts: individuals' personal affairs, employee records of current/former employees, journalism by media organisations, etc."}
+
+  # ---------------------------------------------------------------- Part III Information privacy
+  part-iii: {kind: reference}
+  s-13: {kind: reference, note: "Defines interference with privacy (breach of an APP, a registered APP code, credit reporting rules)."}
+  s-13g: {kind: enforcement, note: "Civil penalty for serious interference with privacy (POLA 2024 tiers)."}
+  s-13h: {kind: enforcement}
+  s-13j: {kind: enforcement}
+  s-13k: {kind: enforcement, note: "Infringement-notice tier, incl. APP 1.3/1.4 privacy policy contents (APP 1.7 added from 10 Dec 2026)."}
+  s-14: {kind: reference, note: "The APPs are set out in Schedule 1."}
+  s-15:
+    kind: obligation
+    applies_if: [personal-data]
+    decide: reviewer
+    controls: [GOV-01, DAT-01]
+    provisions: [au/apps]
+    note: "Gate for the APPs (Sch. 1): confirm the organisation is an APP entity, i.e. not exempt as a small business operator (s. 6D) and the act is not exempt (s. 7B)."
+  s-16: {kind: scope}
+  s-16a: {kind: scope}
+  s-16b: {kind: scope}
+  s-16c:
+    kind: obligation
+    applies_if: [personal-data]
+    controls: [DAT-06, GOV-05]
+    provisions: [au/apps]
+    note: "APP entity is accountable for an overseas recipient's handling of personal information it disclosed (e.g. offshore model API or hosting)."
+  part-iii.div-4: {kind: reference, note: "Tax file number recipients only."}
+
+  # ---------------------------------------------------------------- Part IIIA Credit reporting
+  part-iiia:
+    kind: obligation
+    applies_if: [consumer-reporting-agency, furnishes-credit-data, uses-consumer-reports]
+    controls: [DAT-01, ADM-02]
+    note: "Credit reporting bodies (consumer-reporting-agency), credit providers that disclose to them (furnishes-credit-data) or receive credit reporting information from them (uses-consumer-reports), and affected information recipients only."
+  s-19: {kind: reference}
+  part-iiia.div-2:
+    kind: obligation
+    requires: [consumer-reporting-agency]
+    controls: [DAT-01, ADM-02]
+    note: "Credit reporting bodies: collection, use and disclosure, integrity, access, correction and retention of credit reporting information."
+  s-20: {kind: scope}
+  part-iiia.div-3:
+    kind: obligation
+    applies_if: [furnishes-credit-data, uses-consumer-reports]
+    controls: [DAT-01, ADM-02]
+    note: "Credit providers that take part in credit reporting: credit information, credit eligibility information and CRB derived information (s. 21A)."
+  s-21: {kind: scope}
+  part-iiia.div-3.sdiv-c:
+    kind: obligation
+    requires: [furnishes-credit-data]
+    controls: [DAT-01, TRN-05]
+    note: "Credit providers disclosing to a credit reporting body: notification at collection (s. 21C), permitted disclosures (s. 21D), mandatory payment and financial hardship information (ss. 21E-21EA), ban periods (s. 21F)."
+  part-iiia.div-3.sdiv-d:
+    kind: obligation
+    requires: [uses-consumer-reports]
+    controls: [DAT-01, ADM-01]
+    note: "Credit providers holding credit eligibility information (obtained from a credit reporting body): permitted uses and disclosures (ss. 21G-21NA) and notice of refusal of a consumer credit application based on credit reporting information (s. 21P), incl. automated or AI-driven decisions."
+  s-21q: {kind: obligation, requires: [uses-consumer-reports], controls: [DAT-04], note: "Quality of credit eligibility information."}
+  s-21s: {kind: obligation, requires: [uses-consumer-reports], controls: [SAF-03, DAT-01], note: "Security of credit eligibility information."}
+  s-21t: {kind: right, requires: [uses-consumer-reports], controls: [ADM-02], note: "Access to credit eligibility information."}
+  part-iiia.div-4:
+    kind: obligation
+    requires: [uses-consumer-reports]
+    decide: reviewer
+    controls: [DAT-01]
+    note: "Affected information recipients (mortgage and trade insurers, related bodies corporate, credit managers, advisers) holding credit eligibility information disclosed by a credit provider. Decide whether the organisation is one of them."
+  s-22: {kind: reference}
+  s-23: {kind: reference}
+  part-iiia.div-5: {kind: enforcement}
+  part-iiia.div-6: {kind: prohibition, applies_if: [uses-consumer-reports], controls: [DAT-01], note: "Offences/penalties for obtaining credit reporting information from a credit reporting body, or credit eligibility information from a credit provider, by false pretences or without entitlement."}
+  part-iiia.div-7: {kind: enforcement}
+  part-iiia.div-8: {kind: authorities}
+
+  # ---------------------------------------------------------------- Part IIIB Privacy codes
+  part-iiib: {kind: authorities}
+  s-26: {kind: reference}
+  s-26a:
+    kind: obligation
+    applies_if: [personal-data]
+    decide: reviewer
+    controls: [GOV-01]
+    note: "Comply with any registered APP code that binds the entity (Codes Register, s. 26U)."
+  s-26b: {kind: definitions}
+  s-26c: {kind: definitions}
+  s-26d: {kind: scope}
+  s-26gc:
+    kind: obligation
+    applies_if: [children]
+    requires: [personal-data]
+    decide: reviewer
+    controls: [DAT-05]
+    provisions: [au/osa]
+    note: "Children's Online Privacy Code: binds providers of social media, relevant electronic or designated internet services (Online Safety Act meaning) likely to be accessed by children, once registered by the OAIC. Check registration status and date; not verified here."
+  s-26l: {kind: obligation, applies_if: [consumer-reporting-agency, furnishes-credit-data, uses-consumer-reports], controls: [DAT-01], note: "The registered CR code binds credit reporting bodies, credit providers and affected information recipients."}
+  s-26m: {kind: definitions}
+  s-26n: {kind: definitions}
+
+  # ---------------------------------------------------------------- Part IIIC Notifiable data breaches
+  part-iiic: {kind: obligation, applies_if: [personal-data], controls: [INC-01], note: "Notifiable data breaches scheme."}
+  s-26wa: {kind: reference}
+  s-26wb: {kind: scope}
+  s-26wc: {kind: scope}
+  s-26wd: {kind: scope}
+  part-iiic.div-2: {kind: definitions, note: "Eligible data breach: unauthorised access/disclosure/loss likely to result in serious harm."}
+  s-26wf: {kind: scope, note: "No notification needed if remedial action prevents likely serious harm."}
+  s-26wh: {kind: obligation, applies_if: [personal-data], controls: [INC-01], note: "Assess a suspected eligible data breach within 30 days."}
+  s-26wj: {kind: scope}
+  s-26wk: {kind: obligation, applies_if: [personal-data], controls: [INC-01], note: "Prepare a statement to the Commissioner as soon as practicable."}
+  s-26wl: {kind: obligation, applies_if: [personal-data], controls: [INC-01], note: "Notify affected individuals as soon as practicable."}
+  s-26wm: {kind: scope}
+  s-26wn: {kind: scope}
+  s-26wp: {kind: scope}
+  s-26wq: {kind: scope}
+  part-iiic.div-3.sdiv-c: {kind: authorities}
+  s-26wr: {kind: authorities}
+  s-26ws: {kind: scope}
+  s-26wt: {kind: scope}
+  part-iiic.div-4: {kind: authorities}
+  part-iiic.div-5: {kind: authorities, note: "Ministerial eligible data breach declarations authorising handling of breached data."}
+
+  # ---------------------------------------------------------------- Parts IV-IX
+  part-iv: {kind: authorities}
+  part-v: {kind: enforcement}
+  s-36: {kind: right, applies_if: [personal-data], controls: [ADM-02], note: "Individuals may complain to the Commissioner about an interference with privacy."}
+  part-vi: {kind: authorities}
+  part-via: {kind: authorities}
+  part-vib: {kind: enforcement}
+  part-vii: {kind: authorities}
+  part-viii: {kind: reference, note: "Obligations of confidence about personal information (equitable duties); not assessed."}
+  part-ix: {kind: reference}
+  s-95: {kind: authorities}
+  s-95a: {kind: authorities}
+  s-95aa: {kind: authorities}
+  s-95b: {kind: reference, note: "Agencies' Commonwealth contracts."}
+  s-96: {kind: enforcement}
+  s-99a: {kind: scope, note: "Conduct of directors, employees and agents is attributed to the entity."}
+  s-100: {kind: final}
+
+  # ---------------------------------------------------------------- Schedule 1: Australian Privacy Principles
+  sch-1:
+    kind: obligation
+    applies_if: [personal-data]
+    provisions: [au/apps]
+    note: "Binds APP entities (see s. 15 gate). OAIC guidance (Oct 2024) applies the APPs to AI inputs, training data and outputs."
+  sch-1.overview: {kind: reference}
+  sch-1.app-1: {controls: [TRN-05, GOV-01], note: "Open and transparent management: practices, procedures and systems for APP compliance; clearly expressed, up-to-date privacy policy (1.3-1.4). APP 1.7-1.9 on automated decisions added from 10 Dec 2026 (see au-pola-2024-text#sch-1.item-88)."}
+  sch-1.app-2: {controls: [DAT-02], note: "Option of anonymity or pseudonymity where practicable."}
+  sch-1.app-3: {controls: [DAT-01, DAT-02, DAT-05], note: "Collect only reasonably necessary personal information, by lawful and fair means; sensitive information only with consent or an exception. Inferred or generated personal information is a collection."}
+  sch-1.app-4: {controls: [DAT-01, DAT-03], note: "Unsolicited personal information (e.g. users pasting third-party data into prompts): assess and destroy or de-identify if it could not have been collected."}
+  sch-1.app-5: {controls: [TRN-05], note: "Notify collection matters at or before collection (purposes, disclosures, overseas recipients)."}
+  sch-1.app-6: {controls: [DAT-01], note: "Use or disclose only for the primary purpose or a permitted secondary purpose (consent, reasonable expectation and related purpose, ...): key for reusing data to train or fine-tune models."}
+  sch-1.app-7: {applies_if: [direct-marketing], requires: [personal-data], controls: [ADM-03, DAT-01], note: "Direct marketing conditions and opt-out."}
+  sch-1.app-8: {controls: [DAT-06, GOV-05], note: "Before disclosing to an overseas recipient (e.g. offshore LLM API), take reasonable steps so the recipient does not breach the APPs (s. 16C accountability)."}
+  sch-1.app-9: {decide: reviewer, controls: [DAT-01], note: "Only if the system adopts, uses or discloses government related identifiers (e.g. Medicare, TFN, driver licence numbers)."}
+  sch-1.app-10: {controls: [MON-01, SAF-02], note: "Reasonable steps so personal information collected, used or disclosed (incl. AI-generated outputs about individuals) is accurate, up to date, complete and relevant."}
+  sch-1.app-11: {controls: [AGT-04, DAT-02, DAT-03, LOG-01], note: "Security (incl. technical and organisational measures under 11.3) and destruction/de-identification when no longer needed."}
+  sch-1.app-12: {kind: right, applies_if: [personal-data], provisions: [au/apps], controls: [ADM-02], note: "Access to personal information on request, incl. data held in AI stores."}
+  sch-1.app-13: {kind: right, applies_if: [personal-data], provisions: [au/apps], controls: [ADM-02, MON-01], note: "Correction of inaccurate personal information, incl. AI outputs."}
+
+  # ---------------------------------------------------------------- Schedule 2: statutory tort
+  sch-2: {kind: reference}
+  sch-2.cl-6: {kind: definitions}
+  sch-2.cl-7:
+    kind: obligation
+    applies_if: [personal-data, generates-media, user-to-user-service]
+    decide: reviewer
+    controls: [DAT-01, SAF-01]
+    note: "Statutory tort for serious invasions of privacy (intrusion upon seclusion or misuse of information; intentional or reckless; reasonable expectation; serious; not outweighed by public interest). In force: POLA 2024 s. 2 item 8 (Proclamation, or at the latest the day after 6 months from assent on 10 Dec 2024, i.e. 10 June 2025; exact date not verified). Relevant to deepfakes and misuse of personal data."
+  sch-2.cl-8: {kind: enforcement}
+  sch-2.cl-8a: {kind: enforcement}
+  sch-2.cl-9: {kind: enforcement}
+  sch-2.cl-10: {kind: enforcement}
+  sch-2.cl-11: {kind: enforcement}
+  sch-2.cl-12: {kind: enforcement}
+  sch-2.cl-13: {kind: enforcement}
+  sch-2.cl-14: {kind: enforcement}
+  sch-2.part-3: {kind: scope, note: "Exemptions: journalists, agencies, law enforcement, intelligence agencies, persons under 18."}

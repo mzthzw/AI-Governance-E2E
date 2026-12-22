@@ -1,0 +1,16 @@
+{
+  "url": "http://public.leginfo.state.ny.us/lawssrch.cgi?NVLWO:",
+  "fetched_from": "http://public.leginfo.state.ny.us/lawssrch.cgi?NVLWO: (form POST per section; section 349-a, GBS)",
+  "version": "Consolidated Laws of New York, GBS, current text as published by the NY Legislative Retrieval System",
+  "licence": "New York State Legislature, Legislative Bill Drafting Commission (LRS); no reuse licence is stated. Enacted legislative text is not subject to copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).",
+  "id": "us-ny-pricing-text",
+  "regime": "us-ny",
+  "title": "New York Algorithmic Pricing Disclosure Act: General Business Law § 349-a, current text",
+  "retrieved": "2026-12-04T11:11:36+00:00",
+  "sha256": "e96431bbb21ab7e4c41bed9216902d08f5f1cc0cdcadd8f2623e0ee14f826d7a",
+  "counts": {
+    "act": 1,
+    "section": 1,
+    "paragraph": 4
+  }
+}

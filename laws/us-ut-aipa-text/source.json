@@ -1,0 +1,18 @@
+{
+  "url": "https://le.utah.gov/xcode/Title13/Chapter72/13-72.html",
+  "fetched_from": "https://le.utah.gov/xcode/Title13/Chapter72/C13-72_2024050120240501.xml ; https://le.utah.gov/xcode/Title13/Chapter77/C13-77_2025050820250508.xml",
+  "version": "Utah Code, current versions as published by the Utah Legislature: Chapter 13-72 version C13-72_2024050120240501; Chapter 13-77 version C13-77_2025050820250508",
+  "licence": "Utah State Legislature website; no reuse licence is stated for the Utah Code text. Enacted legislative text is not subject to copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).",
+  "id": "us-ut-aipa-text",
+  "regime": "us-ut",
+  "title": "Utah Artificial Intelligence Policy Act (Utah Code Title 13, Chapter 72) and Generative Artificial Intelligence consumer disclosures (Chapter 77), current text",
+  "retrieved": "2026-12-04T11:11:29+00:00",
+  "sha256": "5583d5e5ec2c080c8486c344caf49e22723cfc8f93e8b805e1e2e2bc6d012166",
+  "counts": {
+    "act": 1,
+    "chapter": 2,
+    "part": 5,
+    "section": 12,
+    "paragraph": 80
+  }
+}

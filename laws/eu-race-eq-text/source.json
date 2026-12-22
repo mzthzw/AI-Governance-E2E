@@ -1,0 +1,18 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02000L0043-20260619",
+  "fetched_from": "https://publications.europa.eu/resource/celex/02000L0043-20260619",
+  "celex": "02000L0043-20260619",
+  "version": "consolidated 2026-06-19",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "id": "eu-race-eq-text",
+  "regime": "eu-adjacent",
+  "title": "Directive 2000/43/EC (Racial Equality Directive)",
+  "retrieved": "2026-12-04T10:10:32+00:00",
+  "sha256": "b4266a1c2310447b15fb996318a75947c720bf6c33ec6df7badcc4ba8534956a",
+  "counts": {
+    "act": 1,
+    "chapter": 3,
+    "article": 18,
+    "paragraph": 20
+  }
+}

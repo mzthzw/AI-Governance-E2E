@@ -1,0 +1,58 @@
+# Triage of Council Directive 2000/78/EC (Employment Equality Framework Directive), original OJ
+# text. Grounds: religion or belief, disability, age, sexual orientation (Art. 1). Binds employers
+# and others controlling access to employment, occupation and vocational training, via national
+# transposition. Implementation: 2 Dec 2003, age and disability extendable to 2 Dec 2006 (Art. 18).
+# Format: laws/README.md.
+instrument: eu-employment-eq-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope}
+  art-2:
+    kind: prohibition
+    applies_if: [employment, recruitment, platform-work]
+    controls: [FAI-01, DAT-04, GOV-04]
+    decide: reviewer
+    note: "No direct or indirect discrimination on religion/belief, disability, age or sexual orientation in recruitment, selection, promotion, pay, dismissal or training, incl. by AI screening or ranking. Instructions to discriminate count (para. 4)."
+  art-2.3:
+    kind: prohibition
+    applies_if: [employment, recruitment, platform-work]
+    controls: [SAF-01, FAI-01]
+    decide: reviewer
+    note: "Harassment on a protected ground, incl. by AI tools used at work."
+  art-2.5: {kind: scope}
+  art-3: {kind: scope, note: "Access to employment and self-employment, working conditions, vocational training, worker organisations; public and private sectors."}
+  art-4: {kind: scope, note: "Occupational-requirement and religious-ethos exceptions, if transposed."}
+  art-5:
+    kind: obligation
+    applies_if: [employment, recruitment, platform-work]
+    controls: [FAI-01, ADM-01, HOV-01]
+    decide: reviewer
+    note: "Reasonable accommodation for disabled persons. AI assessments (e.g. video or game-based tests) may need accessible alternatives or human review."
+  art-6: {kind: scope, note: "Member States may justify age-based differences."}
+  art-7: {kind: scope, note: "Positive action permitted."}
+  art-8: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter II
+  art-9: {kind: enforcement}
+  art-10: {kind: enforcement, note: "Burden shifts to the respondent once facts suggest discrimination: keep bias testing and model documentation as evidence."}
+  art-11:
+    kind: prohibition
+    applies_if: [employment, recruitment, platform-work]
+    decide: reviewer
+    note: "No dismissal or adverse treatment by the employer in reaction to a discrimination complaint."
+  art-12: {kind: authorities}
+  art-13: {kind: authorities}
+  art-14: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter III
+  art-15: {kind: scope, note: "Northern Ireland police and teacher recruitment exceptions."}
+
+  # ---------------------------------------------------------------- Chapter IV
+  art-16: {kind: authorities, note: "Discriminatory contract terms and internal rules are or may be declared void."}
+  art-17: {kind: enforcement}
+  art-18: {kind: final}
+  art-19: {kind: authorities}
+  art-20: {kind: final}
+  art-21: {kind: final}

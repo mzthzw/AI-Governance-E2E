@@ -1,0 +1,27 @@
+# Triage of the Council of Europe Framework Convention on Artificial Intelligence and Human Rights,
+# Democracy and the Rule of Law (CETS No. 225, Vilnius, 5 Sep 2024), as published in OJ L,
+# 2026/1081 with Council Decision (EU) 2026/1080 of 21 Apr 2026 on its conclusion by the Union.
+# A treaty binds its Parties (states and the EU), not organisations. Its duties reach private
+# actors only through national or EU implementing law (in the EU: the AI Act and other acquis,
+# per the Union's Art. 3(1)(b) declaration; in Canada no implementing statute exists). So every
+# unit is reference, authorities or final: nothing here creates an applicable obligation for a
+# private chatbot. Where a Party must ensure measures (transparency, oversight, risk assessment,
+# remedies), assess the national law that implements it instead.
+# Entry into force (Art. 30(3)): first day of the month after three months following ratification
+# by five signatories incl. three CoE member states. Whether that has happened was not verified
+# (coe.int returns 403 to this environment); check the CoE Treaty Office page for CETS 225.
+instrument: coe-convention-text
+rules:
+  root: {kind: reference, note: "Obligation on Parties (states, the EU). Look for the implementing national law."}
+
+  art-1: {kind: reference}
+  art-2: {kind: definitions, note: "AI system definition aligned with the OECD definition."}
+  art-3: {kind: scope, note: "Applies to public authorities and private actors acting on their behalf (3(1)(a)); for other private actors each Party chooses to apply the Convention or take other appropriate measures (3(1)(b)) and declares how. National security, defence and pre-deployment R&D are excluded."}
+
+  art-8: {kind: reference, note: "Parties must ensure transparency and oversight, incl. identification of AI-generated content; see national law (EU: AI Act Art. 50)."}
+  art-14: {kind: reference, provisions: [coe-convention/arts-14-15], note: "Parties must ensure accessible and effective remedies, incl. documentation enabling challenge. Not binding on organisations; see national law."}
+  art-15: {kind: reference, provisions: [coe-convention/arts-14-15], note: "Parties must ensure procedural safeguards and seek to ensure people are told they are interacting with AI (15(2)); see national law (EU: AI Act Art. 50(1))."}
+  art-16: {kind: reference, provisions: [coe-convention/art-16], note: "Parties must adopt or maintain a risk and impact management framework (HUDERIA is the CoE's non-binding methodology); public bodies and their contractors in ratifying states may meet it through national requirements such as Canada's Directive on Automated Decision-Making."}
+
+  chap-vii: {kind: authorities, note: "Conference of the Parties, reporting, international cooperation, oversight mechanisms of the Parties."}
+  chap-viii: {kind: final}

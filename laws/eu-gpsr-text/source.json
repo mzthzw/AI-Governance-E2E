@@ -1,0 +1,20 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023R0988-20260529",
+  "fetched_from": "https://publications.europa.eu/resource/celex/02023R0988-20260529",
+  "celex": "02023R0988-20260529",
+  "version": "consolidated 2026-05-29",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "id": "eu-gpsr-text",
+  "regime": "eu-adjacent",
+  "title": "Regulation (EU) 2023/988 (General Product Safety Regulation)",
+  "retrieved": "2026-12-04T10:10:27+00:00",
+  "sha256": "e780aaafb7e5da0b0d7db3928a949e1e4e6706816d760a2ec952710ec7fe986e",
+  "counts": {
+    "act": 1,
+    "chapter": 11,
+    "article": 55,
+    "paragraph": 192,
+    "division": 2,
+    "annex": 1
+  }
+}

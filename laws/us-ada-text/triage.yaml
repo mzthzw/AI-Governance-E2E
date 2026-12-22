@@ -1,0 +1,68 @@
+# Triage of the Americans with Disabilities Act: general provisions (42 U.S.C. 12101-12103),
+# Title I employment (12111-12117) and Title III public accommodations (12181-12189). US Code
+# release point 119-149, OLRC. Format: laws/README.md. In force. Title II (state and local
+# government; DOJ web and mobile accessibility rule, 28 CFR part 35 subpart H) is not imported.
+# Title I binds employers with 15+ employees, employment agencies and labour organisations:
+# AI hiring tools must not screen out people with disabilities, must offer reasonable
+# accommodation (e.g. alternatives to automated video or game-based assessments), and must
+# not make disability-related inquiries or medical examinations before an offer.
+# Title III binds private entities operating places of public accommodation. Whether a
+# website, app or chatbot is (or is part of) a place of public accommodation divides the
+# federal circuits, and DOJ has issued no Title III web rule: a reviewer decision. The control
+# catalog has no accessibility control; Title III items carry no control and need a reviewer.
+instrument: us-ada-text
+rules:
+  root: {kind: reference}
+
+  s-12101: {kind: reference, note: "Findings and purpose."}
+  s-12102: {kind: definitions, note: "Definition of disability, construed broadly (ADA Amendments Act 2008)."}
+  s-12103: {kind: definitions}
+
+  s-12111: {kind: definitions}
+  s-12111.2:
+    kind: classification
+    applies_if: [employment, recruitment]
+    decide: reviewer
+    controls: [GOV-02]
+    note: "Covered entity: employer with 15+ employees, employment agency (incl. AI recruiting vendors that procure candidates), labour organisation or joint labour-management committee."
+  s-12112:
+    kind: prohibition
+    applies_if: [employment, recruitment]
+    controls: [FAI-01, FAI-02, DAT-05]
+    note: "No disability discrimination in application procedures, hiring, advancement or discharge; includes using selection criteria or tests that screen out people with disabilities unless job-related (b)(6), failing to select tests that measure skills rather than impairments (b)(7), and not making reasonable accommodation (b)(5)."
+  s-12112.c: {kind: scope}
+  s-12112.d:
+    kind: prohibition
+    applies_if: [employment, recruitment]
+    controls: [DAT-05, DAT-01]
+    note: "No pre-offer medical examinations or disability-related inquiries (incl. AI assessments that infer health, emotional or cognitive conditions); medical information kept confidential and separate."
+  s-12113: {kind: scope, note: "Defences: job-related and consistent with business necessity; direct threat."}
+  s-12114: {kind: scope, note: "Illegal use of drugs and alcohol; drug testing."}
+  s-12115: {kind: obligation, requires: [employment], controls: [FAI-02], note: "Post notices describing the Act's provisions."}
+  s-12116: {kind: authorities}
+  s-12117: {kind: enforcement, note: "Title VII procedures and remedies."}
+
+  s-12181: {kind: definitions}
+  s-12181.7:
+    kind: classification
+    applies_if: [consumer-facing, healthcare, education, financial-services]
+    decide: reviewer
+    controls: [GOV-02]
+    note: "Public accommodation: twelve categories of private entities affecting commerce (incl. sales or rental establishments, service establishments such as banks, health providers, schools). Decide whether the organisation operates one and whether the AI service is a service of it (circuits split on stand-alone websites)."
+  s-12182:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    decide: reviewer
+    note: "No disability discrimination in the full and equal enjoyment of goods and services of a place of public accommodation: reasonable modifications, auxiliary aids and services for effective communication (b)(2)(A)(iii), screening criteria that screen out people with disabilities (b)(2)(A)(i). Chatbots, voice agents and AI interfaces should be usable with assistive technology and offer an alternative channel; DOJ's position is that Title III covers websites."
+  s-12183: {kind: reference, note: "New construction and alterations of facilities (physical)."}
+  s-12184: {kind: reference, note: "Specified public transportation services provided by private entities."}
+  s-12185: {kind: authorities}
+  s-12186: {kind: authorities}
+  s-12187: {kind: scope, note: "Exemption for private clubs and religious organisations."}
+  s-12188: {kind: enforcement}
+  s-12189:
+    kind: obligation
+    requires: [education]
+    decide: reviewer
+    controls: [FAI-01]
+    note: "Examinations and courses for licensing, credentialing or education must be offered in an accessible place and manner (e.g. AI-proctored exams need accommodations)."

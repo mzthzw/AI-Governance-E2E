@@ -1,0 +1,144 @@
+# Triage of Regulation (EU) 2016/679 (GDPR), consolidated text of 4 May 2016.
+# Format: laws/README.md. Applies from 25 May 2018 (Art. 99(2)): no applies_from needed.
+# Every assessed rule requires personal-data and binds controllers (and processors where the text says so).
+instrument: eu-gdpr-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope}
+  art-2: {kind: scope, note: "Material scope; household exemption (2(2)(c)) and law-enforcement exclusion (2(2)(d), see Directive 2016/680)."}
+  art-3: {kind: scope, note: "Applies to non-EU controllers/processors offering goods or services to, or monitoring, people in the EU (3(2))."}
+  art-4: {kind: definitions}
+
+  # ---------------------------------------------------------------- Chapter II
+  art-5:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [controller]
+    controls: [DAT-01, DAT-02, DAT-03, MON-01]
+    provisions: [eu-gdpr-ai/art-5, eu-gdpr-ai/art-5-1-d]
+    note: "Lawfulness, purpose limitation, minimisation, accuracy (incl. AI outputs about people), storage limitation, security; 5(2) accountability."
+  art-6: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [DAT-01], provisions: [eu-gdpr-ai/art-6], note: "A lawful basis for each purpose (inference, training, analytics); legitimate interests need a documented balancing test."}
+  art-6.2: {kind: scope, note: "Member States may specify rules for 6(1)(c) and (e)."}
+  art-6.3: {kind: scope, note: "Legal basis for 6(1)(c) and (e) must be laid down by Union or Member State law."}
+  art-6.4: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [DAT-01], note: "Compatibility test before re-using data for a new purpose (e.g. training on user content)."}
+  art-7: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [DAT-01], decide: reviewer, note: "Only where consent is the basis: demonstrable, distinguishable, withdrawable, freely given."}
+  art-8:
+    kind: obligation
+    applies_if: [children]
+    requires: [personal-data]
+    roles: [controller]
+    controls: [DAT-05]
+    provisions: [eu-gdpr-ai/art-8]
+    decide: reviewer
+    note: "Consent-based information society services offered directly to children: parental consent below 16 (Member States may lower to 13)."
+  art-8.3: {kind: scope}
+  art-9: {kind: obligation, applies_if: [special-category-data, biometrics], requires: [personal-data], roles: [controller], controls: [DAT-05], provisions: [eu-gdpr-ai/art-9], note: "Prohibition unless an Art. 9(2) condition applies; includes special categories inferred by the system."}
+  art-9.4: {kind: scope, note: "Member States may add conditions for genetic, biometric or health data."}
+  art-10: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [DAT-05], decide: reviewer, note: "Only if the system processes criminal convictions or offences data: official authority or Member State law needed."}
+  art-11: {kind: scope, note: "No duty to identify data subjects solely to comply; 11(2) duty to inform where identification impossible."}
+
+  # ---------------------------------------------------------------- Chapter III
+  chap-iii: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02], provisions: [eu-gdpr-ai/art-15]}
+  art-12: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-02, TRN-05], note: "Concise, intelligible information; respond to requests within one month (extendable by two)."}
+  art-13: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [TRN-05], provisions: [eu-gdpr-ai/art-13], note: "Privacy notice at collection; 13(2)(f) existence and logic of automated decision-making."}
+  art-14: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [TRN-05], provisions: [eu-gdpr-ai/art-13], note: "Data not obtained from the data subject (scraped, third-party or RAG sources); 14(5) exemptions."}
+  art-15: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02, ADM-01], provisions: [eu-gdpr-ai/art-15], note: "Access incl. 15(1)(h) meaningful information about the logic of automated decisions."}
+  art-16: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02], provisions: [eu-gdpr-ai/art-15, eu-gdpr-ai/art-5-1-d], note: "Rectification of inaccurate data, incl. inaccurate AI outputs about a person."}
+  art-17: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02, DAT-03], provisions: [eu-gdpr-ai/art-15]}
+  art-18: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02]}
+  art-19: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-02], note: "Notify recipients of rectification, erasure or restriction."}
+  art-20: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02], note: "Only for consent- or contract-based automated processing."}
+  art-21: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02, ADM-03], provisions: [eu-gdpr-ai/art-15], note: "Objection to processing based on 6(1)(e) or (f), incl. profiling."}
+  art-21.2: {kind: right, applies_if: [direct-marketing], requires: [personal-data], roles: [controller], controls: [ADM-03], note: "Absolute right to object to direct marketing incl. related profiling."}
+  art-21.3: {kind: right, applies_if: [direct-marketing], requires: [personal-data], roles: [controller], controls: [ADM-03]}
+  art-21.4: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [TRN-05, ADM-03], note: "Bring the right to object explicitly to attention at the first communication."}
+  art-22:
+    kind: right
+    applies_if: [consequential-decisions, employment, credit, insurance, housing, education, public-sector]
+    requires: [personal-data]
+    roles: [controller]
+    controls: [ADM-01, HOV-01, AGT-02]
+    provisions: [eu-gdpr-ai/art-22]
+    decide: reviewer
+    note: "Decide whether decisions are solely automated with legal or similarly significant effect (incl. scores relied on by others, C-634/21); if so an exception and 22(3) safeguards are needed."
+  art-23: {kind: scope, note: "Union or Member State law may restrict rights; check national implementing acts."}
+
+  # ---------------------------------------------------------------- Chapter IV
+  art-24: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [GOV-01, GOV-04], note: "Accountability: appropriate measures and policies, reviewed and updated."}
+  art-25: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [DAT-02, DAT-03, AGT-01, AGT-05], provisions: [eu-gdpr-ai/art-25]}
+  art-25.3: {kind: reference}
+  art-26: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [GOV-05], decide: reviewer, note: "Only for joint controllers (e.g. shared purposes with a model or platform vendor): arrangement made available to data subjects."}
+  art-27: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-01], decide: reviewer, note: "Only for controllers/processors not established in the EU caught by Art. 3(2): appoint an EU representative."}
+  art-28: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-05, AGT-08], provisions: [eu-gdpr-ai/art-28], note: "Processor contracts with model API, hosting, vector DB and observability vendors; sub-processor authorisation."}
+  art-28.5: {kind: reference}
+  art-28.6: {kind: reference}
+  art-28.7: {kind: authorities}
+  art-28.8: {kind: authorities}
+  art-29: {kind: obligation, applies_if: [personal-data], roles: [processor, controller], controls: [GOV-05, AGT-01], note: "Process only on the controller's instructions."}
+  art-30: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-01, DAT-01], note: "Records of processing; the <250 staff exemption (30(5)) rarely covers regular AI processing."}
+  art-31: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-01], note: "Cooperate with the supervisory authority on request."}
+  art-32: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [AGT-01, AGT-03, AGT-04, AGT-05, DAT-02], provisions: [eu-gdpr-ai/art-32]}
+  art-32.3: {kind: reference}
+  art-33: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [INC-01, LOG-01], provisions: [eu-gdpr-ai/art-33], note: "72-hour notification; processor informs controller without undue delay (33(2)); document all breaches (33(5))."}
+  art-34: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [INC-01], provisions: [eu-gdpr-ai/art-33]}
+  art-35: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [GOV-04], provisions: [eu-gdpr-ai/art-35], note: "DPIA before processing likely to result in high risk; new technology, profiling or large-scale special data are typical triggers."}
+  art-35.4: {kind: authorities}
+  art-35.5: {kind: authorities}
+  art-35.6: {kind: authorities}
+  art-35.10: {kind: scope}
+  art-36: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [GOV-04], decide: reviewer, note: "Prior consultation only if the DPIA shows high residual risk."}
+  art-36.4: {kind: authorities}
+  art-36.5: {kind: scope}
+  art-37: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-01], decide: reviewer, note: "DPO mandatory for public bodies, large-scale systematic monitoring or large-scale special-category processing as a core activity."}
+  art-37.4: {kind: scope}
+  art-38: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-01], decide: reviewer, note: "Only where a DPO is designated."}
+  art-39: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-01], decide: reviewer, note: "Only where a DPO is designated."}
+  art-40: {kind: reference, note: "Codes of conduct are voluntary."}
+  art-41: {kind: authorities}
+  art-42: {kind: reference, note: "Certification is voluntary."}
+  art-43: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter V
+  chap-v: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [DAT-06, GOV-05], provisions: [eu-gdpr-ai/art-44]}
+  art-44: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [DAT-06, GOV-05], provisions: [eu-gdpr-ai/art-44], note: "Any transfer outside the EEA (model APIs, hosting, support access) needs a Chapter V mechanism."}
+  art-45: {kind: authorities, note: "Commission adequacy decisions (e.g. EU-US DPF); transfers relying on one need no further authorisation (45(1))."}
+  art-46: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [DAT-06], provisions: [eu-gdpr-ai/art-44], note: "SCCs or other safeguards plus transfer impact assessment where no adequacy decision."}
+  art-47: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [DAT-06], decide: reviewer, note: "Only where binding corporate rules are relied on."}
+  art-48: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [DAT-06], decide: reviewer, note: "Third-country court or authority orders are not a transfer basis on their own."}
+  art-49: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [DAT-06], decide: reviewer, note: "Derogations (explicit consent, contract necessity) are narrow and not for systematic transfers."}
+  art-49.5: {kind: scope}
+  art-50: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapters VI-VII
+  chap-vi: {kind: authorities}
+  chap-vii: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter VIII
+  chap-viii: {kind: enforcement}
+  art-82: {kind: enforcement, note: "Civil liability of controllers and processors for material and non-material damage."}
+  art-83: {kind: enforcement, note: "Fines up to EUR 20m / 4% of worldwide turnover."}
+
+  # ---------------------------------------------------------------- Chapter IX
+  chap-ix: {kind: scope}
+  art-85: {kind: scope, note: "Member State exemptions for journalism, academic, artistic and literary expression."}
+  art-88: {kind: scope, note: "Member State employment-data rules (e.g. works-council consultation): check national law when the employment tag applies."}
+  art-89:
+    kind: obligation
+    applies_if: [trains-models]
+    requires: [personal-data]
+    roles: [controller]
+    controls: [DAT-02, DAT-04]
+    decide: reviewer
+    note: "Only where processing relies on research or statistical purposes (e.g. model training framed as research): safeguards incl. minimisation and pseudonymisation."
+  art-89.2: {kind: scope}
+  art-89.3: {kind: scope}
+  art-89.4: {kind: scope}
+
+  # ---------------------------------------------------------------- Chapters X-XI
+  chap-x: {kind: authorities}
+  chap-xi: {kind: final}
+  art-95: {kind: scope, note: "No extra GDPR obligations where the ePrivacy Directive imposes specific ones with the same objective (cookies, marketing)."}
+  art-97: {kind: authorities}
+  art-98: {kind: authorities}

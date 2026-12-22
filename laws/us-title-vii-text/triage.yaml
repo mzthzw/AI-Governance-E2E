@@ -1,0 +1,92 @@
+# Triage of Title VII of the Civil Rights Act of 1964, 42 U.S.C. 2000e–2000e-17 (US Code
+# release point 119-149, OLRC). Format: laws/README.md. In force. Binds employers with 15 or
+# more employees, employment agencies (which can include AI recruiting and screening vendors
+# that procure or refer candidates), labour organisations and joint apprenticeship committees
+# (s. 2000e(b)-(d)); the 'employment' or 'recruitment' tag is the trigger (hiring rules apply to
+# recruitment-only tools; the posting duty stays on 'employment'). Disparate impact liability for
+# selection procedures (s. 2000e-2(k)) covers AI screening, ranking and assessment tools;
+# employers remain liable for vendor tools. The EEOC removed its 2023 AI technical assistance
+# in early 2025, and an April 2025 executive order told agencies to deprioritise disparate
+# impact enforcement; neither changes the statute or private rights of action.
+instrument: us-title-vii-text
+rules:
+  root: {kind: reference}
+
+  s-2000e: {kind: definitions, note: "'Employer' (15+ employees), 'employment agency', 'religion' (accommodation), 'because of sex' (incl. pregnancy)."}
+  s-2000e.b:
+    kind: classification
+    applies_if: [employment, recruitment]
+    decide: reviewer
+    controls: [GOV-02]
+    provisions: [us-federal/title-vii]
+    note: "Decide whether the organisation is a covered employer (15+ employees) or an employment agency (e.g. an AI vendor that procures or refers candidates) for the employment uses of the system."
+  s-2000e-1: {kind: scope, note: "Exemptions: aliens employed abroad, religious organisations, US employers' foreign operations."}
+
+  s-2000e-2:
+    kind: prohibition
+    applies_if: [employment, recruitment]
+    controls: [FAI-01, FAI-02, DAT-04]
+    provisions: [us-federal/title-vii]
+    note: "No discrimination in hiring, firing, compensation, terms or classification of employees or applicants on race, colour, religion, sex or national origin (a); employment agencies (b); training programmes (d). Applies to AI screening, ranking, interviewing and performance tools."
+  s-2000e-2.e: {kind: scope, note: "Bona fide occupational qualification and religious institution exceptions."}
+  s-2000e-2.f: {kind: scope}
+  s-2000e-2.g: {kind: scope}
+  s-2000e-2.h: {kind: scope, note: "Professionally developed ability tests are lawful only if not designed, intended or used to discriminate; read with (k) and (l)."}
+  s-2000e-2.i: {kind: scope}
+  s-2000e-2.j: {kind: scope, note: "No required quotas or preferential treatment to correct imbalance."}
+  s-2000e-2.k:
+    kind: prohibition
+    applies_if: [employment, recruitment]
+    controls: [FAI-01, DAT-04, MON-01]
+    provisions: [us-federal/title-vii]
+    note: "Disparate impact: a practice causing disparate impact is unlawful unless job-related and consistent with business necessity, and a less discriminatory alternative was not refused. Run adverse impact analysis (e.g. four-fifths rule under 29 CFR 1607) on AI selection tools and keep validation evidence."
+  s-2000e-2.l:
+    kind: prohibition
+    applies_if: [employment, recruitment]
+    controls: [FAI-01]
+    note: "No adjusting scores, using different cut-offs or altering results of employment tests on the basis of race, colour, religion, sex or national origin (relevant to 'debiasing' by group-specific thresholds)."
+  s-2000e-2.m:
+    kind: prohibition
+    applies_if: [employment, recruitment]
+    controls: [FAI-01]
+    note: "Mixed motive: unlawful if a protected characteristic was a motivating factor, even with other factors."
+  s-2000e-2.n: {kind: scope}
+
+  s-2000e-3:
+    kind: prohibition
+    applies_if: [employment, recruitment]
+    controls: [FAI-01, SAF-02]
+    note: "No retaliation (a); no job notices or advertisements, incl. AI-generated or targeted job ads, indicating a preference or limitation based on a protected characteristic (b)."
+  s-2000e-4: {kind: authorities}
+  s-2000e-5: {kind: enforcement, note: "EEOC charges (180/300 days), conciliation, private suits, remedies."}
+  s-2000e-6: {kind: enforcement}
+  s-2000e-7: {kind: scope}
+  s-2000e-8: {kind: authorities}
+  s-2000e-8.c:
+    kind: obligation
+    applies_if: [employment, recruitment]
+    controls: [LOG-01, DAT-03]
+    note: "Make and preserve records relevant to whether unlawful practices have been committed (EEOC rules, 29 CFR 1602; UGESP 29 CFR 1607 records of adverse impact) incl. records of AI screening decisions."
+  s-2000e-8.e: {kind: enforcement}
+  s-2000e-9: {kind: authorities}
+  s-2000e-10: {kind: obligation, requires: [employment], controls: [FAI-02], note: "Post the EEOC notice of rights; penalties for non-posting."}
+  s-2000e-11: {kind: scope}
+  s-2000e-12: {kind: authorities}
+  s-2000e-13: {kind: reference}
+  s-2000e-14: {kind: authorities}
+  s-2000e-15: {kind: authorities}
+  s-2000e-16:
+    kind: prohibition
+    applies_if: [employment, recruitment]
+    requires: [public-sector]
+    controls: [FAI-01]
+    note: "Federal government employment: all personnel actions free from discrimination."
+  s-2000e-16.b: {kind: authorities}
+  s-2000e-16.c: {kind: enforcement}
+  s-2000e-16.d: {kind: enforcement}
+  s-2000e-16.e: {kind: scope}
+  s-2000e-16.f: {kind: scope}
+  s-2000e-16a: {kind: reference, note: "Government Employee Rights Act: staff of state elected officials."}
+  s-2000e-16b: {kind: prohibition, applies_if: [employment, recruitment], requires: [public-sector], controls: [FAI-01], note: "Discrimination against personal staff and policy appointees of state elected officials."}
+  s-2000e-16c: {kind: enforcement}
+  s-2000e-17: {kind: authorities}

@@ -1,0 +1,279 @@
+# Triage of Regulation (EU) 2024/1689 (AI Act), consolidated text of 27 July 2026
+# (as amended by Regulation (EU) 2026/1744, the Digital Omnibus on AI).
+# Format: laws/README.md. Dates: Art. 113 and Art. 111 of the consolidated text.
+instrument: eu-ai-act-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope}
+  art-2: {kind: scope, note: "Territorial and personal scope; exclusions (military, research, personal use, open-source)."}
+  art-3: {kind: definitions}
+  art-4:
+    kind: obligation
+    roles: [provider, deployer]
+    applies_from: 2025-02-02
+    controls: [GOV-06]
+    provisions: [eu-ai-act/art-4]
+    note: "Para. 1 is a direct duty to take measures supporting staff AI literacy; it does not require a guaranteed level."
+  art-4.2: {kind: authorities}
+  art-4.3: {kind: authorities}
+  art-4a:
+    kind: obligation
+    applies_if: [special-category-data]
+    decide: reviewer
+    controls: [DAT-05, FAI-01]
+    applies_from: 2025-02-02
+    note: "Conditions for processing special categories of personal data to detect and correct bias. Applies only if the system does so."
+
+  # ---------------------------------------------------------------- Chapter II
+  art-5:
+    kind: prohibition
+    applies_from: 2025-02-02
+    controls: [GOV-03, SAF-01]
+    provisions: [eu-ai-act/art-5]
+    decide: reviewer
+    note: "Screen every point of para. 1 against the purpose, design and foreseeable misuse. Points (ba) and (bb) apply from 2 Dec 2026 (Art. 113(a))."
+  art-5.1a: {kind: prohibition, applies_from: 2026-12-02, applies_if: [generates-media], controls: [GOV-03, SAF-01], provisions: [eu-ai-act/art-5], decide: reviewer, note: "When generating intimate or CSAM-type material is prohibited for providers and deployers."}
+  art-5.1b: {kind: scope, note: "Interprets 'manipulation' for point (ba)."}
+  art-5.2: {kind: prohibition, requires: [biometrics, law-enforcement], applies_from: 2025-02-02, controls: [GOV-03], decide: reviewer}
+  art-5.3: {kind: prohibition, requires: [biometrics, law-enforcement], applies_from: 2025-02-02, controls: [GOV-03], decide: reviewer}
+  art-5.4: {kind: prohibition, requires: [biometrics, law-enforcement], applies_from: 2025-02-02, controls: [GOV-03], decide: reviewer}
+  art-5.5: {kind: authorities}
+  art-5.6: {kind: authorities}
+  art-5.7: {kind: authorities}
+  art-5.8: {kind: scope}
+
+  # ---------------------------------------------------------------- Chapter III
+  # Sections 1-3 apply from 2 Dec 2027 (Annex III systems) / 2 Aug 2028 (Annex I systems): Art. 113(c).
+  art-6:
+    kind: classification
+    controls: [GOV-02]
+    provisions: [eu-ai-act/art-6]
+    decide: reviewer
+    note: "Decide whether the system is high-risk via Annex I (para. 1) or Annex III (para. 2), and whether the para. 3 derogation applies; record the outcome."
+  art-6.1:
+    kind: classification
+    applies_if: [healthcare, critical-infrastructure, medical-device, digital-product]
+    controls: [GOV-02, SAF-03]
+    provisions: [eu-ai-act/annex-i]
+    decide: reviewer
+    note: "Safety component of, or itself, a product covered by Annex I harmonisation law."
+  art-6.4:
+    kind: obligation
+    roles: [provider]
+    controls: [GOV-02]
+    provisions: [eu-ai-act/art-6]
+    decide: reviewer
+    note: "Only when the provider relies on the Art. 6(3) derogation: document the assessment before placing on the market."
+  art-6.5: {kind: authorities}
+  art-6.6: {kind: authorities}
+  art-6.7: {kind: authorities}
+  art-6.8: {kind: authorities}
+  art-7: {kind: authorities}
+
+  chap-iii.sec-2:
+    kind: obligation
+    requires: [high-risk]
+    roles: [provider]
+    applies_from: 2027-12-02
+    note: "Annex I high-risk systems: from 2 Aug 2028."
+  art-8: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-02], note: "Compliance with Section 2 as a whole."}
+  art-9: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [MON-01, GOV-04], provisions: [eu-ai-act/art-9]}
+  art-10: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [DAT-04, FAI-01], provisions: [eu-ai-act/art-10]}
+  art-11: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-01, TRN-04], provisions: [eu-ai-act/art-11]}
+  art-12: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [LOG-01], provisions: [eu-ai-act/art-12]}
+  art-13: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [TRN-04], provisions: [eu-ai-act/art-13]}
+  art-14: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [HOV-01, AGT-02, AGT-06], provisions: [eu-ai-act/art-14]}
+  art-15: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [MON-01, AGT-01, AGT-03, AGT-04, AGT-07, FAI-01], provisions: [eu-ai-act/art-15]}
+
+  chap-iii.sec-3: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02}
+  art-16: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-01, GOV-02, TRN-04, LOG-01], note: "Umbrella duties of providers, incl. name/contact on the system and accessibility requirements."}
+  art-17: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-01], provisions: [eu-ai-act/art-17]}
+  art-18: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-01, DAT-03], provisions: [eu-ai-act/art-19]}
+  art-19: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [LOG-01, DAT-03], provisions: [eu-ai-act/art-19]}
+  art-20: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [INC-01, MON-01]}
+  art-21: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-01, LOG-01]}
+  art-22: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, decide: reviewer, note: "Only for providers established outside the EU: appoint an authorised representative."}
+  art-23: {kind: obligation, requires: [high-risk], roles: [importer], applies_from: 2027-12-02, decide: reviewer}
+  art-24: {kind: obligation, requires: [high-risk], roles: [distributor], applies_from: 2027-12-02, decide: reviewer}
+  art-25:
+    kind: obligation
+    controls: [GOV-05]
+    provisions: [eu-ai-act/art-25]
+    applies_from: 2027-12-02
+    decide: reviewer
+    note: "Rebranding, substantial modification or repurposing into a high-risk use makes you the provider (para. 1); supplier cooperation (para. 2, 4)."
+  art-26: {kind: obligation, requires: [high-risk], roles: [deployer], applies_from: 2027-12-02, controls: [HOV-01, GOV-06, LOG-01, DAT-03], provisions: [eu-ai-act/art-26]}
+  art-26.3: {kind: scope}
+  art-26.7: {kind: obligation, requires: [high-risk], applies_if: [employment], roles: [deployer], applies_from: 2027-12-02, controls: [FAI-02], provisions: [eu-ai-act/art-26-7]}
+  art-26.8: {kind: obligation, requires: [high-risk, public-sector], roles: [deployer], applies_from: 2027-12-02, controls: [GOV-01], note: "Registration duty of public-authority deployers."}
+  art-26.10: {kind: obligation, requires: [high-risk, law-enforcement, biometrics], roles: [deployer], applies_from: 2027-12-02, decide: reviewer}
+  art-26.11: {kind: obligation, requires: [high-risk], roles: [deployer], applies_from: 2027-12-02, controls: [ADM-01], provisions: [eu-ai-act/art-26-11]}
+  art-27:
+    kind: obligation
+    requires: [high-risk]
+    applies_if: [public-sector, credit, insurance]
+    roles: [deployer]
+    applies_from: 2027-12-02
+    controls: [GOV-04]
+    provisions: [eu-ai-act/art-27]
+    decide: reviewer
+    note: "Public bodies, private entities providing public services, and deployers of Annex III point 5(b)-(c) systems."
+  art-27.5: {kind: authorities}
+
+  chap-iii.sec-4: {kind: authorities, note: "Notifying authorities and notified bodies."}
+
+  chap-iii.sec-5: {kind: reference}
+  art-40: {kind: reference, note: "Harmonised standards give a presumption of conformity."}
+  art-41: {kind: authorities}
+  art-42: {kind: reference}
+  art-43:
+    kind: obligation
+    requires: [high-risk]
+    roles: [provider]
+    applies_from: 2027-12-02
+    controls: [GOV-02]
+    provisions: [eu-ai-act/art-43]
+    note: "Art. 113 applies Section 5 from 2 Aug 2026, but conformity is assessed against Section 2 requirements that apply from 2 Dec 2027; treated as applying with them. Verify."
+  art-44: {kind: authorities}
+  art-45: {kind: authorities}
+  art-46: {kind: authorities}
+  art-47: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-02], provisions: [eu-ai-act/art-43]}
+  art-48: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-02], provisions: [eu-ai-act/art-43]}
+  art-49: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-01], provisions: [eu-ai-act/art-43]}
+  art-49.2:
+    kind: obligation
+    roles: [provider]
+    applies_from: 2027-12-02
+    controls: [GOV-01, GOV-02]
+    decide: reviewer
+    note: "Registration of an Annex III system the provider has concluded is not high-risk under Art. 6(3)."
+  art-49.3: {kind: obligation, requires: [high-risk, public-sector], roles: [deployer], applies_from: 2027-12-02, controls: [GOV-01]}
+  art-49.4: {kind: obligation, requires: [high-risk], applies_if: [biometrics, law-enforcement, migration], applies_from: 2027-12-02, controls: [GOV-01], decide: reviewer}
+  art-49.5: {kind: obligation, requires: [high-risk, critical-infrastructure], applies_from: 2027-12-02, controls: [GOV-01]}
+
+  # ---------------------------------------------------------------- Chapter IV
+  art-50: {kind: scope, note: "Assessed paragraph by paragraph below."}
+  art-50.1:
+    kind: obligation
+    roles: [provider]
+    applies_if: [chatbot, voice, companion, consumer-facing, outbound-communications, uses-llm]
+    applies_from: 2026-08-02
+    controls: [TRN-01]
+    provisions: [eu-ai-act/art-50-1]
+    note: "Systems intended to interact directly with natural persons, unless obvious from the context."
+  art-50.2:
+    kind: obligation
+    roles: [provider]
+    applies_if: [generates-media, generates-text-public, uses-llm]
+    applies_from: 2026-08-02
+    controls: [TRN-02]
+    provisions: [eu-ai-act/art-50-2]
+    note: "Systems placed on the market before 2 Aug 2026 have until 2 Dec 2026 (Art. 111(4))."
+  art-50.3: {kind: obligation, roles: [deployer], applies_if: [biometrics], applies_from: 2026-08-02, controls: [TRN-01, DAT-05], provisions: [eu-ai-act/art-50-3], decide: reviewer, note: "Emotion recognition or biometric categorisation systems."}
+  art-50.4: {kind: obligation, roles: [deployer], applies_if: [generates-media, generates-text-public], applies_from: 2026-08-02, controls: [TRN-03], provisions: [eu-ai-act/art-50-4]}
+  art-50.5: {kind: obligation, applies_if: [chatbot, voice, companion, consumer-facing, outbound-communications, uses-llm, generates-media, generates-text-public, biometrics], applies_from: 2026-08-02, controls: [TRN-01], note: "Timing, clarity and accessibility of the Art. 50 information."}
+  art-50.6: {kind: scope}
+  art-50.7: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter V (from 2 Aug 2025)
+  chap-v: {kind: obligation, applies_if: [gpai-provider], roles: [gpai-provider], applies_from: 2025-08-02, controls: [GPAI-01]}
+  art-51: {kind: classification, applies_if: [gpai-provider, frontier], applies_from: 2025-08-02, controls: [GPAI-01], decide: reviewer, note: "Systemic-risk classification (10^25 FLOP presumption)."}
+  art-52: {kind: obligation, applies_if: [frontier], roles: [gpai-provider], applies_from: 2025-08-02, controls: [GPAI-01], note: "Notify the Commission within two weeks of meeting the threshold."}
+  art-52.4: {kind: authorities}
+  art-52.5: {kind: authorities}
+  art-52.6: {kind: authorities}
+  art-53:
+    kind: obligation
+    applies_if: [gpai-provider]
+    roles: [gpai-provider]
+    applies_from: 2025-08-02
+    controls: [GPAI-01, TRN-06, DAT-04, TRN-04]
+    provisions: [eu-ai-act/art-53]
+    note: "Models placed on the market before 2 Aug 2025 have until 2 Aug 2027 (Art. 111(3))."
+  art-54: {kind: obligation, applies_if: [gpai-provider], roles: [gpai-provider], applies_from: 2025-08-02, decide: reviewer, note: "Only for GPAI providers established outside the EU."}
+  art-55: {kind: obligation, requires: [frontier], roles: [gpai-provider], applies_from: 2025-08-02, controls: [GPAI-01, MON-01, INC-01], provisions: [eu-ai-act/art-55]}
+  art-56: {kind: reference, note: "Codes of practice; adherence can demonstrate compliance with Arts. 53 and 55."}
+
+  # ---------------------------------------------------------------- Chapter VI
+  chap-vi: {kind: authorities}
+  art-59: {kind: reference, note: "Legal basis for further processing in an AI regulatory sandbox."}
+  art-60:
+    kind: obligation
+    requires: [high-risk]
+    roles: [provider]
+    decide: reviewer
+    note: "Only if testing the high-risk system in real-world conditions outside a sandbox."
+  art-60a: {kind: obligation, requires: [high-risk], roles: [provider], decide: reviewer, note: "Only if testing in real-world conditions under Annex I harmonisation law."}
+  art-61: {kind: obligation, requires: [high-risk], roles: [provider], decide: reviewer, note: "Informed consent of real-world-testing subjects."}
+  art-62: {kind: authorities}
+  art-63: {kind: reference, note: "Simplified QMS for microenterprises."}
+
+  # ---------------------------------------------------------------- Chapters VII, VIII
+  chap-vii: {kind: authorities}
+  chap-viii: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter IX
+  chap-ix: {kind: enforcement}
+  art-72: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [MON-01], provisions: [eu-ai-act/art-72], note: "Applies with the high-risk requirements (Art. 113(c)); verify."}
+  art-73: {kind: obligation, requires: [high-risk], roles: [provider, deployer], applies_from: 2027-12-02, controls: [INC-01], provisions: [eu-ai-act/art-73]}
+  art-73.7: {kind: authorities}
+  art-73.8: {kind: authorities}
+  art-73.11: {kind: authorities}
+  art-85: {kind: enforcement, note: "Anyone may complain to a market surveillance authority."}
+  art-86:
+    kind: right
+    requires: [high-risk]
+    roles: [deployer]
+    applies_from: 2027-12-02
+    controls: [ADM-01]
+    provisions: [eu-ai-act/art-86]
+    note: "Explanation of decisions taken on the basis of an Annex III high-risk system's output (except point 2)."
+  art-87: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapters X-XIII
+  chap-x: {kind: reference}
+  art-96: {kind: authorities}
+  chap-xi: {kind: authorities}
+  chap-xii: {kind: enforcement}
+  chap-xiii: {kind: final}
+  art-102: {kind: amending}
+  art-103: {kind: amending}
+  art-104: {kind: amending}
+  art-105: {kind: amending}
+  art-106: {kind: amending}
+  art-107: {kind: amending}
+  art-108: {kind: amending}
+  art-109: {kind: amending}
+  art-110: {kind: amending}
+  art-111: {kind: final, note: "Transitional rules: legacy high-risk systems (para. 2), GPAI models before 2 Aug 2025 (para. 3), Art. 50(2) grace to 2 Dec 2026 (para. 4)."}
+  art-112: {kind: authorities}
+
+  # ---------------------------------------------------------------- Annexes
+  annex-i:
+    kind: classification
+    applies_if: [healthcare, critical-infrastructure, medical-device, digital-product]
+    applies_from: 2028-08-02
+    controls: [SAF-03, GOV-02]
+    provisions: [eu-ai-act/annex-i]
+    decide: reviewer
+    note: "Is the system a safety component of, or itself, a product under any listed Union harmonisation law?"
+  annex-ii: {kind: reference}
+  annex-iii:
+    kind: classification
+    controls: [GOV-02]
+    provisions: [eu-ai-act/annex-iii-1, eu-ai-act/annex-iii-3, eu-ai-act/annex-iii-4, eu-ai-act/annex-iii-5]
+    decide: reviewer
+    note: "Does the intended purpose fall under any of points 1-8? Record which point, or why none."
+  annex-iv: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-01, TRN-04], provisions: [eu-ai-act/art-11]}
+  annex-v: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-02], provisions: [eu-ai-act/art-43]}
+  annex-vi: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-02], decide: reviewer, note: "Internal-control conformity procedure (most Annex III systems)."}
+  annex-vii: {kind: obligation, requires: [high-risk], roles: [provider], applies_from: 2027-12-02, controls: [GOV-02], decide: reviewer, note: "Notified-body procedure (biometrics; or where standards are not applied)."}
+  annex-viii: {kind: obligation, requires: [high-risk], roles: [provider, deployer], applies_from: 2027-12-02, controls: [GOV-01], provisions: [eu-ai-act/art-43]}
+  annex-ix: {kind: obligation, requires: [high-risk], roles: [provider], decide: reviewer, note: "Registration of real-world testing."}
+  annex-x: {kind: reference}
+  annex-xi: {kind: obligation, applies_if: [gpai-provider], roles: [gpai-provider], applies_from: 2025-08-02, controls: [GPAI-01, TRN-04], provisions: [eu-ai-act/art-53]}
+  annex-xii: {kind: obligation, applies_if: [gpai-provider], roles: [gpai-provider], applies_from: 2025-08-02, controls: [GPAI-01, TRN-04], provisions: [eu-ai-act/art-53]}
+  annex-xiii: {kind: reference, note: "Criteria for designating GPAI models with systemic risk."}
+  annex-xiv: {kind: authorities, note: "Codes for notified-body designation."}

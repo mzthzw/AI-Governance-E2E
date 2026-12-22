@@ -1,0 +1,18 @@
+{
+  "url": "https://leg.colorado.gov/bills/sb26-189",
+  "fetched_from": "https://leg.colorado.gov/bill_files/116432/download",
+  "version": "enrolled act (SB26-189, Final Act PDF), signed by the Governor 2026-05-14; 2026 Colo. Sess. Laws ch. 131",
+  "licence": "Colorado General Assembly (leg.colorado.gov); no reuse licence is stated by the publisher. Enacted legislative text is not subject to copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).",
+  "id": "us-co-sb26-189-text",
+  "regime": "us-co",
+  "title": "Colorado SB 26-189: Automated Decision-Making Technology in Consequential Decisions (C.R.S. 6-1-1701 to 6-1-1709, repealing and reenacting SB 24-205)",
+  "retrieved": "2026-12-04T11:10:52+00:00",
+  "sha256": "902740b73dcbaf0fc5bb967551325cd042fee8b508ae38e5c1e36e1873ff383a",
+  "counts": {
+    "act": 1,
+    "division": 3,
+    "part": 1,
+    "section": 14,
+    "paragraph": 62
+  }
+}

@@ -1,0 +1,75 @@
+# Triage of Directive 2006/54/EC (Gender Equality (Recast) Directive, employment and
+# occupation), consolidated text of 19 Jun 2026. Art. 20 (equality bodies) was deleted by
+# Directive (EU) 2024/1500 from 19 Jun 2026. Equal pay is complemented by the Pay Transparency
+# Directive (EU) 2023/970 (not triaged here). Binds employers and occupational scheme managers,
+# via national transposition. Format: laws/README.md.
+instrument: eu-gender-eq-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Title I
+  art-1: {kind: scope}
+  art-2: {kind: definitions, note: "Discrimination includes harassment, sexual harassment, instructions to discriminate and less favourable treatment for pregnancy or maternity (para. 2)."}
+  art-3: {kind: scope, note: "Positive action permitted."}
+
+  # ---------------------------------------------------------------- Title II
+  art-4:
+    kind: prohibition
+    applies_if: [employment, recruitment, platform-work]
+    controls: [FAI-01, DAT-04]
+    decide: reviewer
+    note: "Equal pay for equal work or work of equal value; job classification systems (incl. algorithmic pay or grading tools) must use the same criteria for both sexes."
+  art-5:
+    kind: prohibition
+    requires: [employment]
+    controls: [FAI-01]
+    decide: reviewer
+    note: "No sex discrimination in occupational social security schemes. Only if the system is used to administer such schemes."
+  art-6: {kind: scope}
+  art-7: {kind: scope}
+  art-8: {kind: scope}
+  art-9: {kind: prohibition, requires: [employment], controls: [FAI-01], decide: reviewer, note: "Examples of prohibited scheme rules; actuarial sex factors only within points (h) and (j)."}
+  art-10: {kind: authorities}
+  art-11: {kind: authorities}
+  art-12: {kind: final, note: "Retroactive effect to 17 May 1990."}
+  art-13: {kind: scope}
+  art-14:
+    kind: prohibition
+    applies_if: [employment, recruitment, platform-work]
+    controls: [FAI-01, DAT-04, GOV-04]
+    decide: reviewer
+    note: "No direct or indirect sex discrimination in access to employment, selection criteria, promotion, training, working conditions, dismissal and pay, incl. by AI recruitment or management tools."
+  art-14.2: {kind: scope, note: "Genuine occupational requirement exception, if transposed."}
+  art-15:
+    kind: right
+    applies_if: [employment]
+    controls: [FAI-01]
+    decide: reviewer
+    note: "Return after maternity leave on no less favourable terms; automated performance or scheduling tools must not penalise the absence."
+  art-16: {kind: authorities, note: "Member States that recognise paternity/adoption leave protect against dismissal."}
+
+  # ---------------------------------------------------------------- Title III
+  title-iii.chap-1: {kind: enforcement}
+  art-19: {kind: enforcement, note: "Burden shifts to the respondent once facts suggest discrimination: keep bias testing and model documentation as evidence."}
+  title-iii.chap-2: {kind: authorities}
+  art-23: {kind: authorities, note: "Discriminatory contract terms and internal rules are or may be declared void."}
+  art-24:
+    kind: prohibition
+    applies_if: [employment, recruitment, platform-work]
+    decide: reviewer
+    note: "No dismissal or adverse treatment by the employer in reaction to a discrimination complaint."
+  art-25: {kind: enforcement}
+  art-26: {kind: authorities, note: "Member States encourage employers to prevent discrimination and harassment."}
+  art-27: {kind: authorities}
+  art-28: {kind: scope}
+  art-29: {kind: authorities}
+  art-30: {kind: authorities}
+
+  # ---------------------------------------------------------------- Title IV
+  title-iv: {kind: final}
+  art-31: {kind: authorities}
+  art-32: {kind: authorities}
+
+  # ---------------------------------------------------------------- Annexes
+  annex-i: {kind: reference, note: "Repealed directives and transposition deadlines."}
+  annex-ii: {kind: reference, note: "Correlation table."}

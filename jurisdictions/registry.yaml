@@ -1,0 +1,308 @@
+# Jurisdiction registry: the index the review workflow reads first.
+#
+# Each entry is one legal regime a review can be run against.
+#   id            Stable identifier, used on the command line (e.g. --jurisdictions eu,us-ca)
+#   name          Human-readable name
+#   region        Grouping used for presets (eu, uk, us, apac, americas, international)
+#   kind          binding-law | binding-regulation | pending-bill | soft-law | treaty
+#   status        in-force | partially-in-force | enacted-not-yet-applicable | pending | repealed | stayed
+#   file          Knowledge file (relative to repo root); `section` narrows to a heading anchor
+#   applies_when  Plain-language triggers the profiler checks against the system profile
+#   last_verified Date a maintainer last checked status against primary sources (YYYY-MM-DD)
+#   confidence    high | medium | low: how sure we are that the file reflects current law
+#
+# RULE FOR REVIEWERS: if last_verified is more than 90 days before the review date,
+# or confidence is not "high", the reviewer MUST say so in the report and, where web
+# access exists, re-check status against the primary sources listed in the file.
+
+presets:
+  eu: [eu-ai-act, eu-gdpr-ai, eu-adjacent]
+  uk: [uk]
+  us: [us-federal, us-ca, us-co, us-tx, us-il, us-ny, us-nyc, us-ut]
+  apac: [cn, kr, jp, vn, sg, in, au]
+  americas: [ca, br]
+  global: [eu-ai-act, eu-gdpr-ai, eu-adjacent, uk, us-federal, us-ca, us-co, us-tx, us-il, us-ny, us-nyc, us-ut, cn, kr, jp, vn, sg, in, au, ca, br, coe-convention]
+  # Frameworks are not law. They are no longer applied by default and never affect the
+  # legal verdict. To show one anyway, list its id in -j (e.g. -j eu,owasp-llm).
+  baseline: []
+  frameworks: [nist-ai-rmf, iso-42001, owasp-llm, owasp-agentic, ms-rai]
+
+jurisdictions:
+  - id: eu-ai-act
+    name: EU Artificial Intelligence Act (Regulation (EU) 2024/1689) as amended by the Digital Omnibus on AI
+    region: eu
+    kind: binding-regulation
+    status: partially-in-force
+    file: jurisdictions/eu/ai-act.md
+    applies_when:
+      - AI system or GPAI model placed on the EU market or put into service in the EU
+      - Output of the AI system is used in the EU (even if provider/deployer is outside the EU)
+      - Deployer is established or located in the EU
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: eu-gdpr-ai
+    name: GDPR as applied to AI systems (Regulation (EU) 2016/679)
+    region: eu
+    kind: binding-regulation
+    status: in-force
+    file: jurisdictions/eu/gdpr-ai.md
+    applies_when:
+      - Personal data of people in the EU/EEA is processed (training, fine-tuning, RAG, prompts, logs, outputs)
+      - Controller or processor established in the EU/EEA
+    last_verified: 2026-12-04
+    confidence: high
+
+  - id: eu-adjacent
+    name: Other EU laws that commonly bite on AI products (DSA, PLD, CRA, Data Act, copyright TDM)
+    region: eu
+    kind: binding-regulation
+    status: partially-in-force
+    file: jurisdictions/eu/adjacent.md
+    applies_when:
+      - Product or service offered in the EU
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: uk
+    name: United Kingdom (UK GDPR / DPA 2018 as amended by the Data (Use and Access) Act 2025, Equality Act, Online Safety Act, regulator principles)
+    region: uk
+    kind: binding-law
+    status: in-force
+    file: jurisdictions/uk/uk.md
+    applies_when:
+      - Personal data of people in the UK is processed
+      - Service offered to UK users or decisions made about UK residents
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: us-federal
+    name: United States federal law and enforcement posture (FTC Act, ECOA/FCRA, civil rights, sector rules, executive orders)
+    region: us
+    kind: binding-law
+    status: in-force
+    file: jurisdictions/us/federal.md
+    applies_when:
+      - Product or service offered to people in the US
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: us-ca
+    name: California (SB 53, SB 243, SB 942, AB 2013, CCPA ADMT regulations, Civil Rights Council ADS regulations, AB 3030, BOT Act)
+    region: us
+    kind: binding-law
+    status: partially-in-force
+    file: jurisdictions/us/states.md
+    section: california
+    applies_when:
+      - Users, consumers, employees or applicants in California
+      - Frontier model developer (training compute > 10^26 FLOP)
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: us-co
+    name: Colorado (SB 24-205 as repealed and replaced by SB 26-189)
+    region: us
+    kind: binding-law
+    status: enacted-not-yet-applicable
+    file: jurisdictions/us/states.md
+    section: colorado
+    applies_when:
+      - Automated decision-making used for consequential decisions about Colorado consumers
+    last_verified: 2026-12-04
+    confidence: low
+
+  - id: us-tx
+    name: Texas Responsible AI Governance Act (HB 149, "TRAIGA")
+    region: us
+    kind: binding-law
+    status: in-force
+    file: jurisdictions/us/states.md
+    section: texas
+    applies_when:
+      - AI system developed or deployed in Texas or offered to Texas residents
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: us-il
+    name: Illinois (HB 3773 Human Rights Act amendment, AI Video Interview Act, BIPA, WOPR Act)
+    region: us
+    kind: binding-law
+    status: in-force
+    file: jurisdictions/us/states.md
+    section: illinois
+    applies_when:
+      - Employment decisions about Illinois applicants/employees
+      - Biometric identifiers of Illinois residents
+      - AI used in therapy or psychotherapy services in Illinois
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: us-ny
+    name: New York State (RAISE Act, algorithmic pricing disclosure, companion AI safeguards)
+    region: us
+    kind: binding-law
+    status: partially-in-force
+    file: jurisdictions/us/states.md
+    section: new-york-state
+    applies_when:
+      - Frontier model developer offering models in New York
+      - Personalized/algorithmic pricing or AI companions offered to New York consumers
+    last_verified: 2026-12-04
+    confidence: low
+
+  - id: us-nyc
+    name: New York City Local Law 144 (Automated Employment Decision Tools)
+    region: us
+    kind: binding-law
+    status: in-force
+    file: jurisdictions/us/states.md
+    section: new-york-city
+    applies_when:
+      - Tool substantially assists hiring or promotion decisions for candidates/employees in NYC
+    last_verified: 2026-12-04
+    confidence: high
+
+  - id: us-ut
+    name: Utah (AI Policy Act as amended, mental-health chatbot law)
+    region: us
+    kind: binding-law
+    status: in-force
+    file: jurisdictions/us/states.md
+    section: utah
+    applies_when:
+      - Generative AI interacting with consumers in Utah, especially in regulated occupations
+      - Mental-health chatbots offered to Utah users
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: cn
+    name: People's Republic of China (Generative AI Interim Measures, Deep Synthesis, Algorithmic Recommendation, AI Content Labeling Measures, PIPL, Cybersecurity Law amendments)
+    region: apac
+    kind: binding-regulation
+    status: in-force
+    file: jurisdictions/apac/china.md
+    applies_when:
+      - Generative AI or recommendation services offered to the public in mainland China
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: kr
+    name: South Korea (Framework Act on the Development of AI and Establishment of Trust, "AI Basic Act")
+    region: apac
+    kind: binding-law
+    status: in-force
+    file: jurisdictions/apac/south-korea.md
+    applies_when:
+      - AI products or services that affect the Korean market or users
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: jp
+    name: Japan (AI Promotion Act 2025, AI Guidelines for Business, APPI)
+    region: apac
+    kind: soft-law
+    status: in-force
+    file: jurisdictions/apac/japan.md
+    applies_when:
+      - AI products or services offered in Japan
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: vn
+    name: Vietnam (Law on Artificial Intelligence)
+    region: apac
+    kind: binding-law
+    status: in-force
+    file: jurisdictions/apac/vietnam.md
+    applies_when:
+      - AI systems developed, provided or used in Vietnam
+    last_verified: 2026-12-04
+    confidence: low
+
+  - id: sg
+    name: Singapore (PDPA, Model AI Governance Framework incl. Agentic AI, AI Verify)
+    region: apac
+    kind: soft-law
+    status: in-force
+    file: jurisdictions/apac/singapore.md
+    applies_when:
+      - AI products or services offered in Singapore or processing Singapore personal data
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: in
+    name: India (DPDP Act 2023 and DPDP Rules 2025, IT Rules on synthetically generated information, MeitY AI Governance Guidelines)
+    region: apac
+    kind: binding-law
+    status: partially-in-force
+    file: jurisdictions/apac/india.md
+    applies_when:
+      - Digital personal data processed in India or relating to offering goods/services to people in India
+      - Intermediary platform hosting synthetic content for Indian users
+    last_verified: 2026-12-04
+    confidence: low
+
+  - id: au
+    name: Australia (Privacy Act ADM transparency, Australian Consumer Law, Online Safety, voluntary AI guidance)
+    region: apac
+    kind: binding-law
+    status: in-force
+    file: jurisdictions/apac/australia.md
+    applies_when:
+      - Personal information of people in Australia handled by an APP entity
+      - Consumer-facing product in Australia
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: ca
+    name: Canada (PIPEDA, Quebec Law 25, Ontario Working for Workers Act AI disclosure, federal Directive on Automated Decision-Making)
+    region: americas
+    kind: binding-law
+    status: in-force
+    file: jurisdictions/americas/canada.md
+    applies_when:
+      - Personal information of people in Canada
+      - Employers posting jobs in Ontario
+      - Federal government institutions using automated decision systems
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: br
+    name: Brazil (LGPD Art. 20; PL 2338/2023 AI bill pending)
+    region: americas
+    kind: binding-law
+    status: in-force
+    file: jurisdictions/americas/brazil.md
+    applies_when:
+      - Personal data processed in Brazil or relating to people in Brazil
+    last_verified: 2026-12-04
+    confidence: medium
+
+  - id: coe-convention
+    name: Council of Europe Framework Convention on AI and Human Rights, Democracy and the Rule of Law (CETS No. 225)
+    region: international
+    kind: treaty
+    status: pending
+    file: jurisdictions/international/coe-convention.md
+    applies_when:
+      - Public-sector AI in a ratifying state, or private actors where a state party extends obligations to them
+    last_verified: 2026-12-04
+    confidence: medium
+
+frameworks:
+  - id: nist-ai-rmf
+    name: NIST AI Risk Management Framework 1.0 + Generative AI Profile (NIST AI 600-1)
+    file: frameworks/nist-ai-rmf.md
+  - id: iso-42001
+    name: ISO/IEC 42001 AI management system (plus ISO/IEC 23894, 42005)
+    file: frameworks/iso-42001.md
+  - id: owasp-llm
+    name: OWASP Top 10 for LLM Applications (2025)
+    file: frameworks/owasp-llm-top10.md
+  - id: owasp-agentic
+    name: OWASP Top 10 for Agentic Applications (2026)
+    file: frameworks/owasp-agentic-top10.md
+  - id: ms-rai
+    name: Microsoft Responsible AI Standard v2 and Agent Governance Toolkit patterns
+    file: frameworks/microsoft-rai.md

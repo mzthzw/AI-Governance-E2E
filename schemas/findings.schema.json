@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mzthzw/AI-Governance-E2E/schemas/findings.schema.json",
+  "title": "AI Governance Review Findings",
+  "type": "object",
+  "required": ["review_date", "system", "jurisdictions", "verdict", "findings"],
+  "properties": {
+    "review_date": {"type": "string", "format": "date"},
+    "system": {"type": "string"},
+    "jurisdictions": {"type": "array", "items": {"type": "string"}},
+    "knowledge_base_currency": {
+      "type": "array",
+      "description": "Per-jurisdiction note on how current the knowledge used was.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "last_verified": {"type": "string"},
+          "confidence": {"enum": ["high", "medium", "low"]},
+          "live_check_performed": {"type": "boolean"},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "description": "Risk tier per regime, e.g. {\"eu-ai-act\": \"high-risk (Annex III 4(a))\"}.",
+      "additionalProperties": {"type": "string"}
+    },
+    "verdict": {
+      "enum": ["blocked", "not-ready", "ready-with-conditions", "ready"],
+      "description": "blocked = any blocker; not-ready = any high; ready-with-conditions = only medium/low; ready = none open."
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "control", "severity", "title", "legal_basis", "evidence", "recommendation"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^F-[0-9]{3}$"},
+          "control": {"type": "string", "description": "Control id from controls/control-catalog.yaml"},
+          "severity": {"enum": ["blocker", "high", "medium", "low", "info"]},
+          "status": {"enum": ["gap", "partial", "unverified", "met"]},
+          "title": {"type": "string"},
+          "legal_basis": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jurisdiction": {"type": "string"},
+                "provision": {"type": "string"},
+                "mandatory": {"type": "boolean"},
+                "applies_from": {"type": "string"}
+              }
+            }
+          },
+          "evidence": {"type": "array", "items": {"type": "string"}, "description": "file:line references, quotes from docs, or 'absence: searched X, Y'."},
+          "recommendation": {"type": "string"},
+          "owner_suggestion": {"enum": ["engineering", "product", "legal", "privacy", "security", "ml", "leadership"]},
+          "effort": {"enum": ["S", "M", "L"]}
+        }
+      }
+    },
+    "open_questions": {"type": "array", "items": {"type": "string"}},
+    "disclaimer": {"type": "string"}
+  }
+}

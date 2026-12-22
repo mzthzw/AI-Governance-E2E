@@ -1,0 +1,68 @@
+# Triage of the Treasury Board Directive on Automated Decision-Making (TBS policy suite,
+# id 32592), current version dated 2025-06-24. A policy instrument under the Financial
+# Administration Act, not legislation: it binds federal institutions listed in its section 8
+# (with agents of Parliament under 8.3), for automated decision systems used to make or support
+# administrative decisions about clients. It does not bind provinces, municipalities or private
+# companies; vendors meet it only through their contracts with federal institutions. The
+# 'federal-institution' tag carries s. 8; whether a system makes administrative decisions
+# about clients (s. 5) and its impact level (Appendix B) remain reviewer decisions.
+# In effect since 1 Apr 2019 (compliance by 1 Apr 2020); systems developed or procured before
+# 24 Jun 2025 had until 24 Jun 2026 to meet the new or updated requirements (1.2.1).
+instrument: ca-dadm-text
+rules:
+  root: {kind: reference}
+
+  chap-1: {kind: final, note: "Effective 1 Apr 2019; existing systems had until 24 Jun 2026 to meet the 2025 requirements (1.2.1); reviewed every two years."}
+  chap-2: {kind: reference}
+  chap-3: {kind: definitions}
+  chap-4: {kind: reference}
+  chap-5: {kind: scope, note: "Any automated decision system in production used to make an administrative decision or a related assessment about a client; research, experimentation and test environments are excluded."}
+
+  chap-6:
+    kind: obligation
+    requires: [federal-institution]
+    controls: [GOV-04, ADM-01, HOV-01]
+    provisions: [ca/dadm]
+    decide: reviewer
+    note: "The federal-institution tag carries the s. 8 condition. Decide whether the system is an automated decision system in production that makes or supports an administrative decision or related assessment about a client (s. 5); answer no for internal tools that make no decisions about clients. Decide the whole chapter at once (pattern ca-dadm-text#cl-6.*)."
+  chap-6.1: {controls: [GOV-04], note: "Algorithmic impact assessment completed, approved and published before production; Appendix C requirements by impact level; kept up to date."}
+  chap-6.2.h-providing-notice-before-decisions: {controls: [TRN-01, ADM-01], note: "Plain-language notice through all service channels that the decision is made or assisted by an automated system."}
+  chap-6.2.h-providing-explanations-after-decisions: {controls: [ADM-01], note: "Meaningful explanation to clients of how and why the decision was made."}
+  chap-6.2.h-access-to-components: {controls: [GOV-05, TRN-04], note: "Software licensing and access, test and audit rights over proprietary components."}
+  chap-6.2.h-documenting-decisions: {controls: [LOG-01], note: "Document decisions and assessments made or assisted by the system."}
+  chap-6.3.h-testing-and-monitoring-outcomes: {controls: [MON-01, FAI-01], note: "Test data and model for accuracy and unintended bias before production; monitor outcomes and human rights compliance; document feedback and overrides."}
+  chap-6.3.h-data-quality: {controls: [DAT-04]}
+  chap-6.3.h-data-governance: {controls: [DAT-01, DAT-03, LOG-01]}
+  chap-6.3.h-peer-review: {controls: [GOV-04], note: "Qualified expert peer review published before production (Appendix C)."}
+  chap-6.3.h-gender-based-analysis-plus: {controls: [FAI-01, GOV-04]}
+  chap-6.3.h-employee-training: {controls: [GOV-06]}
+  chap-6.3.h-security: {controls: [AGT-01, AGT-04, AGT-08]}
+  chap-6.3.h-legal: {controls: [GOV-02], note: "Consult departmental legal services from the concept stage."}
+  chap-6.3.h-ensuring-human-involvement: {controls: [HOV-01, AGT-02], note: "Human involvement and approval to operate by impact level (Appendix C): from Level III the final decision must be made by a human."}
+  chap-6.4: {controls: [ADM-01], note: "Inform clients of recourse options; timely, effective and easy to access."}
+  chap-6.5: {controls: [MON-01, TRN-04], note: "Publish effectiveness, efficiency and fairness information on the Open Government Portal."}
+
+  chap-7: {kind: authorities, note: "Responsibilities of the Treasury Board Secretariat."}
+  chap-8: {kind: scope, note: "Applies to institutions subject to the Policy on Service and Digital (departments under s. 2 of the Financial Administration Act); agents of Parliament with adjustments (8.3)."}
+  cl-8.1:
+    kind: classification
+    requires: [federal-institution]
+    controls: [GOV-02]
+    provisions: [ca/dadm]
+    note: "Carried by the federal-institution tag: the system is used by a federal institution subject to the directive (vendors are bound by contract only). Without the tag the directive does not apply."
+  chap-10: {kind: reference}
+  app-a: {kind: definitions}
+  app-b:
+    kind: classification
+    requires: [federal-institution]
+    controls: [GOV-02, GOV-04]
+    provisions: [ca/dadm]
+    decide: reviewer
+    note: "Impact level I-IV, determined by the algorithmic impact assessment; it sets the Appendix C requirements."
+  app-c:
+    kind: obligation
+    requires: [federal-institution]
+    controls: [TRN-01, ADM-01, HOV-01, GOV-04, GOV-06]
+    provisions: [ca/dadm]
+    decide: reviewer
+    note: "Requirements by impact level: notice, explanation, peer review, GBA Plus, training, human involvement (human final decision at Levels III-IV), approval to operate."

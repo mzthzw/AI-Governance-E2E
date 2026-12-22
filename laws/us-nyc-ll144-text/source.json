@@ -1,0 +1,18 @@
+{
+  "url": "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=4344524&GUID=B051915D-A9AC-451E-81F8-6596032FA3F9",
+  "fetched_from": "https://legistar.council.nyc.gov/View.ashx?M=F&ID=10399761&GUID=F99584B7-57C8-469E-9637-46A0E780690E",
+  "version": "Local Law No. 144 of 2021 (Int. No. 1894-A of 2020), certified copy as filed (City Clerk certification attached)",
+  "licence": "New York City Council, Legistar legislative record; no reuse licence is stated. Enacted legislative text is not subject to copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).",
+  "id": "us-nyc-ll144-text",
+  "regime": "us-nyc",
+  "title": "New York City Local Law 144 of 2021: Automated employment decision tools (NYC Admin. Code §§ 20-870 to 20-874)",
+  "retrieved": "2026-12-04T11:11:37+00:00",
+  "sha256": "6e849e8ee4e8ef4a319bb9f0ca6edcd8c6c3f49f881596c4db54af57cb810141",
+  "counts": {
+    "act": 1,
+    "division": 1,
+    "subchapter": 1,
+    "section": 6,
+    "paragraph": 7
+  }
+}

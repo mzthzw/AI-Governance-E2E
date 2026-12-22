@@ -1,0 +1,56 @@
+# Triage of the California AI Transparency Act (Bus. & Prof. Code ch. 25, 22757-22757.6) as
+# currently in force: SB 942 (Stats. 2024, ch. 291) as amended by AB 853 (Stats. 2025, ch. 674)
+# and SB 1000 (Stats. 2026, ch. 861, effective 30 Sep 2026). Dates from the text: the chapter is
+# operative 2 Aug 2026 (22757.6); large online platform duties 1 Jan 2027 (22757.3.1(c)); GenAI
+# hosting platforms 1 Jan 2027 (22757.3.2(b)); capture-device makers 1 Jan 2028 (22757.3.3(c));
+# assistive-technology carve-out until 1 Jan 2029 (22757.5(b)); 22757.4.1 repealed 1 Jan 2029.
+# Note: as amended by SB 1000, "covered provider" (22757.1(e)) has no user-count threshold: any
+# person producing a GenAI system publicly accessible in California. The current 22757.3 has only
+# a latent-disclosure duty, for image, video and audio content (text is not covered).
+instrument: us-ca-sb942-text
+rules:
+  root: {kind: reference}
+  s-22757: {kind: reference, note: "Short title."}
+  s-22757.1: {kind: definitions, note: "Covered provider = person that creates, codes or otherwise produces a GenAI system publicly accessible in California (no user threshold after SB 1000). Large online platform > 2,000,000 unique monthly users."}
+  s-22757.2:
+    kind: obligation
+    applies_if: [generates-media]
+    roles: [provider, developer, gpai-provider]
+    applies_from: 2026-08-02
+    controls: [TRN-02, DAT-02]
+    provisions: [us-ca/sb942]
+    note: "Free, public AI disclosure verification tool (upload or URL, API access) that detects content created or altered by the provider's GenAI system and outputs system provenance data but no personal information (a); collect feedback (b); no use of personal information from the tool (c)-(d); a compliant third-party tool may be used (e)."
+  s-22757.3:
+    kind: obligation
+    applies_if: [generates-media]
+    roles: [provider, developer, gpai-provider]
+    applies_from: 2026-08-02
+    controls: [TRN-02, GOV-05]
+    provisions: [us-ca/sb942]
+    note: "Latent disclosure, to the extent technically feasible, in image, video and audio output (provider, system and version, time, unique ID; permanent or hard to remove; interoperable with standards) (a); notify licensees of their duties and act within 72 hours on known non-compliant modification (b); no false 'assistive technology' claims (d)."
+  s-22757.3.c: {kind: authorities}
+  s-22757.3.1:
+    kind: obligation
+    applies_if: [online-platform, user-to-user-service, search-service]
+    requires: [generates-media]
+    applies_from: 2027-01-01
+    decide: reviewer
+    controls: [TRN-02, TRN-03]
+    provisions: [us-ca/sb942]
+    note: "Large online platforms (> 2M unique monthly users; social media, file-sharing, mass messaging, search): detect provenance data, show users whether content is AI-generated or captured, allow inspection, do not knowingly strip provenance. Operative 1 Jan 2027. Reviewer confirms the platform type and user count. The 'requires: generates-media' gate is approximate: the duty concerns content distributed on the platform."
+  s-22757.3.2:
+    kind: obligation
+    applies_if: [gpai-provider, online-platform]
+    applies_from: 2027-01-01
+    decide: reviewer
+    controls: [TRN-02, GOV-05]
+    provisions: [us-ca/sb942]
+    note: "GenAI hosting platforms (sites making model weights or source code available for download) must not knowingly offer GenAI systems that do not place 22757.3 disclosures. Operative 1 Jan 2027."
+  s-22757.3.3:
+    kind: reference
+    applies_from: 2028-01-01
+    note: "Capture-device manufacturers (cameras, phones, recorders) from 1 Jan 2028; no profile tag for device makers. Assess manually if relevant."
+  s-22757.4: {kind: enforcement, note: "AG, city attorney or county counsel: $5,000 per violation per day."}
+  s-22757.4.1: {kind: enforcement, until: 2029-01-01, note: "$50,000 per violation for false assistive-technology claims; repealed 1 Jan 2029."}
+  s-22757.5: {kind: scope, note: "Excludes exclusively non-user-generated videogames; assistive-technology GenAI systems excluded before 1 Jan 2029."}
+  s-22757.6: {kind: final, note: "Chapter operative 2 Aug 2026."}

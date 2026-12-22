@@ -1,0 +1,136 @@
+[
+ {
+  "Type": "words substituted",
+  "AffectedProvisions": "s. 160(5)(d)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/386",
+  "AffectingProvisions": "Sch. 2 para. 26(1)(2)(k)",
+  "Comments": "Comes into force when 2023 c. 50, s. 160(5)(d) comes into force (which is later than the date 2025 c. 18, s. 119 came into force)"
+ },
+ {
+  "Type": "applied",
+  "AffectedProvisions": "s. 226",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2026/20",
+  "AffectingProvisions": "s. 27(3)(a)"
+ },
+ {
+  "Type": "applied",
+  "AffectedProvisions": "s. 236(5)(6)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2026/20",
+  "AffectingProvisions": "s. 27(3)(b)"
+ },
+ {
+  "Type": "repealed",
+  "AffectedProvisions": "s. 184 and cross-heading",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2026/20",
+  "AffectingProvisions": "s. 136(5)"
+ },
+ {
+  "Type": "words inserted",
+  "AffectedProvisions": "s. 101(A1)(a)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2026/20",
+  "AffectingProvisions": "s. 247(3)(a)"
+ },
+ {
+  "Type": "substituted for words",
+  "AffectedProvisions": "s. 102(5A)(c)(i)(ii)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2026/20",
+  "AffectingProvisions": "s. 247(4)"
+ },
+ {
+  "Type": "coming into force",
+  "AffectedProvisions": "s. 66(1)(2)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/371",
+  "AffectingProvisions": "reg. 2(1)(a)"
+ },
+ {
+  "Type": "coming into force",
+  "AffectedProvisions": "s. 66(7)-(10)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/371",
+  "AffectingProvisions": "reg. 2(1)(b)(2)",
+  "Comments": "only so far as it relates to regulated user-to-user services"
+ },
+ {
+  "Type": "coming into force",
+  "AffectedProvisions": "s. 69",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/371",
+  "AffectingProvisions": "reg. 2(1)(c)(2)",
+  "Comments": "only so far as it relates to regulated user-to-user services"
+ },
+ {
+  "Type": "coming into force",
+  "AffectedProvisions": "s. 100(6)(a)(iii)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/371",
+  "AffectingProvisions": "reg. 2(1)(d)(2)",
+  "Comments": "in respect of section 66(1)(2)(7)-(10) and only so far as it relates to regulated user-to-user services"
+ },
+ {
+  "Type": "coming into force",
+  "AffectedProvisions": "s. 104(13)(a)(xii)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/371",
+  "AffectingProvisions": "reg. 2(1)(e)(2)",
+  "Comments": "in respect of section 66(1)(2)(7)-(10) and only so far as it relates to regulated user-to-user services"
+ },
+ {
+  "Type": "coming into force",
+  "AffectedProvisions": "s. 120(2)(a)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/371",
+  "AffectingProvisions": "reg. 2(1)(f)(2)",
+  "Comments": "only so far as it relates to regulated user-to-user services"
+ },
+ {
+  "Type": "coming into force",
+  "AffectedProvisions": "s. 199",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/371",
+  "AffectingProvisions": "reg. 2(1)(g)(2)",
+  "Comments": "in respect of s. 69 and only so far as it relates to regulated user-to-user services"
+ },
+ {
+  "Type": "coming into force",
+  "AffectedProvisions": "s. 200",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/371",
+  "AffectingProvisions": "reg. 2(1)(g)(2)",
+  "Comments": "in respect of s. 69 and only so far as it relates to regulated user-to-user services"
+ },
+ {
+  "Type": "coming into force",
+  "AffectedProvisions": "s. 201",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/371",
+  "AffectingProvisions": "reg. 2(1)(g)(2)",
+  "Comments": "in respect of s. 69 and only so far as it relates to regulated user-to-user services"
+ },
+ {
+  "Type": "coming into force",
+  "AffectedProvisions": "s. 202",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/371",
+  "AffectingProvisions": "reg. 2(1)(g)(2)",
+  "Comments": "in respect of s. 69 and only so far as it relates to regulated user-to-user services"
+ },
+ {
+  "Type": "coming into force",
+  "AffectedProvisions": "s. 203",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/371",
+  "AffectingProvisions": "reg. 2(1)(g)(2)",
+  "Comments": "in respect of s. 69 and only so far as it relates to regulated user-to-user services"
+ },
+ {
+  "Type": "coming into force",
+  "AffectedProvisions": "s. 204(2)-(4)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/371",
+  "AffectingProvisions": "reg. 2(1)(g)(2)",
+  "Comments": "in respect of s. 69 and only so far as it relates to regulated user-to-user services"
+ },
+ {
+  "Type": "coming into force",
+  "AffectedProvisions": "s. 205",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/371",
+  "AffectingProvisions": "reg. 2(1)(g)(2)",
+  "Comments": "in respect of s. 69 and only so far as it relates to regulated user-to-user services"
+ },
+ {
+  "Type": "coming into force",
+  "AffectedProvisions": "Sch. 8 para. 12",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/371",
+  "AffectingProvisions": "reg. 2(1)(h)(2)",
+  "Comments": "only so far as it relates to regulated user-to-user services"
+ }
+]

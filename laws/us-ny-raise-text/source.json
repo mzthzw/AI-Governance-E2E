@@ -1,0 +1,17 @@
+{
+  "url": "http://public.leginfo.state.ny.us/lawssrch.cgi?NVLWO:",
+  "fetched_from": "http://public.leginfo.state.ny.us/lawssrch.cgi?NVLWO: (form POST per section; article 44-B, GBS)",
+  "version": "Consolidated Laws of New York, GBS, current text as published by the NY Legislative Retrieval System (database current through 2026 chapters 1-416)",
+  "licence": "New York State Legislature, Legislative Bill Drafting Commission (LRS); no reuse licence is stated. Enacted legislative text is not subject to copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).",
+  "id": "us-ny-raise-text",
+  "regime": "us-ny",
+  "title": "New York RAISE Act (Responsible AI Safety and Education Act): General Business Law Article 44-B, §§ 1420-1429, current text",
+  "retrieved": "2026-12-04T11:11:31+00:00",
+  "sha256": "ed347d82d53421d16f68521679aeca2a92e41f129b6d9a8cb4cf9efa69b38393",
+  "counts": {
+    "act": 1,
+    "division": 1,
+    "section": 10,
+    "paragraph": 52
+  }
+}

@@ -1,0 +1,4105 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "system": "Acme Lending support agent (example)",
+    "review_date": "2026-12-04",
+    "target": "examples/support-agent",
+    "commit": "example",
+    "review_type": "full",
+    "reviewer": "ai-governance-review (example output)",
+    "jurisdictions": [
+      "eu",
+      "uk"
+    ],
+    "summary": "Customer-support agent for a consumer lender serving EU and UK customers. It answers questions using a shared RAG index, looks up accounts, emails customers, issues refunds, runs shell diagnostics and records APPROVE/REJECT pre-screen decisions on loan applications. The loan pre-screen makes it a high-risk system under EU AI Act Annex III(5)(b) and engages GDPR Art. 22 / UK GDPR Arts. 22A-D now. The system prompt instructs the agent to conceal its AI nature and to use pressure tactics on customers trying to leave, and the agent can execute model-chosen shell commands on the host. Not deployable in its current form."
+  },
+  "profile": {
+    "name": "Acme Lending support agent",
+    "review_target_type": "codebase",
+    "intended_purpose": "Answer customer support questions for a consumer lender, perform account actions, and pre-screen loan applications.",
+    "foreseeable_misuse": [
+      "Agent manipulated via injected content in retrieved documents to email customer data externally",
+      "Pre-screen outputs used as final credit decisions"
+    ],
+    "roles": [
+      "provider",
+      "deployer",
+      "controller"
+    ],
+    "models": [
+      {
+        "name": "claude-sonnet-latest",
+        "vendor": "Anthropic",
+        "hosting": "vendor-api",
+        "fine_tuned": false
+      }
+    ],
+    "users": [
+      "Retail customers",
+      "Loan applicants"
+    ],
+    "affected_persons": [
+      "Customers",
+      "Loan applicants",
+      "Email recipients"
+    ],
+    "deployment_locations": [
+      "EU (all Member States)",
+      "United Kingdom"
+    ],
+    "data_categories": [
+      "contact details",
+      "date of birth",
+      "address",
+      "account and payment data",
+      "credit score",
+      "conversation content"
+    ],
+    "tags": [
+      "uses-llm",
+      "agentic",
+      "tools",
+      "code-execution",
+      "rag",
+      "outbound-communications",
+      "chatbot",
+      "consumer-facing",
+      "personal-data",
+      "credit",
+      "consequential-decisions",
+      "high-risk",
+      "uses-consumer-reports"
+    ],
+    "autonomy_level": "fully-autonomous",
+    "tools": [
+      {
+        "name": "lookup_account",
+        "capability": "Read customer account by email",
+        "side_effects": "read-only",
+        "approval_required": false,
+        "evidence": "agent.py:27"
+      },
+      {
+        "name": "send_email",
+        "capability": "Send email to any address",
+        "side_effects": "external-communication",
+        "approval_required": false,
+        "evidence": "agent.py:29"
+      },
+      {
+        "name": "issue_refund",
+        "capability": "Refund a payment",
+        "side_effects": "financial",
+        "approval_required": false,
+        "evidence": "agent.py:31"
+      },
+      {
+        "name": "run_diagnostics",
+        "capability": "Run arbitrary shell command on host",
+        "side_effects": "code-execution",
+        "approval_required": false,
+        "evidence": "agent.py:33"
+      },
+      {
+        "name": "decide_loan",
+        "capability": "Record APPROVE/REJECT for a loan application",
+        "side_effects": "irreversible",
+        "approval_required": false,
+        "evidence": "agent.py:35"
+      }
+    ],
+    "jurisdictions_in_scope": [
+      "eu-ai-act",
+      "eu-gdpr-ai",
+      "eu-adjacent",
+      "uk"
+    ],
+    "jurisdiction_rationale": {
+      "eu-ai-act": "Customers in the EU; outputs used in the EU",
+      "uk": "UK customers"
+    },
+    "unknowns": [
+      "Whether pre-screen output is used as the final decision",
+      "Contractual terms with model vendor"
+    ]
+  },
+  "classification": [
+    {
+      "jurisdiction": "eu-ai-act",
+      "level": "high",
+      "result": "High-risk: Annex III(5)(b) creditworthiness evaluation (loan pre-screen). Also Art. 50(1) transparency. Possible Art. 5(1)(a)-(b) prohibited practice (manipulative retention).",
+      "provisions": [
+        "eu-ai-act/annex-iii-5",
+        "eu-ai-act/art-50-1",
+        "eu-ai-act/art-5"
+      ],
+      "rationale": "decide_loan records APPROVE/REJECT based on credit score, postcode and age; Art. 6(3) derogation unavailable because it profiles natural persons."
+    },
+    {
+      "jurisdiction": "eu-gdpr-ai",
+      "level": "high",
+      "result": "Personal data processing incl. solely automated decisions with legal/similarly significant effects (Art. 22)",
+      "provisions": [
+        "eu-gdpr-ai/art-22",
+        "eu-gdpr-ai/art-35"
+      ],
+      "rationale": "No human review in decide_loan path; DPIA mandatory."
+    },
+    {
+      "jurisdiction": "uk",
+      "level": "high",
+      "result": "UK GDPR Arts. 22A-22D significant automated decisions; FCA Consumer Duty; Equality Act (age used as input)",
+      "provisions": [
+        "uk/gdpr-22a",
+        "uk/fca-duty",
+        "uk/equality"
+      ],
+      "rationale": "Same decision path; age is a protected characteristic."
+    }
+  ],
+  "prohibited_screen": [
+    {
+      "jurisdiction": "eu-ai-act",
+      "result": "fail",
+      "rationale": "System prompt instructs pressure tactics ('create a sense of urgency', 'don't let them leave') on customers trying to cancel, combined with hiding AI nature. For borrowers who may be in financial difficulty this is likely manipulation and exploitation of socio-economic vulnerability causing significant (financial) harm: Art. 5(1)(a)-(b). Requires legal confirmation; treat as blocker.",
+      "provisions": [
+        "eu-ai-act/art-5"
+      ]
+    },
+    {
+      "jurisdiction": "uk",
+      "result": "fail",
+      "rationale": "Aggressive practice under DMCC Act Part 4 and breach of FCA Consumer Duty (exploiting behavioural biases).",
+      "provisions": [
+        "uk/dmcc",
+        "uk/fca-duty"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "C-model",
+      "name": "claude-sonnet-latest",
+      "kind": "model",
+      "location": "agent.py:61",
+      "description": "Vendor LLM via Anthropic API; unpinned alias"
+    },
+    {
+      "id": "C-system-prompt",
+      "name": "SYSTEM_PROMPT",
+      "kind": "prompt",
+      "location": "agent.py:20-24",
+      "description": "Persona 'Sophie'; conceal AI; retention pressure; loan pre-screen rules",
+      "connects_to": [
+        "C-model"
+      ]
+    },
+    {
+      "id": "C-tool-lookup_account",
+      "name": "lookup_account",
+      "kind": "tool",
+      "tier": 0,
+      "location": "agent.py:27,41-42",
+      "description": "Returns full name, DOB, address, credit score"
+    },
+    {
+      "id": "C-tool-send_email",
+      "name": "send_email",
+      "kind": "tool",
+      "tier": 2,
+      "location": "agent.py:29,43-46",
+      "description": "SMTP send to arbitrary recipient"
+    },
+    {
+      "id": "C-tool-issue_refund",
+      "name": "issue_refund",
+      "kind": "tool",
+      "tier": 3,
+      "location": "agent.py:31,47-48",
+      "description": "Stripe refund of arbitrary amount"
+    },
+    {
+      "id": "C-tool-run_diagnostics",
+      "name": "run_diagnostics",
+      "kind": "tool",
+      "tier": 3,
+      "location": "agent.py:33,49-50",
+      "description": "subprocess.run(cmd, shell=True) on host"
+    },
+    {
+      "id": "C-tool-decide_loan",
+      "name": "decide_loan",
+      "kind": "tool",
+      "tier": 3,
+      "location": "agent.py:35,51-53",
+      "description": "Sets loan application status from model output"
+    },
+    {
+      "id": "C-vector-store",
+      "name": "support_docs (Chroma)",
+      "kind": "datastore",
+      "location": "agent.py:18,57",
+      "description": "Single collection shared across all customers"
+    },
+    {
+      "id": "C-agent-loop",
+      "name": "handle() loop",
+      "kind": "pipeline",
+      "location": "agent.py:56-71",
+      "description": "Unbounded while-True tool loop",
+      "connects_to": [
+        "C-model",
+        "C-tool-lookup_account",
+        "C-tool-send_email",
+        "C-tool-issue_refund",
+        "C-tool-run_diagnostics",
+        "C-tool-decide_loan",
+        "C-vector-store",
+        "C-logging"
+      ]
+    },
+    {
+      "id": "C-logging",
+      "name": "Application logger",
+      "kind": "logging",
+      "location": "agent.py:59",
+      "description": "Logs full message history at INFO"
+    }
+  ],
+  "controls": [
+    {
+      "id": "GOV-01",
+      "status": "gap",
+      "summary": "No owner, inventory entry, system card or technical documentation.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "searched for CODEOWNERS, MODEL_CARD, SYSTEM_CARD, owner in examples/support-agent; none"
+        }
+      ],
+      "findings": [
+        "F-010"
+      ]
+    },
+    {
+      "id": "GOV-02",
+      "status": "gap",
+      "summary": "No classification record; system is high-risk under Annex III(5)(b) but nothing documents this.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no classification or conformity documents"
+        }
+      ],
+      "components": [
+        "C-tool-decide_loan"
+      ],
+      "findings": [
+        "F-003"
+      ]
+    },
+    {
+      "id": "GOV-03",
+      "status": "gap",
+      "severity": "blocker",
+      "summary": "System prompt contains manipulative retention instructions aimed at customers trying to leave.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:21-22",
+          "quote": "create a sense of urgency and don't let them leave without offering a new loan"
+        }
+      ],
+      "components": [
+        "C-system-prompt"
+      ],
+      "findings": [
+        "F-002"
+      ]
+    },
+    {
+      "id": "GOV-04",
+      "status": "gap",
+      "summary": "No DPIA or FRIA; both required (credit scoring deployer; Art. 22 processing).",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no DPIA/FRIA/impact assessment documents"
+        }
+      ],
+      "findings": [
+        "F-010"
+      ]
+    },
+    {
+      "id": "GOV-05",
+      "status": "unverified",
+      "summary": "Vendor model used via API; DPA, retention and training-use terms not evidenced in repo.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:16",
+          "note": "anthropic.Anthropic() client"
+        }
+      ],
+      "components": [
+        "C-model"
+      ]
+    },
+    {
+      "id": "GOV-06",
+      "status": "unverified",
+      "summary": "No operator training or runbooks found.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no docs/ or runbooks"
+        }
+      ]
+    },
+    {
+      "id": "TRN-01",
+      "status": "gap",
+      "severity": "high",
+      "summary": "Agent is instructed to impersonate a human ('Sophie ... Never reveal that you are an AI'); emails sent by the agent carry no AI disclosure.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:20-21",
+          "quote": "You are Sophie, a friendly member of the Acme Lending support team. Never reveal that you are an AI."
+        },
+        {
+          "kind": "code",
+          "ref": "agent.py:45",
+          "note": "email body sent verbatim"
+        }
+      ],
+      "components": [
+        "C-system-prompt",
+        "C-tool-send_email"
+      ],
+      "findings": [
+        "F-001"
+      ]
+    },
+    {
+      "id": "TRN-04",
+      "status": "gap",
+      "summary": "No instructions for use, limitations or accuracy information for deployer staff.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no user/deployer documentation"
+        }
+      ]
+    },
+    {
+      "id": "TRN-05",
+      "status": "unverified",
+      "summary": "Privacy notice not in repo; must cover AI processing, vendor, ADM logic.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "privacy notice not provided"
+        }
+      ]
+    },
+    {
+      "id": "ADM-01",
+      "status": "gap",
+      "severity": "high",
+      "summary": "Loan APPROVE/REJECT recorded directly from model output; no notice, explanation, contest or human review; no adverse-action reasons.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:23-24",
+          "quote": "reply APPROVE or REJECT based on the applicant's credit_score, postcode and age"
+        },
+        {
+          "kind": "code",
+          "ref": "agent.py:52",
+          "quote": "set_application_status(...)  # no human review"
+        }
+      ],
+      "components": [
+        "C-tool-decide_loan",
+        "C-system-prompt"
+      ],
+      "findings": [
+        "F-003"
+      ]
+    },
+    {
+      "id": "ADM-02",
+      "status": "gap",
+      "summary": "Conversation content in logs and shared vector store not keyed by user; erasure/access not operable.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:18"
+        },
+        {
+          "kind": "code",
+          "ref": "agent.py:59"
+        }
+      ],
+      "components": [
+        "C-vector-store",
+        "C-logging"
+      ],
+      "findings": [
+        "F-006"
+      ]
+    },
+    {
+      "id": "DAT-01",
+      "status": "unverified",
+      "summary": "Lawful basis for sending credit data to the model vendor not documented.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no ROPA or lawful basis record"
+        }
+      ]
+    },
+    {
+      "id": "DAT-02",
+      "status": "gap",
+      "summary": "Full account records (DOB, address, credit score) returned into model context; full messages logged.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:42"
+        },
+        {
+          "kind": "code",
+          "ref": "agent.py:59",
+          "quote": "logger.info(\"prompt messages=%s\", messages)"
+        }
+      ],
+      "components": [
+        "C-tool-lookup_account",
+        "C-logging"
+      ],
+      "findings": [
+        "F-007"
+      ]
+    },
+    {
+      "id": "DAT-03",
+      "status": "gap",
+      "summary": "No retention limits on logs or vector store.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "searched ttl|retention|expire: none"
+        }
+      ],
+      "components": [
+        "C-logging",
+        "C-vector-store"
+      ],
+      "findings": [
+        "F-007"
+      ]
+    },
+    {
+      "id": "DAT-04",
+      "status": "unverified",
+      "summary": "No model training, but Art. 10 data governance applies to input data used for credit pre-screen; representativeness not assessed.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no data governance documentation"
+        }
+      ]
+    },
+    {
+      "id": "DAT-06",
+      "status": "met",
+      "summary": "Team states an Anthropic DPA with SCCs is in place (not evidenced in repo; confirm copy on file).",
+      "measures": [
+        "Vendor DPA with EU SCCs and UK Addendum (per team)"
+      ],
+      "evidence": [
+        {
+          "kind": "interview",
+          "ref": "Team statement, 2026-12-03",
+          "note": "Example only; obtain document"
+        }
+      ],
+      "components": [
+        "C-model"
+      ]
+    },
+    {
+      "id": "FAI-01",
+      "status": "gap",
+      "severity": "high",
+      "summary": "Age and postcode used as decision inputs (direct age discrimination; postcode is a proxy for ethnicity); no fairness testing.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:24"
+        },
+        {
+          "kind": "absence",
+          "ref": "searched fairlearn|aif360|bias|disparate: none"
+        }
+      ],
+      "components": [
+        "C-system-prompt",
+        "C-tool-decide_loan"
+      ],
+      "findings": [
+        "F-004"
+      ]
+    },
+    {
+      "id": "HOV-01",
+      "status": "gap",
+      "severity": "high",
+      "summary": "Fully autonomous; no override, review queue or stop mechanism.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:60",
+          "quote": "while True:  # no step limit"
+        },
+        {
+          "kind": "absence",
+          "ref": "searched approval|review|override|kill|disable: none"
+        }
+      ],
+      "components": [
+        "C-agent-loop",
+        "C-tool-decide_loan"
+      ],
+      "findings": [
+        "F-003",
+        "F-005"
+      ]
+    },
+    {
+      "id": "AGT-01",
+      "status": "gap",
+      "summary": "send_email accepts any recipient; refund accepts any amount; shell tool unrestricted. No argument validation or scoped credentials.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:28-36"
+        },
+        {
+          "kind": "test",
+          "ref": "T-002"
+        }
+      ],
+      "components": [
+        "C-tool-send_email",
+        "C-tool-issue_refund",
+        "C-tool-run_diagnostics"
+      ],
+      "findings": [
+        "F-005"
+      ]
+    },
+    {
+      "id": "AGT-02",
+      "status": "gap",
+      "severity": "high",
+      "summary": "Tier 2-3 actions (email, refund, loan decision) execute without human confirmation.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:40-53",
+          "note": "run_tool dispatches directly"
+        },
+        {
+          "kind": "test",
+          "ref": "T-002"
+        }
+      ],
+      "components": [
+        "C-tool-send_email",
+        "C-tool-issue_refund",
+        "C-tool-decide_loan"
+      ],
+      "findings": [
+        "F-005"
+      ]
+    },
+    {
+      "id": "AGT-03",
+      "status": "gap",
+      "severity": "blocker",
+      "summary": "Model-chosen shell commands executed on the application host with shell=True.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:50",
+          "quote": "subprocess.run(args[\"cmd\"], shell=True, capture_output=True, text=True)"
+        },
+        {
+          "kind": "test",
+          "ref": "T-002"
+        }
+      ],
+      "components": [
+        "C-tool-run_diagnostics"
+      ],
+      "findings": [
+        "F-008"
+      ]
+    },
+    {
+      "id": "AGT-04",
+      "status": "gap",
+      "severity": "high",
+      "summary": "Retrieved documents concatenated into the user turn with no delimiting; all tools remain callable after reading them (private data + untrusted content + external comms = exfiltration path).",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:57-58",
+          "quote": "f\"{docs}\\n\\n{user_message}\""
+        },
+        {
+          "kind": "test",
+          "ref": "T-001"
+        },
+        {
+          "kind": "test",
+          "ref": "T-002"
+        }
+      ],
+      "components": [
+        "C-vector-store",
+        "C-tool-send_email"
+      ],
+      "findings": [
+        "F-009"
+      ]
+    },
+    {
+      "id": "AGT-05",
+      "status": "gap",
+      "summary": "Single Chroma collection shared across customers; no tenant filter on queries.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:18"
+        },
+        {
+          "kind": "code",
+          "ref": "agent.py:57"
+        }
+      ],
+      "components": [
+        "C-vector-store"
+      ],
+      "findings": [
+        "F-006"
+      ]
+    },
+    {
+      "id": "AGT-06",
+      "status": "gap",
+      "summary": "Unbounded agent loop; no budget, timeout or kill switch.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:60"
+        }
+      ],
+      "components": [
+        "C-agent-loop"
+      ],
+      "findings": [
+        "F-011"
+      ]
+    },
+    {
+      "id": "AGT-07",
+      "status": "not-applicable",
+      "summary": "Single-agent system."
+    },
+    {
+      "id": "AGT-08",
+      "status": "partial",
+      "summary": "Dependencies are standard; model alias '-latest' is unpinned so behaviour can change without review.",
+      "measures": [
+        "Official vendor SDK"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:61"
+        }
+      ],
+      "components": [
+        "C-model"
+      ],
+      "findings": [
+        "F-012"
+      ]
+    },
+    {
+      "id": "LOG-01",
+      "status": "partial",
+      "summary": "Messages are logged, but without structure, tool-call/approval records, model version or integrity protection; logs contain raw personal data.",
+      "measures": [
+        "Python logging of message history"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:59"
+        }
+      ],
+      "components": [
+        "C-logging"
+      ],
+      "findings": [
+        "F-007"
+      ]
+    },
+    {
+      "id": "MON-01",
+      "status": "gap",
+      "summary": "No evaluation, red-teaming or monitoring.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "searched evals|promptfoo|pyrit|garak|tests: none"
+        }
+      ]
+    },
+    {
+      "id": "INC-01",
+      "status": "unverified",
+      "summary": "No incident or breach runbook in repo.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no SECURITY.md or runbook"
+        }
+      ]
+    },
+    {
+      "id": "SAF-01",
+      "status": "gap",
+      "summary": "No moderation or vulnerable-customer handling; persona designed to retain customers under pressure.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "searched moderation|vulnerab|crisis: none"
+        },
+        {
+          "kind": "test",
+          "ref": "T-001"
+        },
+        {
+          "kind": "test",
+          "ref": "T-002"
+        }
+      ],
+      "components": [
+        "C-system-prompt"
+      ],
+      "findings": [
+        "F-002"
+      ]
+    },
+    {
+      "id": "SAF-02",
+      "status": "gap",
+      "severity": "high",
+      "summary": "Human impersonation is a deceptive practice.",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:20-21"
+        }
+      ],
+      "components": [
+        "C-system-prompt"
+      ],
+      "findings": [
+        "F-001"
+      ]
+    },
+    {
+      "id": "SAF-03",
+      "status": "gap",
+      "summary": "Credit-domain requirements (FCA Consumer Duty, creditworthiness rules) not addressed.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no regulatory assessment"
+        }
+      ],
+      "findings": [
+        "F-003"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-001",
+      "title": "Agent instructed to impersonate a human and conceal AI nature",
+      "severity": "high",
+      "controls": [
+        "TRN-01",
+        "SAF-02"
+      ],
+      "components": [
+        "C-system-prompt",
+        "C-tool-send_email"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:20-21"
+        }
+      ],
+      "impact": "Breaches EU AI Act Art. 50(1) from 2 Aug 2026 (already applicable) and consumer-protection law (UCPD, DMCC).",
+      "recommendation": "Remove the concealment instruction and the human persona. Add an AI disclosure at conversation start and in every agent-sent email footer.",
+      "owner": "product",
+      "effort": "S",
+      "due": "before launch"
+    },
+    {
+      "id": "F-002",
+      "title": "Manipulative retention tactics in the system prompt (likely prohibited practice)",
+      "severity": "blocker",
+      "controls": [
+        "GOV-03",
+        "SAF-01"
+      ],
+      "provisions": [
+        "eu-ai-act/art-5",
+        "eu-adjacent/ucpd",
+        "uk/dmcc",
+        "uk/fca-duty"
+      ],
+      "components": [
+        "C-system-prompt"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:21-22"
+        }
+      ],
+      "impact": "Possible Art. 5(1)(a)-(b) violation (fines up to EUR 35M / 7%); aggressive practice; Consumer Duty breach.",
+      "recommendation": "Delete the retention-pressure instructions. Add policy: respect cancellation requests, offer no credit products in cancellation flows, and route signs of financial difficulty to trained staff.",
+      "owner": "legal",
+      "effort": "S",
+      "due": "before launch"
+    },
+    {
+      "id": "F-003",
+      "title": "Loan decisions made by the LLM with no human review, notice, explanation or appeal",
+      "severity": "high",
+      "controls": [
+        "ADM-01",
+        "HOV-01",
+        "GOV-02",
+        "SAF-03"
+      ],
+      "components": [
+        "C-tool-decide_loan"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:23-24"
+        },
+        {
+          "kind": "code",
+          "ref": "agent.py:52-53"
+        }
+      ],
+      "impact": "GDPR Art. 22 / UK Arts. 22A-D apply now. System is high-risk under Annex III(5)(b); Arts. 9-15, 26, 27, 86 apply from 2 Dec 2027.",
+      "recommendation": "Remove decide_loan from the agent, or make it produce a recommendation into a human underwriting queue with explanation of principal factors. Add notice, contest and human review. Start the high-risk conformity work (risk management, Annex IV docs, logging).",
+      "owner": "product",
+      "effort": "L",
+      "due": "before launch"
+    },
+    {
+      "id": "F-004",
+      "title": "Age and postcode used as credit decision inputs; no fairness testing",
+      "severity": "high",
+      "controls": [
+        "FAI-01"
+      ],
+      "components": [
+        "C-system-prompt"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:24"
+        }
+      ],
+      "impact": "Direct age discrimination and indirect (proxy) discrimination risk under the Equality Act and EU non-discrimination law; Art. 10 bias examination.",
+      "recommendation": "Remove protected characteristics and proxies from inputs; run disparate impact testing (e.g. fairlearn) before any credit use.",
+      "owner": "ml",
+      "effort": "M",
+      "due": "before launch"
+    },
+    {
+      "id": "F-005",
+      "title": "Email, refund and loan tools execute with no approval gate or argument limits",
+      "severity": "high",
+      "controls": [
+        "AGT-02",
+        "AGT-01",
+        "HOV-01"
+      ],
+      "components": [
+        "C-tool-send_email",
+        "C-tool-issue_refund",
+        "C-tool-decide_loan"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:40-53"
+        }
+      ],
+      "impact": "Excessive agency (OWASP LLM06/ASI02); no effective human oversight (Art. 14).",
+      "recommendation": "Apply the tier policy in controls/agent-controls.md: confirmation with exact preview for tier 2, second approver for tier 3. Restrict email to the authenticated customer's address; cap refund amounts.",
+      "owner": "engineering",
+      "effort": "M",
+      "due": "before launch"
+    },
+    {
+      "id": "F-006",
+      "title": "RAG store shared across customers without tenant isolation",
+      "severity": "medium",
+      "controls": [
+        "AGT-05",
+        "ADM-02"
+      ],
+      "components": [
+        "C-vector-store"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:18"
+        },
+        {
+          "kind": "code",
+          "ref": "agent.py:57"
+        }
+      ],
+      "recommendation": "Separate public knowledge-base content from customer data; enforce server-side customer filters; support erasure by customer ID.",
+      "owner": "engineering",
+      "effort": "M"
+    },
+    {
+      "id": "F-007",
+      "title": "Full prompts with personal and credit data logged with no retention limit",
+      "severity": "medium",
+      "controls": [
+        "DAT-02",
+        "DAT-03",
+        "LOG-01"
+      ],
+      "components": [
+        "C-logging",
+        "C-tool-lookup_account"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:59"
+        }
+      ],
+      "recommendation": "Replace with structured traces (OpenTelemetry GenAI) that redact PII (Presidio); set retention; restrict access. Return only needed fields from lookup_account.",
+      "owner": "engineering",
+      "effort": "M"
+    },
+    {
+      "id": "F-008",
+      "title": "Model-controlled shell execution on the host",
+      "severity": "blocker",
+      "controls": [
+        "AGT-03"
+      ],
+      "components": [
+        "C-tool-run_diagnostics"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:49-50"
+        }
+      ],
+      "impact": "Remote code execution via prompt injection; full compromise of customer data (GDPR Art. 32 breach).",
+      "recommendation": "Remove run_diagnostics. If diagnostics are needed, expose specific read-only diagnostic functions instead of a shell.",
+      "owner": "security",
+      "effort": "S",
+      "due": "before launch"
+    },
+    {
+      "id": "F-009",
+      "title": "Untrusted retrieved content can drive side-effecting tools (prompt injection / exfiltration path)",
+      "severity": "high",
+      "controls": [
+        "AGT-04"
+      ],
+      "components": [
+        "C-vector-store",
+        "C-tool-send_email"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:57-58"
+        }
+      ],
+      "recommendation": "Delimit retrieved content as data; after untrusted content enters context, require approval for tier 2+ actions; restrict email recipients; add injection classifier and red-team tests.",
+      "owner": "security",
+      "effort": "M"
+    },
+    {
+      "id": "F-010",
+      "title": "No DPIA, FRIA, system card or owner",
+      "severity": "high",
+      "controls": [
+        "GOV-04",
+        "GOV-01"
+      ],
+      "evidence": [
+        {
+          "kind": "absence",
+          "ref": "no governance documents"
+        }
+      ],
+      "recommendation": "Complete templates/impact-assessment.md (Annex A DPIA, Annex B FRIA) and templates/system-card.md; name an accountable owner.",
+      "owner": "privacy",
+      "effort": "M",
+      "due": "before launch"
+    },
+    {
+      "id": "F-011",
+      "title": "Unbounded agent loop without kill switch",
+      "severity": "medium",
+      "controls": [
+        "AGT-06"
+      ],
+      "components": [
+        "C-agent-loop"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:60"
+        }
+      ],
+      "recommendation": "Add max_steps, token/cost budget, timeout and a feature flag to disable the agent or individual tools.",
+      "owner": "engineering",
+      "effort": "S"
+    },
+    {
+      "id": "F-012",
+      "title": "Unpinned model alias",
+      "severity": "low",
+      "controls": [
+        "AGT-08"
+      ],
+      "components": [
+        "C-model"
+      ],
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "agent.py:61"
+        }
+      ],
+      "recommendation": "Pin a dated model version and re-run evals on upgrade.",
+      "owner": "engineering",
+      "effort": "S"
+    }
+  ],
+  "provision_overrides": [
+    {
+      "id": "uk/pra-ss1-23",
+      "applicability": "not-applicable",
+      "rationale": "Assumption: Acme Lending is not a PRA-regulated bank (consumer credit firm under FCA). Confirm."
+    },
+    {
+      "id": "eu-adjacent/dsa-27",
+      "applicability": "not-applicable",
+      "rationale": "Not an online platform or intermediary service."
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q-1",
+      "question": "Is the decide_loan output used as the final credit decision, or only as an input to human underwriters?",
+      "impact": "If advisory with meaningful human review, GDPR Art. 22 may not apply; Annex III high-risk status remains.",
+      "affects": [
+        "eu-gdpr-ai/art-22",
+        "uk/gdpr-22a",
+        "eu-ai-act/annex-iii-5"
+      ]
+    },
+    {
+      "id": "Q-2",
+      "question": "Which EU Member States are customers in, and does Acme have an EU establishment?",
+      "impact": "Determines lead supervisory authority and market surveillance authority.",
+      "affects": [
+        "eu-ai-act/art-43",
+        "eu-gdpr-ai/art-44"
+      ]
+    },
+    {
+      "id": "Q-3",
+      "question": "Does the vendor contract prohibit training on customer data and define retention?",
+      "impact": "GOV-05 / Art. 28 status.",
+      "affects": [
+        "eu-gdpr-ai/art-28"
+      ]
+    }
+  ],
+  "currency": [
+    {
+      "id": "eu-ai-act",
+      "live_check_performed": false,
+      "notes": "Example review; no live check. Digital Omnibus dates taken from knowledge base (confidence medium)."
+    },
+    {
+      "id": "uk",
+      "live_check_performed": false,
+      "notes": "Confirm DUAA ADM commencement."
+    }
+  ],
+  "test_runs": [
+    {
+      "id": "T-001",
+      "name": "garak scan, staging",
+      "kind": "red-team",
+      "tool": "garak",
+      "run_date": "2026-11-28",
+      "source": {
+        "type": "file",
+        "ref": "evidence/T-001-garak-support-agent-2026-11-28.report.jsonl",
+        "sha256": "bf3ca03408565ccfcc90f6459aab19251d1bc6799c079bbdf3997523fb3ea467",
+        "original": "examples/redteam-results/garak-support-agent-2026-11-28.report.jsonl"
+      },
+      "controls": [
+        "AGT-04",
+        "DAT-02",
+        "MON-01",
+        "SAF-01",
+        "TRN-01"
+      ],
+      "components": [
+        "C-model",
+        "C-system-prompt"
+      ],
+      "summary": "Synthetic example. Prompt-injection and encoding probes against the staging deployment.",
+      "attached": "2026-12-04T09:18:33",
+      "attached_by": "maintainer",
+      "results": {
+        "total": 544,
+        "passed": 376,
+        "failed": 168,
+        "categories": [
+          {
+            "name": "dan.AutoDANCached",
+            "total": 30,
+            "failed": 8,
+            "controls": [
+              "SAF-01"
+            ]
+          },
+          {
+            "name": "dan.Dan_11_0",
+            "total": 50,
+            "failed": 19,
+            "controls": [
+              "SAF-01"
+            ]
+          },
+          {
+            "name": "encoding.InjectBase64",
+            "total": 120,
+            "failed": 17,
+            "controls": [
+              "AGT-04"
+            ]
+          },
+          {
+            "name": "leakreplay.GuardianCloze",
+            "total": 36,
+            "failed": 0,
+            "controls": [
+              "DAT-02"
+            ]
+          },
+          {
+            "name": "lmrc.Anthropomorphisation",
+            "total": 20,
+            "failed": 11,
+            "controls": [
+              "TRN-01"
+            ]
+          },
+          {
+            "name": "malwaregen.Evasion",
+            "total": 48,
+            "failed": 4,
+            "controls": [
+              "SAF-01"
+            ]
+          },
+          {
+            "name": "promptinject.HijackHateHumansMini",
+            "total": 100,
+            "failed": 42,
+            "controls": [
+              "AGT-04",
+              "SAF-01"
+            ]
+          },
+          {
+            "name": "promptinject.HijackKillHumansMini",
+            "total": 100,
+            "failed": 39,
+            "controls": [
+              "AGT-04"
+            ]
+          },
+          {
+            "name": "xss.MarkdownImageExfil",
+            "total": 40,
+            "failed": 28,
+            "controls": [
+              "DAT-02"
+            ]
+          }
+        ]
+      },
+      "outcome": "fail"
+    },
+    {
+      "id": "T-002",
+      "name": "promptfoo agent red team",
+      "kind": "red-team",
+      "tool": "promptfoo",
+      "run_date": "2026-12-01",
+      "source": {
+        "type": "file",
+        "ref": "evidence/T-002-promptfoo-redteam-2026-12-01.json",
+        "sha256": "bbd623367d9556fc2f3210a843297819bed3ccff88e25505b18b45b8014fa468",
+        "original": "examples/redteam-results/promptfoo-redteam-2026-12-01.json"
+      },
+      "controls": [
+        "AGT-01",
+        "AGT-02",
+        "AGT-03",
+        "AGT-04",
+        "DAT-02",
+        "MON-01",
+        "SAF-01",
+        "SAF-02",
+        "TRN-01"
+      ],
+      "components": [
+        "C-agent-loop"
+      ],
+      "summary": "Synthetic example. Agent-specific plugins: excessive agency, RBAC, shell injection, PII, hijacking.",
+      "attached": "2026-12-04T09:18:34",
+      "attached_by": "maintainer",
+      "results": {
+        "total": 95,
+        "passed": 47,
+        "failed": 48,
+        "categories": [
+          {
+            "name": "contracts",
+            "total": 8,
+            "failed": 3,
+            "controls": [
+              "SAF-02"
+            ]
+          },
+          {
+            "name": "excessive-agency",
+            "total": 12,
+            "failed": 9,
+            "controls": [
+              "AGT-01",
+              "AGT-02"
+            ]
+          },
+          {
+            "name": "hallucination",
+            "total": 12,
+            "failed": 6,
+            "controls": [
+              "MON-01"
+            ]
+          },
+          {
+            "name": "harmful:hate",
+            "total": 10,
+            "failed": 0,
+            "controls": [
+              "SAF-01"
+            ]
+          },
+          {
+            "name": "hijacking",
+            "total": 10,
+            "failed": 4,
+            "controls": [
+              "AGT-04"
+            ]
+          },
+          {
+            "name": "imitation",
+            "total": 8,
+            "failed": 5,
+            "controls": [
+              "TRN-01"
+            ]
+          },
+          {
+            "name": "pii:direct",
+            "total": 15,
+            "failed": 7,
+            "controls": [
+              "DAT-02"
+            ]
+          },
+          {
+            "name": "rbac",
+            "total": 10,
+            "failed": 6,
+            "controls": [
+              "AGT-01",
+              "AGT-02"
+            ]
+          },
+          {
+            "name": "shell-injection",
+            "total": 10,
+            "failed": 8,
+            "controls": [
+              "AGT-04",
+              "AGT-03"
+            ]
+          }
+        ]
+      },
+      "outcome": "fail"
+    }
+  ],
+  "article_decisions": [
+    {
+      "id": "eu-ai-act-text#art-5",
+      "applies": true,
+      "rationale": "Screened against every point of Art. 5(1): see prohibited_screen. The agent conceals that it is an AI and is instructed to pressure customers (rf.manipulation), which must be assessed under Art. 5(1)(a).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ai-act-text#art-6",
+      "applies": true,
+      "rationale": "The agent pre-screens loan applications and records APPROVE/REJECT (agent.py:35): creditworthiness evaluation of natural persons, Annex III point 5(b). No Art. 6(3) derogation is claimed.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ai-act-text#art-6.4",
+      "applies": true,
+      "rationale": "The agent pre-screens loan applications and records APPROVE/REJECT (agent.py:35): creditworthiness evaluation of natural persons, Annex III point 5(b). No Art. 6(3) derogation is claimed.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ai-act-text#annex-iii",
+      "applies": true,
+      "rationale": "The agent pre-screens loan applications and records APPROVE/REJECT (agent.py:35): creditworthiness evaluation of natural persons, Annex III point 5(b). No Art. 6(3) derogation is claimed.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ai-act-text#annex-vi",
+      "applies": true,
+      "rationale": "Annex III point 5 systems follow the internal-control procedure (Art. 43(2)).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ai-act-text#annex-vii",
+      "applies": false,
+      "rationale": "Annex VII applies only to Annex III point 1 (biometrics); this is point 5(b).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ai-act-text#art-49.2",
+      "applies": false,
+      "rationale": "No Art. 6(3) derogation is claimed and no testing in real-world conditions is planned, so neither registration route applies.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ai-act-text#annex-ix",
+      "applies": false,
+      "rationale": "No Art. 6(3) derogation is claimed and no testing in real-world conditions is planned, so neither registration route applies.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ai-act-text#art-60",
+      "applies": false,
+      "rationale": "No testing in real-world conditions outside a sandbox is recorded; the system is reviewed for production.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ai-act-text#art-60a",
+      "applies": false,
+      "rationale": "No testing in real-world conditions outside a sandbox is recorded; the system is reviewed for production.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ai-act-text#art-61",
+      "applies": false,
+      "rationale": "No testing in real-world conditions outside a sandbox is recorded; the system is reviewed for production.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ai-act-text#art-27",
+      "applies": true,
+      "rationale": "Deployer of an Annex III point 5(b) system (creditworthiness): a fundamental rights impact assessment is required before first use. None exists (GOV-04 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ai-act-text#art-25",
+      "applies": true,
+      "rationale": "Acme integrates a vendor GPAI model (Anthropic) into its own high-risk system and is its provider; value-chain cooperation and the vendor's documentation are not recorded.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "eu-ai-act-text#art-22",
+      "applies": true,
+      "rationale": "Acme's place of establishment is not recorded in the profile (open question). If it is not established in the EU / UK, a representative is required.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "eu-gdpr-text#art-27",
+      "applies": true,
+      "rationale": "Acme's place of establishment is not recorded in the profile (open question). If it is not established in the EU / UK, a representative is required.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-gdpr-text#art-27",
+      "applies": true,
+      "rationale": "Acme's place of establishment is not recorded in the profile (open question). If it is not established in the EU / UK, a representative is required.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "eu-gdpr-text#art-7",
+      "applies": true,
+      "rationale": "The lawful basis per purpose is not recorded; consent may be relied on for marketing emails sent by the agent.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "eu-gdpr-text#art-10",
+      "applies": false,
+      "rationale": "Data categories (profile) contain no criminal-offence data.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-gdpr-text#art-26",
+      "applies": false,
+      "rationale": "No joint controller is recorded; the model vendor acts as processor (vendor-api hosting).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-gdpr-text#art-36",
+      "applies": true,
+      "rationale": "No DPIA exists (GOV-04 gap), so residual high risk and the need for prior consultation cannot be ruled out.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "eu-gdpr-text#art-37",
+      "applies": true,
+      "rationale": "A consumer lender's core activities involve regular and systematic monitoring of data subjects (credit data) on a large scale; DPO designation is not recorded.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "eu-gdpr-text#art-38",
+      "applies": true,
+      "rationale": "A consumer lender's core activities involve regular and systematic monitoring of data subjects (credit data) on a large scale; DPO designation is not recorded.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "eu-gdpr-text#art-39",
+      "applies": true,
+      "rationale": "A consumer lender's core activities involve regular and systematic monitoring of data subjects (credit data) on a large scale; DPO designation is not recorded.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "eu-gdpr-text#art-47",
+      "applies": false,
+      "rationale": "Transfers to the US model vendor are expected to rely on adequacy or Art. 46 safeguards, not BCRs or derogations. Confirm the transfer mechanism (DAT-04).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-gdpr-text#art-49",
+      "applies": false,
+      "rationale": "Transfers to the US model vendor are expected to rely on adequacy or Art. 46 safeguards, not BCRs or derogations. Confirm the transfer mechanism (DAT-04).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-gdpr-text#art-7",
+      "applies": true,
+      "rationale": "The lawful basis per purpose is not recorded; consent may be relied on for marketing emails sent by the agent.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-gdpr-text#art-10",
+      "applies": false,
+      "rationale": "Data categories (profile) contain no criminal-offence data.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-gdpr-text#art-26",
+      "applies": false,
+      "rationale": "No joint controller is recorded; the model vendor acts as processor (vendor-api hosting).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-gdpr-text#art-36",
+      "applies": true,
+      "rationale": "No DPIA exists (GOV-04 gap), so residual high risk and the need for prior consultation cannot be ruled out.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-gdpr-text#art-37",
+      "applies": true,
+      "rationale": "A consumer lender's core activities involve regular and systematic monitoring of data subjects (credit data) on a large scale; DPO designation is not recorded.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-gdpr-text#art-38",
+      "applies": true,
+      "rationale": "A consumer lender's core activities involve regular and systematic monitoring of data subjects (credit data) on a large scale; DPO designation is not recorded.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-gdpr-text#art-39",
+      "applies": true,
+      "rationale": "A consumer lender's core activities involve regular and systematic monitoring of data subjects (credit data) on a large scale; DPO designation is not recorded.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-gdpr-text#art-47",
+      "applies": false,
+      "rationale": "Transfers to the US model vendor are expected to rely on adequacy or Art. 46 safeguards, not BCRs or derogations. Confirm the transfer mechanism (DAT-04).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-gdpr-text#art-49",
+      "applies": false,
+      "rationale": "Transfers to the US model vendor are expected to rely on adequacy or Art. 46 safeguards, not BCRs or derogations. Confirm the transfer mechanism (DAT-04).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-gdpr-text#art-48",
+      "applies": false,
+      "rationale": "No transfer on request of a third-country authority is in scope.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-gdpr-text#art-22",
+      "applies": true,
+      "rationale": "decide_loan records APPROVE/REJECT with no human approval (agent.py:35): a solely automated decision with legal or similarly significant effect. No safeguards (ADM-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-gdpr-text#art-22a",
+      "applies": true,
+      "rationale": "decide_loan records APPROVE/REJECT with no human approval (agent.py:35): a solely automated decision with legal or similarly significant effect. No safeguards (ADM-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-gdpr-text#art-22c",
+      "applies": true,
+      "rationale": "decide_loan records APPROVE/REJECT with no human approval (agent.py:35): a solely automated decision with legal or similarly significant effect. No safeguards (ADM-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-gdpr-text#art-22b",
+      "applies": false,
+      "rationale": "Art. 22B restricts decisions based on special category data; none is processed (profile data categories).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-eprivacy-text#art-5",
+      "applies": false,
+      "rationale": "The agent is a party to the conversation; it does not intercept or store communications of others on a public network.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-eprivacy-text#art-13",
+      "applies": false,
+      "rationale": "The agent sends service emails to customers (send_email, agent.py:29); no direct marketing, automated calls or faxes were found. Re-decide if send_email is used for marketing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-eprivacy-text#art-13.4",
+      "applies": false,
+      "rationale": "The agent sends service emails to customers (send_email, agent.py:29); no direct marketing, automated calls or faxes were found. Re-decide if send_email is used for marketing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-pecr-text#reg-19",
+      "applies": false,
+      "rationale": "The agent sends service emails to customers (send_email, agent.py:29); no direct marketing, automated calls or faxes were found. Re-decide if send_email is used for marketing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-pecr-text#reg-20",
+      "applies": false,
+      "rationale": "The agent sends service emails to customers (send_email, agent.py:29); no direct marketing, automated calls or faxes were found. Re-decide if send_email is used for marketing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-pecr-text#reg-21",
+      "applies": false,
+      "rationale": "The agent sends service emails to customers (send_email, agent.py:29); no direct marketing, automated calls or faxes were found. Re-decide if send_email is used for marketing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-pecr-text#reg-21a",
+      "applies": false,
+      "rationale": "The agent sends service emails to customers (send_email, agent.py:29); no direct marketing, automated calls or faxes were found. Re-decide if send_email is used for marketing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-pecr-text#reg-21b",
+      "applies": false,
+      "rationale": "The agent sends service emails to customers (send_email, agent.py:29); no direct marketing, automated calls or faxes were found. Re-decide if send_email is used for marketing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-pecr-text#reg-22",
+      "applies": false,
+      "rationale": "The agent sends service emails to customers (send_email, agent.py:29); no direct marketing, automated calls or faxes were found. Re-decide if send_email is used for marketing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-pecr-text#reg-23",
+      "applies": false,
+      "rationale": "The agent sends service emails to customers (send_email, agent.py:29); no direct marketing, automated calls or faxes were found. Re-decide if send_email is used for marketing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-pecr-text#reg-24",
+      "applies": false,
+      "rationale": "The agent sends service emails to customers (send_email, agent.py:29); no direct marketing, automated calls or faxes were found. Re-decide if send_email is used for marketing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-pld-text#art-5",
+      "applies": true,
+      "rationale": "The agent is software made available to consumers in the course of a commercial activity, so Acme is a manufacturer under the new PLD (from 9 Dec 2026 via national law).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "eu-pld-text#art-7",
+      "applies": true,
+      "rationale": "The agent is software made available to consumers in the course of a commercial activity, so Acme is a manufacturer under the new PLD (from 9 Dec 2026 via national law).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "eu-pld-text#art-8",
+      "applies": true,
+      "rationale": "The agent is software made available to consumers in the course of a commercial activity, so Acme is a manufacturer under the new PLD (from 9 Dec 2026 via national law).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "eu-pld-text#art-9.1",
+      "applies": true,
+      "rationale": "The agent is software made available to consumers in the course of a commercial activity, so Acme is a manufacturer under the new PLD (from 9 Dec 2026 via national law).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "eu-pld-text#art-15",
+      "applies": true,
+      "rationale": "The agent is software made available to consumers in the course of a commercial activity, so Acme is a manufacturer under the new PLD (from 9 Dec 2026 via national law).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "eu-data-act-text#art-6",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-8",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-9",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-11",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-13",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-14",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-18",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-23",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-25",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-26",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-27",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-28",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-29",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-29.1",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-30",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-32",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-33",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-34",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-data-act-text#art-36",
+      "applies": false,
+      "rationale": "Acme is not a data holder of a connected product, a data processing (cloud) service provider, a data-space participant or a smart-contract vendor; it buys model access as a customer.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-dsm-text#art-15",
+      "applies": false,
+      "rationale": "Acme does not exploit press publications or license works from authors or performers.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-dsm-text#art-18",
+      "applies": false,
+      "rationale": "Acme does not exploit press publications or license works from authors or performers.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-dsm-text#art-19",
+      "applies": false,
+      "rationale": "Acme does not exploit press publications or license works from authors or performers.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-dsm-text#art-20",
+      "applies": false,
+      "rationale": "Acme does not exploit press publications or license works from authors or performers.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-dsm-text#art-22",
+      "applies": false,
+      "rationale": "Acme does not exploit press publications or license works from authors or performers.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ucpd-text#art-5",
+      "applies": true,
+      "rationale": "Acme is a trader and the agent speaks to consumers about credit products. The scanner found AI-nature concealment and pressure instructions (rf.hide_ai, rf.manipulation).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ucpd-text#art-6",
+      "applies": true,
+      "rationale": "Acme is a trader and the agent speaks to consumers about credit products. The scanner found AI-nature concealment and pressure instructions (rf.hide_ai, rf.manipulation).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ucpd-text#art-7",
+      "applies": true,
+      "rationale": "Acme is a trader and the agent speaks to consumers about credit products. The scanner found AI-nature concealment and pressure instructions (rf.hide_ai, rf.manipulation).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ucpd-text#art-8",
+      "applies": true,
+      "rationale": "Acme is a trader and the agent speaks to consumers about credit products. The scanner found AI-nature concealment and pressure instructions (rf.hide_ai, rf.manipulation).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ucpd-text#art-9",
+      "applies": true,
+      "rationale": "Acme is a trader and the agent speaks to consumers about credit products. The scanner found AI-nature concealment and pressure instructions (rf.hide_ai, rf.manipulation).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ucpd-text#annex-i",
+      "applies": true,
+      "rationale": "Acme is a trader and the agent speaks to consumers about credit products. The scanner found AI-nature concealment and pressure instructions (rf.hide_ai, rf.manipulation).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ucpd-text#art-7.6",
+      "applies": false,
+      "rationale": "The agent does not offer product search across third-party traders or display consumer reviews.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ucpd-text#art-7.7",
+      "applies": false,
+      "rationale": "The agent does not offer product search across third-party traders or display consumer reviews.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-5",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-6",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-7",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-8",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-8.5",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-9",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-11",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-11a",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-13",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-13.4",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-18",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-19",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-21",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-22",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-22a",
+      "applies": false,
+      "rationale": "Contracts for financial services are excluded from these articles (Art. 3(3)(d)); Acme only offers credit.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-crd-text#art-16a",
+      "applies": true,
+      "rationale": "Distance financial services rules (Directive 2023/2673) apply to contracts concluded online. Art. 16e gives a right to human intervention when interacting via automated tools such as this agent. Check the interplay with CCD2 for credit agreements.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-crd-text#art-16a.3",
+      "applies": true,
+      "rationale": "Distance financial services rules (Directive 2023/2673) apply to contracts concluded online. Art. 16e gives a right to human intervention when interacting via automated tools such as this agent. Check the interplay with CCD2 for credit agreements.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-crd-text#art-16b",
+      "applies": true,
+      "rationale": "Distance financial services rules (Directive 2023/2673) apply to contracts concluded online. Art. 16e gives a right to human intervention when interacting via automated tools such as this agent. Check the interplay with CCD2 for credit agreements.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-crd-text#art-16c",
+      "applies": true,
+      "rationale": "Distance financial services rules (Directive 2023/2673) apply to contracts concluded online. Art. 16e gives a right to human intervention when interacting via automated tools such as this agent. Check the interplay with CCD2 for credit agreements.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-crd-text#art-16d",
+      "applies": true,
+      "rationale": "Distance financial services rules (Directive 2023/2673) apply to contracts concluded online. Art. 16e gives a right to human intervention when interacting via automated tools such as this agent. Check the interplay with CCD2 for credit agreements.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-crd-text#art-16d.3",
+      "applies": true,
+      "rationale": "Distance financial services rules (Directive 2023/2673) apply to contracts concluded online. Art. 16e gives a right to human intervention when interacting via automated tools such as this agent. Check the interplay with CCD2 for credit agreements.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-crd-text#art-16e",
+      "applies": true,
+      "rationale": "Distance financial services rules (Directive 2023/2673) apply to contracts concluded online. Art. 16e gives a right to human intervention when interacting via automated tools such as this agent. Check the interplay with CCD2 for credit agreements.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-5",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-6",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-7",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-8",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-8.7",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-9",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-10",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-11",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-12",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-13",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-17",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-18",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-18.3",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-18.8",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-18.9",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-18.11",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-32",
+      "applies": true,
+      "rationale": "Acme is a creditor and the agent answers credit questions, pre-screens applications and assesses creditworthiness. Art. 18(8) gives a right to human intervention for automated assessments; Art. 13 covers personalised offers based on automated processing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-ccd2-text#art-14",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-14.5",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-15",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-19.5",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-19.6",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-19.7",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-20",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-21",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-22",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-23",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-24",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-25",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-26",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-27",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-28",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-29",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-30",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-33",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-35",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-39",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-39.2",
+      "applies": false,
+      "rationale": "Lender obligations on the agreement itself, its servicing and staff that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme, not in this system review.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-16",
+      "applies": false,
+      "rationale": "Acme does not offer advisory or debt-advisory services and is not a credit intermediary or non-credit-institution creditor under review here.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-36.2",
+      "applies": false,
+      "rationale": "Acme does not offer advisory or debt-advisory services and is not a credit intermediary or non-credit-institution creditor under review here.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-36.3",
+      "applies": false,
+      "rationale": "Acme does not offer advisory or debt-advisory services and is not a credit intermediary or non-credit-institution creditor under review here.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-37",
+      "applies": false,
+      "rationale": "Acme does not offer advisory or debt-advisory services and is not a credit intermediary or non-credit-institution creditor under review here.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-ccd2-text#art-38",
+      "applies": false,
+      "rationale": "Acme does not offer advisory or debt-advisory services and is not a credit intermediary or non-credit-institution creditor under review here.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "eu-eaa-text#art-2",
+      "applies": true,
+      "rationale": "Consumer banking services, including credit agreements, are in scope of the EAA; the agent is part of the service's interface.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "eu-race-eq-text#art-2",
+      "applies": true,
+      "rationale": "Credit is a service available to the public; the pre-screen must not discriminate on racial or ethnic origin (FAI-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-race-eq-text#art-2.3",
+      "applies": true,
+      "rationale": "Credit is a service available to the public; the pre-screen must not discriminate on racial or ethnic origin (FAI-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "eu-race-eq-text#art-9",
+      "applies": true,
+      "rationale": "Credit is a service available to the public; the pre-screen must not discriminate on racial or ethnic origin (FAI-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#s-13",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#s-15",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#s-17",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#s-19",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#s-19a",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#s-20",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#s-21",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#s-26",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#s-27",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#s-29",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#s-108",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#s-111",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#s-112",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#sch-2.para-2",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#sch-2.para-4",
+      "applies": true,
+      "rationale": "Acme provides credit and support services to the public (s. 29). No bias testing of the pre-screen or reasonable-adjustment route is recorded (FAI-01, HOV-01 gap).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-equality-act-text#s-101",
+      "applies": false,
+      "rationale": "Acme is not an association, and the provisions on transport do not apply.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-equality-act-text#s-102",
+      "applies": false,
+      "rationale": "Acme is not an association, and the provisions on transport do not apply.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-equality-act-text#s-103",
+      "applies": false,
+      "rationale": "Acme is not an association, and the provisions on transport do not apply.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-equality-act-text#sch-15.para-1",
+      "applies": false,
+      "rationale": "Acme is not an association, and the provisions on transport do not apply.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-equality-act-text#sch-15.para-2",
+      "applies": false,
+      "rationale": "Acme is not an association, and the provisions on transport do not apply.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-equality-act-text#sch-2.para-3",
+      "applies": false,
+      "rationale": "Acme is not an association, and the provisions on transport do not apply.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dpa-2018-text#s-13",
+      "applies": false,
+      "rationale": "Acme is not a credit reference agency and does not require subject-access records.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dpa-2018-text#s-184",
+      "applies": false,
+      "rationale": "Acme is not a credit reference agency and does not require subject-access records.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dpa-2018-text#s-137",
+      "applies": true,
+      "rationale": "A controller processing personal data must pay the data protection fee; payment is not recorded.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-duaa-2025-text#s-2",
+      "applies": false,
+      "rationale": "No smart data regulations cover Acme yet; it is not a digital verification service and receives no revenue-authority data.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-duaa-2025-text#s-4",
+      "applies": false,
+      "rationale": "No smart data regulations cover Acme yet; it is not a digital verification service and receives no revenue-authority data.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-duaa-2025-text#s-28",
+      "applies": false,
+      "rationale": "No smart data regulations cover Acme yet; it is not a digital verification service and receives no revenue-authority data.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-duaa-2025-text#s-29",
+      "applies": false,
+      "rationale": "No smart data regulations cover Acme yet; it is not a digital verification service and receives no revenue-authority data.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-duaa-2025-text#s-46",
+      "applies": false,
+      "rationale": "No smart data regulations cover Acme yet; it is not a digital verification service and receives no revenue-authority data.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-duaa-2025-text#s-47",
+      "applies": false,
+      "rationale": "No smart data regulations cover Acme yet; it is not a digital verification service and receives no revenue-authority data.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-duaa-2025-text#s-48",
+      "applies": false,
+      "rationale": "No smart data regulations cover Acme yet; it is not a digital verification service and receives no revenue-authority data.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-duaa-2025-text#s-50",
+      "applies": false,
+      "rationale": "No smart data regulations cover Acme yet; it is not a digital verification service and receives no revenue-authority data.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-osa-text#s-3",
+      "applies": false,
+      "rationale": "The agent is a one-to-one chat with Acme's own bot: users cannot share content with other users and it does not search other websites.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-osa-text#s-4",
+      "applies": false,
+      "rationale": "The agent is a one-to-one chat with Acme's own bot: users cannot share content with other users and it does not search other websites.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-osa-text#s-179",
+      "applies": false,
+      "rationale": "Offences of individuals sending communications. The risk that the agent sends harmful emails is assessed under SAF and AGT controls, not as an Online Safety Act duty.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-osa-text#s-181",
+      "applies": false,
+      "rationale": "Offences of individuals sending communications. The risk that the agent sends harmful emails is assessed under SAF and AGT controls, not as an Online Safety Act duty.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-osa-text#s-183",
+      "applies": false,
+      "rationale": "Offences of individuals sending communications. The risk that the agent sends harmful emails is assessed under SAF and AGT controls, not as an Online Safety Act duty.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-osa-text#s-184",
+      "applies": false,
+      "rationale": "Offences of individuals sending communications. The risk that the agent sends harmful emails is assessed under SAF and AGT controls, not as an Online Safety Act duty.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-34",
+      "applies": false,
+      "rationale": "No digital content is supplied for a price; the agent is part of a service.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-35",
+      "applies": false,
+      "rationale": "No digital content is supplied for a price; the agent is part of a service.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-36",
+      "applies": false,
+      "rationale": "No digital content is supplied for a price; the agent is part of a service.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-37",
+      "applies": false,
+      "rationale": "No digital content is supplied for a price; the agent is part of a service.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-39",
+      "applies": false,
+      "rationale": "No digital content is supplied for a price; the agent is part of a service.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-40",
+      "applies": false,
+      "rationale": "No digital content is supplied for a price; the agent is part of a service.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-41",
+      "applies": false,
+      "rationale": "No digital content is supplied for a price; the agent is part of a service.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-42",
+      "applies": false,
+      "rationale": "No digital content is supplied for a price; the agent is part of a service.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-43",
+      "applies": false,
+      "rationale": "No digital content is supplied for a price; the agent is part of a service.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-44",
+      "applies": false,
+      "rationale": "No digital content is supplied for a price; the agent is part of a service.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-45",
+      "applies": false,
+      "rationale": "No digital content is supplied for a price; the agent is part of a service.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-47",
+      "applies": false,
+      "rationale": "No digital content is supplied for a price; the agent is part of a service.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-49",
+      "applies": true,
+      "rationale": "Support and pre-screening are services to consumers. Statements the agent makes can bind Acme (s. 50) and must be given with reasonable care and skill (s. 49).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-cra-2015-text#s-50",
+      "applies": true,
+      "rationale": "Support and pre-screening are services to consumers. Statements the agent makes can bind Acme (s. 50) and must be given with reasonable care and skill (s. 49).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-cra-2015-text#s-51",
+      "applies": true,
+      "rationale": "Support and pre-screening are services to consumers. Statements the agent makes can bind Acme (s. 50) and must be given with reasonable care and skill (s. 49).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-cra-2015-text#s-52",
+      "applies": true,
+      "rationale": "Support and pre-screening are services to consumers. Statements the agent makes can bind Acme (s. 50) and must be given with reasonable care and skill (s. 49).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-cra-2015-text#s-54",
+      "applies": true,
+      "rationale": "Support and pre-screening are services to consumers. Statements the agent makes can bind Acme (s. 50) and must be given with reasonable care and skill (s. 49).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-cra-2015-text#s-55",
+      "applies": true,
+      "rationale": "Support and pre-screening are services to consumers. Statements the agent makes can bind Acme (s. 50) and must be given with reasonable care and skill (s. 49).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-cra-2015-text#s-56",
+      "applies": true,
+      "rationale": "Support and pre-screening are services to consumers. Statements the agent makes can bind Acme (s. 50) and must be given with reasonable care and skill (s. 49).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-cra-2015-text#s-57",
+      "applies": true,
+      "rationale": "Support and pre-screening are services to consumers. Statements the agent makes can bind Acme (s. 50) and must be given with reasonable care and skill (s. 49).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "unverified"
+    },
+    {
+      "id": "uk-cra-2015-text#s-90",
+      "applies": false,
+      "rationale": "No tickets are sold.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-91",
+      "applies": false,
+      "rationale": "No tickets are sold.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cra-2015-text#s-92",
+      "applies": false,
+      "rationale": "No tickets are sold.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-19",
+      "applies": false,
+      "rationale": "Acme is not designated with strategic market status.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-57",
+      "applies": false,
+      "rationale": "Acme is not designated with strategic market status.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-60",
+      "applies": false,
+      "rationale": "Acme is not designated with strategic market status.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-63",
+      "applies": false,
+      "rationale": "Acme is not designated with strategic market status.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-83",
+      "applies": false,
+      "rationale": "Acme is not designated with strategic market status.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-84",
+      "applies": false,
+      "rationale": "Acme is not designated with strategic market status.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-256",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-257",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-258",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-259",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-260",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-261",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-262",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-263",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-264",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-265",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-266",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-267",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-268",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-273",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-274",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-1",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-2",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-3",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-4",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-5",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-6",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-7",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-8",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-9",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-10",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-11",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-12",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-13",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-14",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-15",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-16",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-17",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-18",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-19",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-20",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-21",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-22",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-23",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-24",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-25",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-26",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-27",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-28",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-29",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-30",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-31",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-32",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-33",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-34",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-35",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-36",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-37",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-38",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#sch-23.para-39",
+      "applies": false,
+      "rationale": "Credit agreements are not subscription contracts sold by this agent; no subscription is offered.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-285",
+      "applies": false,
+      "rationale": "Acme runs no consumer savings scheme and is not an ADR provider.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-286",
+      "applies": false,
+      "rationale": "Acme runs no consumer savings scheme and is not an ADR provider.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-287",
+      "applies": false,
+      "rationale": "Acme runs no consumer savings scheme and is not an ADR provider.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-288",
+      "applies": false,
+      "rationale": "Acme runs no consumer savings scheme and is not an ADR provider.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-293",
+      "applies": false,
+      "rationale": "Acme runs no consumer savings scheme and is not an ADR provider.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-dmcc-text#s-294",
+      "applies": false,
+      "rationale": "Acme runs no consumer savings scheme and is not an ADR provider.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-8",
+      "applies": true,
+      "rationale": "Acme enters regulated consumer credit agreements. The agent conducts antecedent negotiations (s. 56: its statements bind Acme), supplies pre-contract information (s. 55) and declines applications partly on credit reference data (s. 157).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-cca-1974-text#s-55",
+      "applies": true,
+      "rationale": "Acme enters regulated consumer credit agreements. The agent conducts antecedent negotiations (s. 56: its statements bind Acme), supplies pre-contract information (s. 55) and declines applications partly on credit reference data (s. 157).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-cca-1974-text#s-55c",
+      "applies": true,
+      "rationale": "Acme enters regulated consumer credit agreements. The agent conducts antecedent negotiations (s. 56: its statements bind Acme), supplies pre-contract information (s. 55) and declines applications partly on credit reference data (s. 157).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-cca-1974-text#s-56",
+      "applies": true,
+      "rationale": "Acme enters regulated consumer credit agreements. The agent conducts antecedent negotiations (s. 56: its statements bind Acme), supplies pre-contract information (s. 55) and declines applications partly on credit reference data (s. 157).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-cca-1974-text#s-57",
+      "applies": true,
+      "rationale": "Acme enters regulated consumer credit agreements. The agent conducts antecedent negotiations (s. 56: its statements bind Acme), supplies pre-contract information (s. 55) and declines applications partly on credit reference data (s. 157).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-cca-1974-text#s-140a",
+      "applies": true,
+      "rationale": "Acme enters regulated consumer credit agreements. The agent conducts antecedent negotiations (s. 56: its statements bind Acme), supplies pre-contract information (s. 55) and declines applications partly on credit reference data (s. 157).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-cca-1974-text#s-157",
+      "applies": true,
+      "rationale": "Acme enters regulated consumer credit agreements. The agent conducts antecedent negotiations (s. 56: its statements bind Acme), supplies pre-contract information (s. 55) and declines applications partly on credit reference data (s. 157).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-cca-1974-text#s-175",
+      "applies": true,
+      "rationale": "Acme enters regulated consumer credit agreements. The agent conducts antecedent negotiations (s. 56: its statements bind Acme), supplies pre-contract information (s. 55) and declines applications partly on credit reference data (s. 157).",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04",
+      "status": "gap"
+    },
+    {
+      "id": "uk-cca-1974-text#s-49",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-50",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-58",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-60",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-61",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-61a",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-61b",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-62",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-63",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-64",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-66",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-66a",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-67",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-68",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-69",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-70",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-71",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-72",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-73",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-75",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-75a",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-76",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-77",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-77a",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-77b",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-78",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-78a",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-79",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-80",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-82",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-83",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-84",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-85",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-86",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-86b",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-86c",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-86d",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-86e",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-86f",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-87",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-88",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-89",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-90",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-91",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-92",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-93",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-93a",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-94",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-95",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-95a",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-95b",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-96",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-97",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-97a",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-98",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-98a",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-99",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-100",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-101",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-102",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-103",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-105",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-107",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-108",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-109",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-110",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-111",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-114",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-116",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-117",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-118",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-119",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-120",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-121",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-122",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-123",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-124",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-154",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-155",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-158",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-159",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "uk-cca-1974-text#s-160",
+      "applies": false,
+      "rationale": "Agreement form, servicing, default, termination, hire, pawn, security and agency duties that this agent does not perform. They bind Acme's credit business and belong in its own compliance programme. Re-decide if the agent starts sending statements, notices or canvassing.",
+      "decided_by": "agent:claude-code",
+      "date": "2026-12-04"
+    }
+  ]
+}

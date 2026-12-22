@@ -1,0 +1,104 @@
+# Triage of Directive (EU) 2019/882 (European Accessibility Act).
+# Format: laws/README.md. Dates: Art. 31 (transposition by 28 Jun 2022, measures apply from 28 Jun 2025);
+# Art. 32 transitional periods (services using pre-existing products until 28 Jun 2030).
+# Obligations bind via national transposition. Services in scope (Art. 2(2)): electronic communications,
+# access to audiovisual media, passenger transport e-services, consumer banking, e-books, e-commerce.
+instrument: eu-eaa-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope}
+  art-2:
+    kind: classification
+    applies_if: [eaa-service, consumer-facing]
+    decide: reviewer
+    controls: [GOV-02]
+    note: "Is the system part of a listed consumer service (e.g. e-commerce, consumer banking, e-books, e-comms, transport apps) or a listed product (consumer computers/OS, terminals, e-readers)? An AI chatbot or agent in such a service is part of it."
+  art-3: {kind: definitions}
+
+  # ---------------------------------------------------------------- Chapter II
+  art-4:
+    kind: obligation
+    requires: [eaa-service]
+    applies_from: 2025-06-28
+    controls: [TRN-04]
+    note: "Services must meet Annex I Sections III-IV (via national transposition). Microenterprises providing services are exempt (para. 5)."
+  art-4.4: {kind: authorities}
+  art-4.5: {kind: scope, note: "Microenterprise service providers exempt."}
+  art-4.6: {kind: authorities}
+  art-4.7: {kind: authorities}
+  art-4.8: {kind: authorities, note: "112 emergency answering (PSAPs); may apply from 28 Jun 2027."}
+  art-4.9: {kind: authorities}
+  art-5: {kind: scope}
+  art-6: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter III (products)
+  chap-iii:
+    kind: obligation
+    requires: [consumer-facing]
+    applies_if: [connected-product, digital-product]
+    applies_from: 2025-06-28
+    decide: reviewer
+    note: "Only listed products (Art. 2(1)): consumer computers and OS, payment and self-service terminals, consumer terminals for e-comms/AV media, e-readers."
+  art-7: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [provider], applies_from: 2025-06-28, decide: reviewer, controls: [TRN-04, GOV-02], note: "Only listed products: design to Annex I, technical documentation, Annex IV conformity assessment, CE mark, accessible instructions."}
+  art-8: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [provider], applies_from: 2025-06-28, decide: reviewer, note: "Only if an authorised representative is appointed."}
+  art-9: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [importer], applies_from: 2025-06-28, decide: reviewer, controls: [GOV-05]}
+  art-10: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [distributor], applies_from: 2025-06-28, decide: reviewer, controls: [GOV-05]}
+  art-11: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [importer, distributor], applies_from: 2025-06-28, decide: reviewer, controls: [GOV-05], note: "Rebranding or modification makes an importer/distributor the manufacturer."}
+  art-12: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [provider, importer, distributor], applies_from: 2025-06-28, decide: reviewer}
+  art-12.3: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter IV (services)
+  art-13:
+    kind: obligation
+    requires: [eaa-service]
+    applies_from: 2025-06-28
+    controls: [TRN-04, MON-01]
+    note: "Service providers: design and provide accessibly, publish Annex V accessibility information, keep conformity over changes, corrective action, cooperate with authorities."
+
+  # ---------------------------------------------------------------- Chapter V
+  art-14:
+    kind: obligation
+    applies_if: [eaa-service, connected-product, digital-product]
+    applies_from: 2025-06-28
+    decide: reviewer
+    controls: [GOV-04]
+    note: "Only if relying on fundamental alteration / disproportionate burden: documented Annex VI assessment, renewed at least every 5 years, notified to authorities."
+  art-14.7: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapters VI-VII
+  art-15: {kind: reference, note: "Presumption of conformity via harmonised standards (EN 301 549) and technical specifications."}
+  art-16: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [provider], applies_from: 2025-06-28, decide: reviewer}
+  art-17: {kind: reference}
+  art-18: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [provider], applies_from: 2025-06-28, decide: reviewer}
+
+  # ---------------------------------------------------------------- Chapters VIII-XI
+  chap-viii: {kind: enforcement, note: "Market surveillance of products."}
+  art-23: {kind: authorities}
+  art-24: {kind: reference}
+  art-25: {kind: authorities}
+  art-26: {kind: authorities}
+  art-27: {kind: authorities}
+  art-28: {kind: authorities}
+  art-29: {kind: enforcement}
+  art-30: {kind: enforcement}
+  art-31: {kind: final}
+  art-32: {kind: final, note: "Services may keep using products lawfully used before 28 Jun 2025 until 28 Jun 2030; contracts concluded before then continue up to 5 years."}
+  art-33: {kind: authorities}
+  art-34: {kind: final}
+  art-35: {kind: final}
+
+  # ---------------------------------------------------------------- Annexes
+  annex-i:
+    kind: obligation
+    applies_if: [eaa-service, connected-product, digital-product]
+    applies_from: 2025-06-28
+    decide: reviewer
+    controls: [TRN-04]
+    note: "Sections III-IV (services): perceivable, operable, understandable, robust websites, apps and info; Section IV(c) consumer banking, (f) e-commerce. Sections I-II products only."
+  annex-ii: {kind: reference, note: "Non-binding examples."}
+  annex-iii: {kind: authorities, note: "Built environment, only if a Member State opts in (Art. 4(4))."}
+  annex-iv: {kind: reference, note: "Product conformity assessment (internal production control), applied via Art. 7."}
+  annex-v: {kind: obligation, requires: [eaa-service], applies_from: 2025-06-28, controls: [TRN-04], note: "Accessibility information in terms and conditions or equivalent."}
+  annex-vi: {kind: reference, note: "Disproportionate-burden criteria (Art. 14)."}

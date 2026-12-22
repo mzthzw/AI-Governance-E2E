@@ -1,0 +1,190 @@
+# Triage of the Fair Credit Reporting Act, 15 U.S.C. 1681–1681x (US Code release point 119-149,
+# OLRC). Format: laws/README.md. In force; no pending effective dates in the imported text.
+# The FCRA binds three groups: consumer reporting agencies (CRAs: anyone who regularly assembles
+# or evaluates consumer information to furnish consumer reports to third parties, which can
+# include data brokers and AI scoring or screening vendors), users of consumer reports
+# (lenders, insurers, landlords, employers) and furnishers of information to CRAs.
+# The three roles are profile tags: `consumer-reporting-agency` (CRA-only duties),
+# `uses-consumer-reports` (user duties: permissible purpose, adverse action and risk-based
+# pricing notices) and `furnishes-credit-data` (s. 1681s-2). s. 1681a(d)/(f) stays a reviewer
+# classification point: it decides whether the system's outputs are consumer reports and so
+# which of those tags to set. Reviewer decisions remain only where a narrower factual trigger
+# is left (nationwide CRAs, investigative reports, mortgage lenders, debt collectors).
+instrument: us-fcra-text
+rules:
+  root: {kind: reference}
+
+  s-1681: {kind: reference, note: "Findings and purpose: accuracy, fairness and privacy of consumer reports."}
+
+  s-1681a: {kind: definitions}
+  s-1681a.d:
+    kind: classification
+    applies_if: [credit, employment, recruitment, housing, insurance, consequential-decisions]
+    decide: reviewer
+    controls: [GOV-02]
+    provisions: [us-federal/fcra]
+    note: "Decide whether the system's outputs (scores, risk flags, screening results about identifiable consumers) are 'consumer reports' used for credit, insurance, employment or other eligibility, and whether the organisation or its AI vendor is a 'consumer reporting agency' (s. 1681a(f): regularly assembling or evaluating consumer information to furnish consumer reports to third parties). Record the answer as the tags consumer-reporting-agency, uses-consumer-reports and furnishes-credit-data, which drive the duties below."
+  s-1681b:
+    kind: obligation
+    applies_if: [uses-consumer-reports, consumer-reporting-agency]
+    controls: [DAT-01]
+    provisions: [us-federal/fcra]
+    note: "Permissible purposes: a CRA may furnish and a person may obtain or use a consumer report only for a permissible purpose (s. 1681b(a), (f)); employment reports need a stand-alone disclosure and written authorisation and pre-adverse-action notice (s. 1681b(b)); prescreened firm offers (s. 1681b(c)); medical information limits (s. 1681b(g))."
+  s-1681b.b:
+    kind: obligation
+    applies_if: [employment, recruitment]
+    requires: [uses-consumer-reports]
+    controls: [FAI-02, ADM-01]
+    provisions: [us-federal/fcra]
+    note: "Employment purposes: stand-alone written disclosure and authorisation before procuring a report; copy of the report and summary of rights before taking adverse action based on it."
+  s-1681b.e:
+    kind: obligation
+    applies_if: [credit, insurance]
+    requires: [consumer-reporting-agency]
+    controls: [ADM-03]
+    note: "CRAs must honour consumers' election to be excluded from prescreened lists (opt-out notification system)."
+
+  s-1681c:
+    kind: obligation
+    requires: [consumer-reporting-agency]
+    controls: [DAT-03, DAT-04]
+    note: "CRA duty: obsolete information (bankruptcies > 10 years, other adverse items > 7 years) excluded from reports; disputes and closed accounts indicated. Relevant to AI scoring vendors using historic data."
+  s-1681c.h:
+    kind: obligation
+    requires: [uses-consumer-reports]
+    controls: [DAT-04]
+    note: "Users receiving a notice of address discrepancy from a nationwide CRA must follow the regulators' identity-verification procedures (12 CFR 1022.82)."
+  s-1681c-1:
+    kind: obligation
+    applies_if: [consumer-reporting-agency, uses-consumer-reports]
+    decide: reviewer
+    controls: [SAF-03]
+    note: "Fraud alerts, active duty alerts and security freezes: binds nationwide CRAs; s. 1681c-1(h) binds users (creditors) who must verify identity before extending credit on a file with an alert, including through automated or AI-driven origination. Decide whether the organisation is a nationwide CRA or a user extending credit."
+  s-1681c-2:
+    kind: obligation
+    requires: [consumer-reporting-agency]
+    controls: [DAT-04]
+    note: "CRA duty: block information resulting from identity theft within 4 business days of a valid request."
+  s-1681c-3:
+    kind: obligation
+    requires: [consumer-reporting-agency]
+    controls: [DAT-04]
+    note: "CRA duty: no furnishing of adverse items resulting from trafficking, once documented."
+  s-1681c-3.a: {kind: definitions}
+  s-1681c-3.c: {kind: authorities}
+
+  s-1681d:
+    kind: obligation
+    requires: [uses-consumer-reports]
+    decide: reviewer
+    controls: [TRN-05, ADM-01]
+    note: "Users procuring investigative consumer reports (interview-based information on character, reputation, mode of living) must disclose this to the consumer within 3 days and describe the investigation on request. Decide whether the organisation procures investigative consumer reports."
+  s-1681e:
+    kind: obligation
+    requires: [consumer-reporting-agency]
+    controls: [DAT-04, MON-01]
+    provisions: [us-federal/fcra]
+    note: "CRA duty: reasonable procedures to assure maximum possible accuracy of reports (s. 1681e(b)), verify user identity and purpose, notices to users and furnishers. The accuracy duty is the main exposure for AI-derived scores or matching."
+  s-1681f: {kind: reference, note: "CRA disclosures of identifying information to government agencies."}
+  s-1681g:
+    kind: right
+    requires: [consumer-reporting-agency]
+    controls: [ADM-02, ADM-01]
+    note: "Consumers' right to their file, sources, recipients and (s. 1681g(f)) credit score and key factors from CRAs."
+  s-1681g.g:
+    kind: obligation
+    requires: [credit, uses-consumer-reports]
+    decide: reviewer
+    controls: [ADM-01, TRN-04]
+    note: "Mortgage lenders that use a credit score for a consumer-initiated application secured by 1-4 unit residential property must disclose the score, key factors and a notice to the applicant. Decide whether the organisation makes or arranges such loans."
+  s-1681h:
+    kind: obligation
+    requires: [consumer-reporting-agency]
+    controls: [ADM-02]
+    note: "CRA duty: conditions and form of disclosures to consumers (identification, trained personnel)."
+  s-1681h.e: {kind: scope, note: "Qualified immunity for disclosures made under ss. 1681g, 1681h and 1681m."}
+  s-1681i:
+    kind: right
+    requires: [consumer-reporting-agency]
+    controls: [ADM-01, ADM-02]
+    provisions: [us-federal/fcra]
+    note: "Consumer's right to dispute; CRA must reinvestigate free within 30 days and correct or delete."
+  s-1681i.e: {kind: authorities}
+  s-1681j:
+    kind: obligation
+    requires: [consumer-reporting-agency]
+    controls: [ADM-02]
+    note: "CRA duty: free annual (nationwide and nationwide specialty CRAs) and post-adverse-action disclosures; s. 1681j(g) bars deceptive marketing of 'free' credit reports."
+  s-1681k:
+    kind: obligation
+    applies_if: [employment, recruitment]
+    requires: [consumer-reporting-agency]
+    controls: [DAT-04, TRN-05]
+    note: "CRAs furnishing public-record information for employment purposes must notify the consumer or keep strict procedures for complete and up-to-date information (e.g. AI background-check vendors)."
+  s-1681l:
+    kind: obligation
+    requires: [consumer-reporting-agency]
+    controls: [DAT-04]
+    note: "CRA duty: adverse information in investigative reports must be re-verified before re-use."
+
+  s-1681m:
+    kind: obligation
+    requires: [uses-consumer-reports]
+    controls: [ADM-01]
+    provisions: [us-federal/fcra]
+    note: "Users of consumer reports: adverse action notice (s. 1681m(a)) with any credit score used, the CRA's contact details, the statement that the CRA did not decide, and dispute rights; reasons on request where third-party information was used (s. 1681m(b)); prescreened offer disclosures (s. 1681m(d)); risk-based pricing notices (s. 1681m(h))."
+  s-1681m.c: {kind: scope, note: "Defence of reasonable procedures."}
+  s-1681m.e:
+    kind: obligation
+    applies_if: [credit, financial-services]
+    decide: reviewer
+    controls: [SAF-03, MON-01]
+    note: "Identity theft Red Flags: the agencies' rules (e.g. 16 CFR 681, 12 CFR 1022 subpart J) require financial institutions and creditors with covered accounts to run an identity theft prevention program; relevant to automated onboarding."
+  s-1681m.f:
+    kind: prohibition
+    requires: [credit]
+    decide: reviewer
+    note: "No sale or transfer of debts that result from identity theft once notified."
+  s-1681m.g:
+    kind: obligation
+    requires: [credit]
+    decide: reviewer
+    controls: [TRN-04]
+    note: "Third-party debt collectors told that a debt may be fraudulent must notify the creditor and provide information to the consumer on request."
+
+  s-1681n: {kind: enforcement, note: "Willful noncompliance: actual or statutory damages ($100-$1,000), punitive damages, fees."}
+  s-1681o: {kind: enforcement}
+  s-1681p: {kind: enforcement}
+  s-1681q: {kind: prohibition, applies_if: [uses-consumer-reports], controls: [DAT-01, AGT-01], note: "Criminal offence: obtaining consumer information from a CRA under false pretenses (e.g. an agent pulling reports without a permissible purpose)."}
+  s-1681r: {kind: enforcement}
+  s-1681s: {kind: enforcement}
+  s-1681s.e: {kind: authorities}
+  s-1681s.f: {kind: obligation, requires: [consumer-reporting-agency], decide: reviewer, controls: [ADM-01], note: "Nationwide CRAs must review and report on consumer complaints referred by the Bureau. Decide whether the organisation is a nationwide CRA (s. 1681a(p))."}
+  s-1681s.g: {kind: authorities}
+  s-1681s-1: {kind: scope, note: "Information on overdue child support obligations."}
+  s-1681s-2:
+    kind: obligation
+    requires: [furnishes-credit-data]
+    controls: [DAT-04, ADM-01]
+    note: "Furnishers (e.g. lenders reporting repayment data to CRAs): no reporting of information known to be inaccurate, correct and update, note disputes, notify negative information, investigate direct and CRA-referred disputes."
+  s-1681s-2.c: {kind: scope}
+  s-1681s-2.d: {kind: enforcement}
+  s-1681s-2.e: {kind: authorities}
+  s-1681s-3:
+    kind: obligation
+    applies_if: [credit, insurance, direct-marketing, personalisation]
+    requires: [personal-data]
+    decide: reviewer
+    controls: [ADM-03, TRN-05]
+    note: "Affiliate marketing: information from an affiliate that would be a consumer report may not be used to make marketing solicitations unless the consumer got notice and an opt-out (Regulation V, 12 CFR 1022 subpart C)."
+  s-1681s-3.d: {kind: definitions}
+  s-1681t: {kind: scope, note: "Preemption: specified subject matter (e.g. prescreening, adverse action duties of s. 1681m, furnisher duties of s. 1681s-2(a)) preempts state law; otherwise state law consistent with the FCRA applies."}
+  s-1681u: {kind: reference, note: "Disclosures to the FBI for counterintelligence."}
+  s-1681v: {kind: reference, note: "Disclosures to government agencies for counterterrorism."}
+  s-1681w:
+    kind: obligation
+    applies_if: [uses-consumer-reports, consumer-reporting-agency]
+    controls: [DAT-03]
+    note: "Disposal Rule (16 CFR 682, 12 CFR 1022.83): any person that maintains or possesses consumer report information must dispose of it securely, including copies in prompts, logs, caches and vector stores."
+  s-1681w.b: {kind: scope}
+  s-1681x: {kind: prohibition, requires: [consumer-reporting-agency], decide: reviewer, note: "CRAs may not circumvent treatment as a nationwide CRA (s. 1681a(p)) through corporate restructuring or technological means. Decide whether the organisation is or could be treated as a nationwide CRA."}

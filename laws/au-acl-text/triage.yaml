@@ -1,0 +1,136 @@
+# Triage of the Australian Consumer Law (Schedule 2 to the Competition and Consumer Act 2010 (Cth)),
+# Federal Register of Legislation, Competition and Consumer Act Compilation No. 168 (C2026C00486),
+# compilation date 27 Oct 2026; Schedule 2 only. Format: laws/README.md.
+#
+# The Commonwealth version of the ACL applies to corporations and to conduct in trade or commerce
+# within Commonwealth power (CCA Part XI); States and Territories apply the same text as their own
+# law (CCA Part XIAA), so the substance is the same for an ordinary business. Not compiled yet:
+# Competition and Consumer Amendment (Unfair Trading Practices) Act 2026, from 1 Jul 2027 (see
+# unapplied-effects.json); review it before that date.
+# Roles follow the UK consumer-law triage: a business supplying or promoting goods/services to
+# consumers in trade or commerce = [provider, deployer, operator, distributor].
+instrument: au-acl-text
+rules:
+  root: {kind: reference}
+
+  chap-1: {kind: definitions}
+  s-1: {kind: scope}
+  s-4: {kind: definitions, note: "Representations about future matters without reasonable grounds are taken to be misleading (relevant to claims about AI capabilities)."}
+  s-15: {kind: scope}
+  s-16: {kind: final}
+
+  # ---------------------------------------------------------------- Chapter 2 General protections
+  s-18:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    roles: [provider, deployer, operator, distributor]
+    controls: [SAF-02, TRN-01]
+    provisions: [au/acl]
+    note: "No misleading or deceptive conduct in trade or commerce: covers AI-generated answers and marketing, overstated AI capabilities, and chatbots or personas that mislead users about being human."
+  s-19: {kind: scope, note: "Information providers (publishers) exemption."}
+  s-20:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    roles: [provider, deployer, operator, distributor]
+    controls: [SAF-02]
+    provisions: [au/acl]
+  s-21:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    roles: [provider, deployer, operator, distributor]
+    controls: [SAF-02, SAF-01]
+    provisions: [au/acl]
+    note: "Unconscionable conduct (statutory, not limited to the unwritten law); relevant to manipulative design or exploiting vulnerable users."
+  s-22: {kind: reference}
+  s-22a: {kind: reference}
+  part-2-3:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    roles: [provider, deployer, operator, distributor]
+    controls: [SAF-02, TRN-04]
+    note: "Unfair terms in standard form consumer or small business contracts are void, and proposing or relying on them is a civil penalty contravention (s. 23(2A), (2C); in force since 9 Nov 2023 per the amending Act, date not shown in this text). Review AI service terms (liability exclusions, unilateral variation, data use)."
+  s-24: {kind: definitions}
+  s-25: {kind: definitions}
+  s-26: {kind: scope}
+  s-27: {kind: definitions}
+  s-28: {kind: scope}
+  s-28a: {kind: scope}
+
+  # ---------------------------------------------------------------- Chapter 3 Specific protections
+  part-3-1:
+    kind: prohibition
+    applies_if: [consumer-facing]
+    roles: [provider, deployer, operator, distributor]
+    controls: [SAF-02]
+    provisions: [au/acl]
+  s-29: {note: "False or misleading representations about goods or services (quality, sponsorship, approval, performance characteristics, benefits, testimonials, consumer rights): incl. claims about what an AI product can do and fake or AI-generated testimonials."}
+  s-31: {applies_if: [recruitment, employment], decide: reviewer, note: "Only for employment offers or advertising (e.g. AI recruitment): decide whether the system makes or advertises offers of employment."}
+  s-37: {decide: reviewer, note: "Business-activity (work-from-home, investment) schemes only."}
+  s-38: {kind: scope}
+  part-3-1.div-2: {decide: reviewer, note: "Unsolicited supplies and invoices: only if the system sends goods, services or invoices to people who did not order them (e.g. autonomous agents purchasing)."}
+  s-41: {kind: reference}
+  s-42: {kind: reference}
+  part-3-1.div-3: {decide: reviewer, note: "Pyramid schemes."}
+  s-45: {kind: definitions}
+  s-46: {kind: definitions}
+  part-3-1.div-4: {controls: [SAF-02, TRN-04], note: "Display of prices: single total price; multiple prices. Relevant to AI-driven or personalised pricing."}
+  s-50: {controls: [SAF-02, SAF-01], note: "No undue harassment or coercion in supplying or getting payment: relevant to persuasive or persistent conversational agents."}
+
+  part-3-2: {kind: obligation, applies_if: [consumer-facing], roles: [provider, deployer, operator, distributor]}
+  part-3-2.div-1:
+    kind: obligation
+    applies_if: [consumer-facing]
+    roles: [provider, deployer, operator, distributor]
+    controls: [MON-01, SAF-03]
+    provisions: [au/acl]
+    note: "Consumer guarantees: goods of acceptable quality and fit for purpose; services rendered with due care and skill and fit for purpose. Cannot be excluded."
+  s-60: {controls: [MON-01, SAF-01, SAF-03, HOV-01], note: "Services (incl. AI-delivered advice or agent actions for consumers) must be rendered with due care and skill."}
+  s-61: {controls: [MON-01, TRN-04, SAF-03], note: "Services fit for any purpose the consumer makes known, and of a nature and quality to achieve a result the consumer wishes."}
+  s-63: {kind: scope}
+  s-64: {kind: right, applies_if: [consumer-facing], roles: [provider, deployer, operator, distributor], controls: [SAF-02, TRN-04], note: "Terms that exclude, restrict or modify the consumer guarantees are void."}
+  s-64a: {kind: scope}
+  s-65: {kind: scope}
+  s-66: {kind: reference}
+  s-67: {kind: scope}
+  s-68: {kind: scope}
+  part-3-2.div-2: {requires: [consumer-facing, telephone-outreach], decide: reviewer, controls: [SAF-02], note: "Unsolicited consumer agreements (door-to-door and telemarketing sales of A$100+): only if the system negotiates sales by unsolicited calls (e.g. AI outbound sales calls). Decide whether the calls negotiate unsolicited consumer agreements above the threshold."}
+  part-3-2.div-2.sdiv-a: {kind: definitions}
+  part-3-2.div-3: {kind: reference, note: "Lay-by agreements (ss. 96-99): assessed once at s. 96."}
+  s-96: {kind: obligation, applies_if: [consumer-facing], roles: [provider, deployer, operator, distributor], decide: reviewer, controls: [TRN-04], provisions: [au/acl], note: "Only if the business offers lay-by agreements; then ss. 96-99 apply (written agreement, termination rights, refunds)."}
+  part-3-2.div-3a: {kind: reference, note: "Gift cards (ss. 99B-99F): assessed once at s. 99B."}
+  s-99b: {kind: obligation, applies_if: [consumer-facing], roles: [provider, deployer, operator, distributor], decide: reviewer, controls: [TRN-04], provisions: [au/acl], note: "Only if the business supplies gift cards; then ss. 99B-99F apply (3-year redeemability, expiry shown prominently, no post-supply fees)."}
+  s-99a: {kind: definitions}
+  s-99g: {kind: scope}
+  s-100: {controls: [TRN-04], note: "Proof of transaction for supplies of A$75+ (or on request)."}
+  s-101: {kind: right, controls: [TRN-04]}
+  s-102: {decide: reviewer, note: "Warranties against defects (prescribed requirements)."}
+  s-103: {decide: reviewer, note: "Repairers of consumer goods only."}
+
+  part-3-3: {kind: obligation, applies_if: [connected-product, digital-product], roles: [provider, distributor, importer], decide: reviewer, controls: [SAF-01, INC-01], note: "Consumer goods safety: safety standards, bans and recalls (applies to physical goods incl. AI-enabled devices); mandatory reporting of goods associated with death or serious injury (s. 131)."}
+  s-104: {kind: authorities}
+  part-3-3.div-2.sdiv-a: {kind: authorities}
+  part-3-3.div-2.sdiv-b: {kind: authorities}
+  part-3-3.div-2.sdiv-d: {kind: authorities}
+  s-122: {kind: authorities}
+  s-123: {kind: authorities}
+  s-126: {kind: authorities}
+  part-3-3.div-4: {kind: authorities}
+  s-133: {kind: reference}
+  part-3-4: {kind: obligation, applies_if: [consumer-facing], roles: [provider, deployer, operator, distributor], decide: reviewer, controls: [TRN-04], note: "Comply with any information standard made for the goods or services."}
+  s-134: {kind: authorities}
+  s-137a: {kind: scope}
+  part-3-5: {kind: obligation, applies_if: [connected-product, digital-product], roles: [provider, importer], decide: reviewer, controls: [SAF-01, MON-01], note: "Manufacturers' strict liability for goods with safety defects (goods only; software as such is unsettled)."}
+  s-142: {kind: enforcement}
+  part-3-5.div-2: {kind: enforcement}
+  part-3-5.div-3: {kind: scope}
+
+  # ---------------------------------------------------------------- Chapters 4-6
+  chap-4: {kind: enforcement, note: "Criminal offences mirroring Chapter 3 (strict liability)."}
+  chap-5: {kind: enforcement}
+  part-5-3: {kind: reference}
+  part-5-4: {kind: right, applies_if: [consumer-facing], controls: [ADM-01], note: "Consumers' remedies for failure to comply with a guarantee (repair, replace, refund, cancel, damages)."}
+  s-276: {kind: prohibition, applies_if: [consumer-facing], roles: [provider, deployer, operator, distributor], controls: [SAF-02], note: "Terms excluding Part 5-4 remedies are void."}
+  s-277: {kind: enforcement}
+  part-5-5: {kind: enforcement, note: "Linked credit providers' liability."}
+  chap-6: {kind: final}
+  s-306: {kind: definitions}

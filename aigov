@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# AI-Gov command-line entry point. Run `./aigov --help`.
+DIR="$(cd "$(dirname "$0")" && pwd -P)"
+exec python3 "$DIR/scripts/aigov.py" "$@"

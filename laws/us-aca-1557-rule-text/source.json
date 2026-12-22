@@ -1,0 +1,19 @@
+{
+  "url": "https://www.ecfr.gov/current/title-45/part-92",
+  "fetched_from": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-45.xml?part=92",
+  "version": "eCFR as of 2026-11-30 (latest issue date of title 45; up to date as of 2026-12-02)",
+  "licence": "Public domain (17 U.S.C. 105): a work of the US Government (Office of the Federal Register and GPO). The eCFR is an authoritative but unofficial editorial compilation; the official CFR is the annual edition published by GPO, as amended in the Federal Register.",
+  "citation": "45 CFR part 92",
+  "format": "eCFR XML; source citations (CITA) and editorial notes omitted",
+  "id": "us-aca-1557-rule-text",
+  "regime": "us-federal",
+  "title": "Nondiscrimination in Health Programs and Activities, ACA section 1557 (45 CFR part 92)",
+  "retrieved": "2026-12-04T11:03:58+00:00",
+  "sha256": "ed5363aaa6acd19f8c5a9359a1c025922932ae61cb0011734e29611ff959eeb8",
+  "counts": {
+    "act": 1,
+    "division": 4,
+    "section": 27,
+    "paragraph": 73
+  }
+}

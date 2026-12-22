@@ -1,0 +1,161 @@
+# Triage of the Consumer Rights Act 2015 (revised text, legislation.gov.uk, publisher update 29 Oct 2026).
+# Format: laws/README.md. Commencement: s. 100; Parts 1-2 in force since 1 Oct 2015.
+# Part 1 implies statutory terms into trader-to-consumer contracts and gives consumers remedies; Part 2
+# makes unfair terms/notices non-binding. Binds traders (any role that contracts with UK consumers).
+# Whether an AI app is "digital content" (Ch. 3, only when paid for: s. 33) or a "service" (Ch. 4)
+# is a legal question: many subscription AI products are both. Extent: UK (s. 99).
+instrument: uk-cra-2015-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Part 1 Ch. 1
+  s-1: {kind: scope, note: "Trader-to-consumer contracts only."}
+  s-2: {kind: definitions, note: "'Digital content' = data produced and supplied in digital form."}
+
+  # ---------------------------------------------------------------- Part 1 Ch. 2 Goods
+  part-1.chap-2:
+    kind: obligation
+    applies_if: [connected-product]
+    decide: reviewer
+    controls: [MON-01, TRN-04, SAF-02]
+    note: "Only where the organisation sells, hires or transfers physical goods (incl. goods with embedded AI/software) to consumers."
+  s-3: {kind: scope}
+  s-4: {kind: scope}
+  s-5: {kind: definitions}
+  s-6: {kind: definitions}
+  s-7: {kind: definitions}
+  s-8: {kind: definitions}
+  s-16: {kind: obligation, applies_if: [connected-product], decide: reviewer, controls: [MON-01, TRN-04], note: "Goods do not conform if embedded digital content (e.g. on-device AI) does not conform to ss. 34-36."}
+  s-18: {kind: scope}
+  s-19: {kind: right, applies_if: [connected-product], decide: reviewer}
+  s-20: {kind: right, applies_if: [connected-product], decide: reviewer}
+  s-21: {kind: right, applies_if: [connected-product], decide: reviewer}
+  s-22: {kind: right, applies_if: [connected-product], decide: reviewer}
+  s-23: {kind: right, applies_if: [connected-product], decide: reviewer}
+  s-24: {kind: right, applies_if: [connected-product], decide: reviewer}
+  s-25: {kind: right, applies_if: [connected-product], decide: reviewer}
+  s-26: {kind: right, applies_if: [connected-product], decide: reviewer}
+  s-27: {kind: enforcement}
+  s-32: {kind: scope}
+
+  # ---------------------------------------------------------------- Part 1 Ch. 3 Digital content
+  part-1.chap-3:
+    kind: obligation
+    applies_if: [consumer-facing]
+    decide: reviewer
+    controls: [MON-01, TRN-04, SAF-02]
+    note: "Applies only if digital content is supplied for a price paid by the consumer (or bundled with paid items): s. 33."
+  s-33: {kind: scope, note: "Paid or bundled digital content only; s. 46 also covers free content."}
+  s-34:
+    kind: obligation
+    applies_if: [consumer-facing]
+    decide: reviewer
+    controls: [MON-01, SAF-01, AGT-04]
+    note: "Implied term of satisfactory quality: fitness for usual purposes, freedom from minor defects, safety, durability; trader's public statements count (subs. 5)."
+  s-35: {kind: obligation, applies_if: [consumer-facing], decide: reviewer, controls: [MON-01, TRN-04], note: "Fit for any particular purpose the consumer made known."}
+  s-36:
+    kind: obligation
+    applies_if: [consumer-facing]
+    decide: reviewer
+    controls: [SAF-02, TRN-04]
+    note: "Must match the trader's description; pre-contract info on functionality/compatibility is a binding term. Overstated AI capability claims breach it."
+  s-37: {kind: obligation, applies_if: [consumer-facing], decide: reviewer, controls: [TRN-04], note: "CCRs 2013 pre-contract information becomes a contract term."}
+  s-38: {kind: scope}
+  s-39: {kind: obligation, applies_if: [consumer-facing], decide: reviewer, controls: [MON-01], note: "Continued-access processing facility (cloud-hosted service) must stay available for the contract period and content via it must conform."}
+  s-40: {kind: obligation, applies_if: [consumer-facing], decide: reviewer, controls: [MON-01, TRN-04], note: "Model or software updates must keep content conforming to quality, fitness and description."}
+  s-41: {kind: obligation, applies_if: [consumer-facing], decide: reviewer, controls: [GOV-05, AGT-08], note: "Trader must have the right to supply the content (e.g. model/content licences)."}
+  s-42: {kind: right, applies_if: [consumer-facing], decide: reviewer, note: "Consumer remedies for non-conforming digital content."}
+  s-43: {kind: right, applies_if: [consumer-facing], decide: reviewer}
+  s-44: {kind: right, applies_if: [consumer-facing], decide: reviewer}
+  s-45: {kind: right, applies_if: [consumer-facing], decide: reviewer}
+  s-46:
+    kind: right
+    applies_if: [consumer-facing]
+    controls: [AGT-03, AGT-01, AGT-02]
+    note: "Repair or compensate for damage to the consumer's device or other content caused by lack of reasonable care, even when content is free; relevant to agents acting on user devices or files."
+  s-47: {kind: obligation, applies_if: [consumer-facing], decide: reviewer, controls: [SAF-02], note: "Terms excluding or restricting ss. 34-37, 41 liability are not binding; review ToS disclaimers on output accuracy."}
+
+  # ---------------------------------------------------------------- Part 1 Ch. 4 Services
+  s-48: {kind: scope, note: "Contracts for a trader to supply a service to a consumer (paid; free-service position is unsettled)."}
+  s-49:
+    kind: obligation
+    applies_if: [consumer-facing]
+    decide: reviewer
+    controls: [MON-01, SAF-01, SAF-03, HOV-01]
+    note: "Service performed with reasonable care and skill: covers AI-delivered advice, agents acting on the consumer's behalf, and human oversight of them."
+  s-50:
+    kind: obligation
+    applies_if: [consumer-facing]
+    decide: reviewer
+    controls: [SAF-02, TRN-04]
+    note: "Anything said or written to the consumer about the trader or service that they rely on binds the trader; may include chatbot statements made on the trader's behalf."
+  s-51: {kind: obligation, applies_if: [consumer-facing], decide: reviewer, note: "Reasonable price where none fixed."}
+  s-52: {kind: obligation, applies_if: [consumer-facing], decide: reviewer, note: "Reasonable time where none fixed."}
+  s-53: {kind: scope}
+  s-54: {kind: right, applies_if: [consumer-facing], decide: reviewer}
+  s-55: {kind: right, applies_if: [consumer-facing], decide: reviewer}
+  s-56: {kind: right, applies_if: [consumer-facing], decide: reviewer}
+  s-57: {kind: obligation, applies_if: [consumer-facing], decide: reviewer, controls: [SAF-02], note: "Cannot exclude s. 49/50 liability or restrict remedies by terms."}
+
+  # ---------------------------------------------------------------- Part 1 Ch. 5
+  s-58: {kind: enforcement}
+  s-59: {kind: definitions}
+  s-60: {kind: amending}
+
+  # ---------------------------------------------------------------- Part 2 Unfair terms
+  s-61: {kind: scope, note: "Consumer contracts and consumer notices (incl. website notices and in-chat disclaimers)."}
+  s-62:
+    kind: obligation
+    applies_if: [consumer-facing]
+    controls: [SAF-02, TRN-04]
+    note: "Unfair terms and notices are not binding; review AI ToS (accuracy disclaimers, unilateral changes, data/IP grabs, liability caps) against good faith and significant imbalance."
+  s-63: {kind: reference, note: "Points to the Sch. 2 grey list; subs. (6) burden-of-proof terms are always unfair."}
+  s-64: {kind: scope, note: "Core price and main subject matter excluded only if transparent and prominent."}
+  s-65: {kind: obligation, applies_if: [consumer-facing], controls: [SAF-01, SAF-02], note: "Cannot exclude liability for death or personal injury (incl. mental impairment) from negligence, e.g. harmful AI advice."}
+  s-66: {kind: scope}
+  s-67: {kind: reference}
+  s-68: {kind: obligation, applies_if: [consumer-facing], controls: [TRN-04, SAF-02], note: "Written terms and notices must be transparent: plain, intelligible, legible."}
+  s-69: {kind: reference, note: "Ambiguous terms read in the consumer's favour."}
+  s-70: {kind: enforcement}
+  s-71: {kind: enforcement}
+  s-72: {kind: scope}
+  s-73: {kind: scope}
+  s-74: {kind: scope}
+  s-75: {kind: amending}
+  s-76: {kind: definitions}
+
+  # ---------------------------------------------------------------- Part 3
+  s-77: {kind: enforcement, note: "Investigatory powers (Sch. 5)."}
+  s-78: {kind: amending}
+  s-79: {kind: amending, note: "Enhanced consumer measures (Sch. 7); EA 2002 Part 8 largely replaced by DMCC Act 2024 Part 3."}
+  s-80: {kind: amending}
+  part-3.chap-2: {kind: amending}
+  part-3.chap-3: {kind: obligation, applies_if: [housing], decide: reviewer, note: "Letting agents must publicise fees (incl. on websites and third-party portals)."}
+  s-84: {kind: scope}
+  s-85: {kind: scope}
+  s-86: {kind: definitions}
+  s-87: {kind: enforcement}
+  s-88: {kind: reference}
+  part-3.chap-4: {kind: amending}
+  part-3.chap-5: {kind: obligation, applies_if: [online-platform, consumer-facing], decide: reviewer, note: "Only sellers and operators of secondary ticketing facilities and event organisers."}
+  s-93: {kind: enforcement}
+  s-94: {kind: authorities}
+  s-95: {kind: definitions}
+  s-96: {kind: authorities}
+  s-97: {kind: authorities}
+  s-98: {kind: final}
+  s-99: {kind: final}
+  s-100: {kind: final}
+  s-101: {kind: final}
+
+  # ---------------------------------------------------------------- Schedules
+  sch-1: {kind: amending}
+  sch-2: {kind: reference, note: "Indicative grey list of unfair terms, applied through s. 62; Part 2 lists terms outside the list's scope."}
+  sch-3: {kind: enforcement, note: "CMA/regulators may seek injunctions against unfair terms."}
+  sch-4: {kind: amending}
+  sch-5: {kind: enforcement}
+  sch-6: {kind: amending}
+  sch-7: {kind: amending}
+  sch-8: {kind: amending}
+  sch-9: {kind: enforcement}
+  sch-10: {kind: enforcement}

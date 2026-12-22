@@ -1,0 +1,52 @@
+# Triage of the New York RAISE Act (Responsible AI Safety and Education Act), General Business
+# Law Article 44-B (§§ 1420-1429), current text from the NY Legislative Retrieval System
+# (database current through 2026 chapters 1-416). Each section carries the publisher's note
+# "Effective January 1, 2027". The text as consolidated reflects the 2026 chapter amendment
+# that aligned it with California SB 53 (frontier developer / large frontier developer).
+# Scope: frontier models developed, deployed or operating in whole or in part in New York
+# (§ 1425). "Frontier model" > 10^26 operations; "large frontier developer" > $500M revenue with
+# affiliates (§ 1420): the large-developer duties carry decide: reviewer.
+instrument: us-ny-raise-text
+rules:
+  root: {kind: reference}
+  s-1420: {kind: definitions}
+  s-1420.9:
+    kind: classification
+    applies_if: [frontier, gpai-provider, trains-models]
+    applies_from: 2027-01-01
+    decide: reviewer
+    controls: [GOV-02, GPAI-01]
+    provisions: [us-ny/raise]
+    note: "Is the organisation a frontier developer (trained or initiated training of a foundation model with > 10^26 integer or floating-point operations, fine-tuning included) and, with affiliates, a large frontier developer (> $500M annual gross revenue, subd. 10)?"
+  s-1421.1:
+    kind: obligation
+    applies_if: [frontier]
+    roles: [developer, gpai-provider, provider]
+    applies_from: 2027-01-01
+    decide: reviewer
+    controls: [GPAI-01, MON-01, INC-01, GOV-01]
+    provisions: [us-ny/raise]
+    note: "Large frontier developers: write, implement, comply with and publish a frontier AI framework (thresholds, mitigations, third-party assessment, weight security, incident response, governance, internal use)."
+  s-1421.2: {kind: obligation, applies_if: [frontier], roles: [developer, gpai-provider, provider], applies_from: 2027-01-01, decide: reviewer, controls: [GPAI-01], provisions: [us-ny/raise], note: "Large frontier developers: annual review; publish material modifications with justification within 30 days."}
+  s-1421.3: {kind: obligation, applies_if: [frontier], roles: [developer, gpai-provider, provider], applies_from: 2027-01-01, controls: [GPAI-01, TRN-04], provisions: [us-ny/raise], note: "Transparency report before or with deploying a new or substantially modified frontier model (large frontier developers add catastrophic-risk assessment summaries); a model card can satisfy it."}
+  s-1421.4: {kind: prohibition, applies_if: [frontier], roles: [developer, gpai-provider, provider], applies_from: 2027-01-01, controls: [GPAI-01, SAF-02], provisions: [us-ny/raise], note: "No materially false or misleading statements about catastrophic risk or framework compliance."}
+  s-1421.5: {kind: obligation, applies_if: [frontier], roles: [developer, gpai-provider, provider], applies_from: 2027-01-01, controls: [GPAI-01], provisions: [us-ny/raise], note: "Redactions must be described and justified; keep unredacted information for five years."}
+  s-1422: {kind: authorities, note: "DFS office: incident reporting mechanism, review, annual reports from 1 Jan 2028, federal-equivalence designation."}
+  s-1422.2: {kind: obligation, applies_if: [frontier], roles: [developer, gpai-provider, provider], applies_from: 2027-01-01, decide: reviewer, controls: [GPAI-01, INC-01], provisions: [us-ny/raise], note: "Large frontier developers: quarterly (or agreed schedule) summaries of internal-use catastrophic-risk assessments to the office."}
+  s-1422.3: {kind: obligation, applies_if: [frontier], roles: [developer, gpai-provider, provider], applies_from: 2027-01-01, controls: [INC-01], provisions: [us-ny/raise], note: "Report critical safety incidents to the office within 72 hours; within 24 hours to an appropriate authority if imminent risk of death or serious injury."}
+  s-1422.9: {kind: scope, note: "Optional compliance with incident reporting via a designated federal standard after declaring intent to the office."}
+  s-1423: {kind: definitions}
+  s-1424: {kind: final}
+  s-1425: {kind: scope}
+  s-1426: {kind: scope, note: "Excludes accredited universities' academic AI research and Empire AI."}
+  s-1427: {kind: enforcement, note: "AG civil penalties up to $1M first violation, $3M subsequent (large frontier developers); no private right of action."}
+  s-1428:
+    kind: obligation
+    applies_if: [frontier]
+    roles: [developer, gpai-provider, provider]
+    applies_from: 2027-01-01
+    decide: reviewer
+    controls: [GPAI-01, GOV-01]
+    provisions: [us-ny/raise]
+    note: "Large frontier developers may not develop, deploy or operate a frontier model in New York without a current disclosure statement filed with the DFS office (renewed every two years) and paying the pro rata assessment; $1,000/day penalties."
+  s-1429: {kind: authorities}

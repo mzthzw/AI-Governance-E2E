@@ -1,0 +1,21 @@
+{
+  "url": "https://uscode.house.gov/us/usc/t15/s41/",
+  "fetched_from": "https://uscode.house.gov/download/releasepoints/us/pl/119/149/xml_usc15@119-149.zip",
+  "version": "US Code release point 119-149: current through Public Law 119-149 (November 23, 2026)",
+  "publication": "Online@119-149",
+  "licence": "Public domain (17 U.S.C. 105): a work of the US Government, published by the Office of the Law Revision Counsel of the US House of Representatives. Only titles enacted as positive law are legal evidence of the law; for other titles the Statutes at Large are authoritative.",
+  "citation": "15 U.S.C. 41–58",
+  "format": "USLM XML; editorial and statutory notes, source credits and tables of contents omitted",
+  "id": "us-ftc-act-text",
+  "regime": "us-federal",
+  "title": "Federal Trade Commission Act (15 U.S.C. 41–58)",
+  "retrieved": "2026-12-04T11:03:39+00:00",
+  "sha256": "ed08f6d22da3ea2a6f1150b62879daf56e459da14818ed2a9d208e4fcd77e10c",
+  "counts": {
+    "act": 1,
+    "chapter": 1,
+    "subchapter": 1,
+    "section": 39,
+    "paragraph": 129
+  }
+}

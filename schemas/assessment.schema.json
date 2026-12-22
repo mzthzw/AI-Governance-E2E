@@ -1,0 +1,892 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mzthzw/AI-Governance-E2E/schemas/assessment.schema.json",
+  "title": "AI Governance Assessment",
+  "description": "The reviewer's structured output. scripts/build_review.py merges it with the knowledge base (provisions register, control catalog, registry) to produce the traceability dashboard (HTML) and workbook (XLSX). Write ONLY what was assessed; the builder derives provision applicability and status.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "meta",
+    "profile",
+    "controls"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "system",
+        "review_date",
+        "jurisdictions"
+      ],
+      "properties": {
+        "system": {
+          "type": "string"
+        },
+        "review_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "target": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        },
+        "review_type": {
+          "enum": [
+            "triage",
+            "full"
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "jurisdictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Registry ids or presets. Baseline frameworks are always added."
+        },
+        "summary": {
+          "type": "string"
+        },
+        "disclaimer": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string",
+          "description": "Accountable owner (person or team)."
+        },
+        "scope": {
+          "type": "object",
+          "description": "Which part of the target code base this review covers. Globs relative to meta.target; the scanner, agent briefs and re-checks only look here.",
+          "properties": {
+            "include": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "exclude": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "lifecycle": {
+          "type": "object",
+          "description": "Where the system is in its life and how often it is reviewed again (aigov set --stage --launched --review-every --next-review).",
+          "additionalProperties": false,
+          "properties": {
+            "stage": {
+              "type": "string",
+              "enum": [
+                "pre-production",
+                "pilot",
+                "production",
+                "retired"
+              ]
+            },
+            "launched": {
+              "type": "string",
+              "format": "date",
+              "description": "Date the system went live."
+            },
+            "review_every_days": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Review cycle, counted from the last published snapshot. Default 365."
+            },
+            "next_review": {
+              "type": "string",
+              "format": "date",
+              "description": "Fixed date for the next review; overrides the cycle."
+            }
+          }
+        }
+      }
+    },
+    "profile": {
+      "$ref": "system-profile.schema.json"
+    },
+    "classification": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "jurisdiction",
+          "result"
+        ],
+        "properties": {
+          "jurisdiction": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string",
+            "description": "e.g. 'High-risk (Annex III(5)(b))'"
+          },
+          "level": {
+            "enum": [
+              "prohibited",
+              "high",
+              "limited",
+              "minimal",
+              "not-in-scope",
+              "uncertain"
+            ]
+          },
+          "provisions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "prohibited_screen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail",
+              "uncertain"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "provisions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "description": "Technical inventory: what exists in the system that controls attach to.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^C-[A-Za-z0-9_.-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "model",
+              "tool",
+              "prompt",
+              "datastore",
+              "memory",
+              "api",
+              "ui",
+              "logging",
+              "pipeline",
+              "config",
+              "document",
+              "process",
+              "vendor"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "description": "file:line or URL"
+          },
+          "tier": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3,
+            "description": "Tools: side-effect tier per controls/agent-controls.md"
+          },
+          "description": {
+            "type": "string"
+          },
+          "connects_to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Component ids this component calls or sends data to. Drawn as connections on the system map; inferred from component kinds when absent."
+          }
+        }
+      }
+    },
+    "controls": {
+      "type": "array",
+      "description": "One entry per control assessed (from controls/control-catalog.yaml).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "gap",
+              "partial",
+              "unverified",
+              "met",
+              "not-applicable"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "blocker",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "description": "What was found: implemented measures and what is missing."
+          },
+          "measures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Technical/organisational measures actually in place."
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "severity",
+          "controls"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^F-[0-9]{3}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "blocker",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "status": {
+            "enum": [
+              "open",
+              "accepted-risk",
+              "fixed"
+            ]
+          },
+          "controls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "provisions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional; defaults to applicable provisions linked to the controls."
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          },
+          "impact": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "effort": {
+            "enum": [
+              "S",
+              "M",
+              "L"
+            ]
+          },
+          "due": {
+            "type": "string",
+            "description": "e.g. 'before launch' or a date"
+          },
+          "resolution": {
+            "type": "array",
+            "description": "Status changes with notes (written by `aigov mark` and the app).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "type": "string"
+                },
+                "by": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "provision_overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rationale"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "applicability": {
+            "enum": [
+              "applicable",
+              "upcoming",
+              "not-applicable",
+              "uncertain"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "gap",
+              "partial",
+              "unverified",
+              "met"
+            ],
+            "description": "Override computed status (e.g. a provision satisfied by an organisational process outside the controls)."
+          }
+        }
+      }
+    },
+    "article_decisions": {
+      "type": "array",
+      "description": "Reviewer decisions on articles of the full legal texts (laws/) that the triage cannot settle from the profile: whether the article binds this system and, optionally, its status. Written with `aigov decide`.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "applies",
+          "rationale"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "<instrument>#<node>, e.g. eu-ai-act-text#art-6, or a pattern with * to decide several at once."
+          },
+          "applies": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "gap",
+              "partial",
+              "unverified",
+              "met"
+            ],
+            "description": "Override the status computed from the mapped controls."
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          },
+          "decided_by": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "affects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "answer": {
+            "type": "string",
+            "description": "The answer, recorded with aigov ask or the app's Questions page"
+          },
+          "answered_by": {
+            "type": "string"
+          },
+          "answered_at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "currency": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "live_check_performed": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "test_runs": {
+      "type": "array",
+      "description": "Red-teaming, evaluation and other test runs, usually produced outside the code base, attached with `aigov attach` or the app.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^T-[0-9]{3}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "red-team",
+              "eval",
+              "bias-audit",
+              "pentest",
+              "accessibility",
+              "other"
+            ]
+          },
+          "tool": {
+            "type": "string"
+          },
+          "run_date": {
+            "type": "string"
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "file",
+                  "path",
+                  "url"
+                ]
+              },
+              "ref": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "original": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "controls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "summary": {
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "pass",
+              "fail",
+              "recorded"
+            ]
+          },
+          "results": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              },
+              "passed": {
+                "type": "integer"
+              },
+              "failed": {
+                "type": "integer"
+              },
+              "categories": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "failed": {
+                      "type": "integer"
+                    },
+                    "controls": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "attached": {
+            "type": "string"
+          },
+          "attached_by": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "answers": {
+      "type": "array",
+      "description": "Answers people gave to AI-Gov's questions (aigov ask, the app's Questions page). A question with an answer here is not asked again.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "by",
+          "at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Question id, e.g. owner, open:Q-1, tag:children, control:GOV-06, article:uk-gdpr-text#art-22"
+          },
+          "question": {
+            "type": "string"
+          },
+          "choice": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "incidents": {
+      "type": "array",
+      "description": "Incidents after launch (aigov incident, the app's Incidents page). Reporting deadlines come from requirements/incident-reporting.yaml and are computed at build time, not stored.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "kinds",
+          "aware",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^I-\\d{3,}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "kinds": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": [
+                "serious-incident",
+                "personal-data-breach",
+                "security-incident",
+                "exploited-vulnerability",
+                "critical-safety-incident",
+                "harmful-output",
+                "malfunction",
+                "other"
+              ]
+            }
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "aware": {
+            "type": "string",
+            "description": "When the organisation became aware (ISO date or date-time). Reporting clocks start here."
+          },
+          "occurred": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "death",
+                "widespread",
+                "critical-infrastructure",
+                "high-risk-to-individuals",
+                "imminent-risk",
+                "over-500-in-a-state"
+              ]
+            }
+          },
+          "controls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "logged": {
+            "type": "string"
+          },
+          "logged_by": {
+            "type": "string"
+          },
+          "closed": {
+            "type": "string"
+          },
+          "reports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "rule",
+                "status"
+              ],
+              "properties": {
+                "rule": {
+                  "type": "string",
+                  "description": "Rule id in requirements/incident-reporting.yaml"
+                },
+                "stage": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "reported",
+                    "not-required"
+                  ]
+                },
+                "on": {
+                  "type": "string"
+                },
+                "ref": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "string"
+                },
+                "by": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "at",
+                "note"
+              ],
+              "properties": {
+                "at": {
+                  "type": "string"
+                },
+                "by": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "code",
+            "config",
+            "doc",
+            "absence",
+            "interview",
+            "test",
+            "url"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "description": "file:line, doc section, URL, or for absence the search performed"
+        },
+        "note": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+# Triage of Directive (EU) 2023/2225 (Consumer Credit Directive II), text of 30 Oct 2023.
+# Binds creditors and credit intermediaries in consumer credit agreements, via national
+# transposition. Member States apply the measures from 20 Nov 2026 (Art. 48(1)); Directive
+# 2008/48/EC continues to govern agreements existing on that date (Art. 47). Several Member
+# States transposed late: check national law. Format: laws/README.md.
+instrument: eu-ccd2-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope}
+  art-2: {kind: scope, note: "Consumer credit agreements incl. BNPL and unsecured credit up to EUR 100 000 (above that for renovation); excludes mortgage credit (para. 2)."}
+  art-3: {kind: definitions}
+  art-4: {kind: authorities}
+  art-5: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02], decide: reviewer, note: "Information under the Directive free of charge."}
+  art-6:
+    kind: prohibition
+    requires: [credit]
+    applies_from: 2026-11-20
+    controls: [FAI-01, DAT-04]
+    decide: reviewer
+    note: "Credit conditions must not discriminate on nationality, residence or any Charter Art. 21 ground (sex, race, ethnic origin, genetic features, disability, age...); differences need objective justification. Test scoring models for disparate impact."
+
+  # ---------------------------------------------------------------- Chapter II
+  chap-ii: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, decide: reviewer}
+  art-7: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02], decide: reviewer, note: "Advertising fair, clear, not misleading; no wording implying easy credit."}
+  art-8: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02], decide: reviewer, note: "Standard information and 'borrowing money costs money' warning in advertising, incl. AI-generated marketing."}
+  art-8.7: {kind: prohibition, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02, GOV-03], decide: reviewer, note: "Banned credit advertising: credit improves finances, databases irrelevant, substitute for savings."}
+  art-8.8: {kind: authorities}
+  art-9: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02], decide: reviewer}
+  art-10: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02, TRN-04], decide: reviewer, note: "Pre-contract information via the SECCI form (Annex I)."}
+  art-11: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02, TRN-04], decide: reviewer}
+  art-12:
+    kind: obligation
+    requires: [credit, consumer-facing]
+    applies_from: 2026-11-20
+    controls: [TRN-04, SAF-03]
+    decide: reviewer
+    note: "Adequate explanations of the proposed credit and its effects; if given by a chatbot, they must be accurate and complete."
+  art-12.2: {kind: authorities}
+  art-13:
+    kind: obligation
+    requires: [credit, consumer-facing]
+    applies_from: 2026-11-20
+    controls: [TRN-05, ADM-01]
+    decide: reviewer
+    note: "Tell consumers clearly when an offer is personalised based on automated processing of personal data."
+
+  # ---------------------------------------------------------------- Chapter III
+  art-14: {kind: prohibition, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02], decide: reviewer, note: "Tying banned, bundling allowed."}
+  art-14.2: {kind: authorities}
+  art-14.3: {kind: authorities}
+  art-14.4: {kind: prohibition, requires: [credit], applies_if: [insurance, special-category-data], applies_from: 2026-11-20, controls: [DAT-05], decide: reviewer, note: "Oncological diagnosis data not used for credit-related insurance after the national period (max 15 years)."}
+  art-14.5: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02], decide: reviewer}
+  art-15: {kind: prohibition, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02], decide: reviewer, note: "No consent inferred from default options or pre-ticked boxes."}
+  art-16:
+    kind: obligation
+    requires: [credit, consumer-facing]
+    applies_from: 2026-11-20
+    controls: [SAF-03, TRN-04]
+    decide: reviewer
+    note: "Advisory services (incl. automated or chatbot advice): disclose, assess needs and situation, recommend suitable products, warn of specific risks."
+  art-16.4: {kind: authorities}
+  art-16.6: {kind: authorities}
+  art-17: {kind: prohibition, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [AGT-02, SAF-02], decide: reviewer, note: "No credit without the consumer's prior request and explicit agreement, incl. agent-initiated credit."}
+
+  # ---------------------------------------------------------------- Chapter IV
+  art-18:
+    kind: obligation
+    requires: [credit, consumer-facing]
+    applies_from: 2026-11-20
+    controls: [DAT-01, DAT-04, LOG-01, MON-01]
+    decide: reviewer
+    note: "Thorough creditworthiness assessment in the consumer's interest, with documented procedures and data (para. 4). An AI scoring system is also high-risk under AI Act Annex III 5(b)."
+  art-18.3:
+    kind: prohibition
+    requires: [credit, consumer-facing]
+    applies_from: 2026-11-20
+    controls: [DAT-01, DAT-05, DAT-02]
+    decide: reviewer
+    note: "Only relevant, accurate, necessary income/expense data; no GDPR Art. 9 special-category data; social networks are not a source."
+  art-18.8:
+    kind: right
+    requires: [credit, consumer-facing]
+    applies_from: 2026-11-20
+    controls: [ADM-01, HOV-01]
+    decide: reviewer
+    note: "If the assessment uses automated processing: right to human intervention, a clear explanation of the logic and risks, to express a view and to a review; inform the consumer of the right."
+  art-18.9: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [ADM-01], decide: reviewer, note: "On rejection: inform without delay; say if automated and how to obtain human assessment and contest."}
+  art-18.11: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [DAT-04], decide: reviewer, note: "Assessment not based exclusively on credit history."}
+  art-19: {kind: authorities, note: "Cross-border access to credit databases."}
+  art-19.5: {kind: prohibition, requires: [credit], applies_from: 2026-11-20, controls: [DAT-05, DAT-01], decide: reviewer, note: "No processing of special-category data or social-network data held in credit databases."}
+  art-19.6: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [ADM-01], decide: reviewer, note: "Rejection based on a database: tell the consumer the result, the database and the data categories."}
+  art-19.7: {kind: obligation, requires: [credit], applies_from: 2026-11-20, controls: [DAT-04], decide: reviewer, note: "Binds credit database providers: accurate, up-to-date data; arrears notice within 30 days."}
+
+  # ---------------------------------------------------------------- Chapters V-IX: contract terms and rights
+  chap-v: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02], decide: reviewer, note: "Credit agreement on a durable medium with the required content."}
+  art-20.2: {kind: authorities}
+  chap-vi: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02], decide: reviewer, note: "Notify modifications and rate changes on a durable medium."}
+  chap-vii: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02], decide: reviewer, note: "Overdrafts and overrunning only."}
+  art-24.5: {kind: authorities}
+  art-25.3: {kind: scope}
+  art-25.6: {kind: authorities}
+  chap-viii: {kind: right, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02], decide: reviewer, note: "Withdrawal (14 days), linked agreements, open-end termination, early repayment."}
+  art-26.4: {kind: authorities}
+  art-26.7: {kind: scope}
+  art-26.8: {kind: authorities}
+  art-26.9: {kind: scope}
+  art-27.3: {kind: scope}
+  art-29.4: {kind: authorities}
+  art-30: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02], decide: reviewer, note: "APR calculation per Annex III."}
+  art-31: {kind: authorities, note: "National rate/cost caps."}
+
+  # ---------------------------------------------------------------- Chapter X
+  art-32:
+    kind: obligation
+    requires: [credit, consumer-facing]
+    applies_from: 2026-11-20
+    controls: [SAF-03, GOV-03]
+    decide: reviewer
+    note: "Act honestly, fairly, transparently and professionally in the consumer's interest; remuneration must not distort this."
+  art-32.5: {kind: authorities}
+  art-33: {kind: obligation, requires: [credit], applies_from: 2026-11-20, controls: [GOV-06], decide: reviewer, note: "Staff knowledge and competence, incl. staff overseeing automated credit tools."}
+  art-33.2: {kind: authorities}
+  art-33.3: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter XI
+  art-34: {kind: authorities}
+  art-35: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-01], decide: reviewer, note: "Reasonable forbearance before enforcement, considering individual circumstances."}
+  art-35.2: {kind: scope}
+  art-35.3: {kind: authorities}
+  art-35.4: {kind: authorities}
+  art-35.5: {kind: authorities}
+  art-36: {kind: authorities}
+  art-36.2: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [MON-01, SAF-01], decide: reviewer, note: "Processes for early detection of consumers in financial difficulty."}
+  art-36.3: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-01], decide: reviewer, note: "Refer consumers in difficulty to debt advisory services."}
+
+  # ---------------------------------------------------------------- Chapters XII-XIV
+  art-37: {kind: obligation, requires: [credit], applies_from: 2026-11-20, controls: [SAF-03], decide: reviewer, note: "Creditors and intermediaries need admission/registration and supervision, unless exempt (paras. 2-3)."}
+  art-37.2: {kind: scope}
+  art-37.3: {kind: authorities}
+  art-38: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02], decide: reviewer, note: "Credit intermediaries: disclose powers, ties and fees."}
+  art-39: {kind: right, requires: [credit, consumer-facing], applies_from: 2026-11-20, decide: reviewer, note: "Defences survive assignment."}
+  art-39.2: {kind: obligation, requires: [credit, consumer-facing], applies_from: 2026-11-20, controls: [SAF-02], decide: reviewer}
+  art-40: {kind: authorities}
+  chap-xiv: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter XV
+  art-42: {kind: authorities}
+  art-43: {kind: enforcement, note: "Rights cannot be waived or circumvented."}
+  art-44: {kind: enforcement}
+  art-45: {kind: authorities}
+  art-46: {kind: authorities}
+  art-47: {kind: final}
+  art-48: {kind: final, note: "Transpose by 20 Nov 2025; apply from 20 Nov 2026."}
+  art-49: {kind: final}
+  art-50: {kind: final}
+
+  # ---------------------------------------------------------------- Annexes
+  annex-i: {kind: reference, note: "SECCI and ECCI forms used under Arts. 10-11."}
+  annex-ii: {kind: reference, note: "European Consumer Credit Information form for Art. 2(6) credit organisations (Art. 11)."}
+  annex-iii: {kind: reference, note: "APR formula (Art. 30)."}
+  annex-iv: {kind: reference, note: "Correlation table."}

@@ -1,0 +1,342 @@
+{
+"source": {
+"url": "https://uscode.house.gov/us/usc/t15/s6501/",
+"fetched_from": "https://uscode.house.gov/download/releasepoints/us/pl/119/149/xml_usc15@119-149.zip",
+"version": "US Code release point 119-149: current through Public Law 119-149 (November 23, 2026)",
+"publication": "Online@119-149",
+"licence": "Public domain (17 U.S.C. 105): a work of the US Government, published by the Office of the Law Revision Counsel of the US House of Representatives. Only titles enacted as positive law are legal evidence of the law; for other titles the Statutes at Large are authoritative.",
+"citation": "15 U.S.C. 6501–6506",
+"format": "USLM XML; editorial and statutory notes, source credits and tables of contents omitted",
+"id": "us-coppa-text",
+"regime": "us-federal",
+"title": "Children's Online Privacy Protection Act (15 U.S.C. 6501–6506)",
+"retrieved": "2026-12-04T11:03:42+00:00",
+"sha256": "ed08f6d22da3ea2a6f1150b62879daf56e459da14818ed2a9d208e4fcd77e10c",
+"counts": {
+"act": 1,
+"chapter": 1,
+"section": 6,
+"paragraph": 31
+}
+},
+"tree": {
+"id": "root",
+"type": "act",
+"num": "",
+"heading": "Children's Online Privacy Protection Act (15 U.S.C. 6501–6506)",
+"text": "",
+"children": [
+{
+"id": "ch-91",
+"type": "chapter",
+"num": "CHAPTER 91",
+"heading": "CHILDREN’S ONLINE PRIVACY PROTECTION",
+"text": "",
+"children": [
+{
+"id": "s-6501",
+"type": "section",
+"num": "§ 6501",
+"heading": "Definitions",
+"text": "In this chapter:",
+"children": [
+{
+"id": "s-6501.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "Child\nThe term “child” means an individual under the age of 13.",
+"children": []
+},
+{
+"id": "s-6501.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "Operator\nThe term “operator”—\n(A) means any person who operates a website located on the Internet or an online service and who collects or maintains personal information from or about the users of or visitors to such website or online service, or on whose behalf such information is collected or maintained, where such website or online service is operated for commercial purposes, including any person offering products or services for sale through that website or online service, involving commerce—\n    (i) among the several States or with 1 or more foreign nations;\n    (ii) in any territory of the United States or in the District of Columbia, or between any such territory and—\n        (I) another such territory; or\n        (II) any State or foreign nation; or\n    (iii) between the District of Columbia and any State, territory, or foreign nation; but\n(B) does not include any nonprofit entity that would otherwise be exempt from coverage under section 45 of this title.",
+"children": []
+},
+{
+"id": "s-6501.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "Commission\nThe term “Commission” means the Federal Trade Commission.",
+"children": []
+},
+{
+"id": "s-6501.4",
+"type": "paragraph",
+"num": "(4)",
+"heading": "",
+"text": "Disclosure\nThe term “disclosure” means, with respect to personal information—\n(A) the release of personal information collected from a child in identifiable form by an operator for any purpose, except where such information is provided to a person other than the operator who provides support for the internal operations of the website and does not disclose or use that information for any other purpose; and\n(B) making personal information collected from a child by a website or online service directed to children or with actual knowledge that such information was collected from a child, publicly available in identifiable form, by any means including by a public posting, through the Internet, or through—\n    (i) a home page of a website;\n    (ii) a pen pal service;\n    (iii) an electronic mail service;\n    (iv) a message board; or\n    (v) a chat room.",
+"children": []
+},
+{
+"id": "s-6501.5",
+"type": "paragraph",
+"num": "(5)",
+"heading": "",
+"text": "Federal agency\nThe term “Federal agency” means an agency, as that term is defined in section 551(1) of title 5.",
+"children": []
+},
+{
+"id": "s-6501.6",
+"type": "paragraph",
+"num": "(6)",
+"heading": "",
+"text": "Internet\nThe term “Internet” means collectively the myriad of computer and telecommunications facilities, including equipment and operating software, which comprise the interconnected world-wide network of networks that employ the Transmission Control Protocol/Internet Protocol, or any predecessor or successor protocols to such protocol, to communicate information of all kinds by wire or radio.",
+"children": []
+},
+{
+"id": "s-6501.7",
+"type": "paragraph",
+"num": "(7)",
+"heading": "",
+"text": "Parent\nThe term “parent” includes a legal guardian.",
+"children": []
+},
+{
+"id": "s-6501.8",
+"type": "paragraph",
+"num": "(8)",
+"heading": "",
+"text": "Personal information\nThe term “personal information” means individually identifiable information about an individual collected online, including—\n(A) a first and last name;\n(B) a home or other physical address including street name and name of a city or town;\n(C) an e-mail address;\n(D) a telephone number;\n(E) a Social Security number;\n(F) any other identifier that the Commission determines permits the physical or online contacting of a specific individual; or\n(G) information concerning the child or the parents of that child that the website collects online from the child and combines with an identifier described in this paragraph.",
+"children": []
+},
+{
+"id": "s-6501.9",
+"type": "paragraph",
+"num": "(9)",
+"heading": "",
+"text": "Verifiable parental consent\nThe term “verifiable parental consent” means any reasonable effort (taking into consideration available technology), including a request for authorization for future collection, use, and disclosure described in the notice, to ensure that a parent of a child receives notice of the operator’s personal information collection, use, and disclosure practices, and authorizes the collection, use, and disclosure, as applicable, of personal information and the subsequent use of that information before that information is collected from that child.",
+"children": []
+},
+{
+"id": "s-6501.10",
+"type": "paragraph",
+"num": "(10)",
+"heading": "",
+"text": "Website or online service directed to children\n(A) In general\n    The term “website or online service directed to children” means—\n    (i) a commercial website or online service that is targeted to children; or\n    (ii) that portion of a commercial website or online service that is targeted to children.\n(B) Limitation\n    A commercial website or online service, or a portion of a commercial website or online service, shall not be deemed directed to children solely for referring or linking to a commercial website or online service directed to children by using information location tools, including a directory, index, reference, pointer, or hypertext link.",
+"children": []
+},
+{
+"id": "s-6501.11",
+"type": "paragraph",
+"num": "(11)",
+"heading": "",
+"text": "Person\nThe term “person” means any individual, partnership, corporation, trust, estate, cooperative, association, or other entity.",
+"children": []
+},
+{
+"id": "s-6501.12",
+"type": "paragraph",
+"num": "(12)",
+"heading": "",
+"text": "Online contact information\nThe term “online contact information” means an e-mail address or another substantially similar identifier that permits direct contact with a person online.",
+"children": []
+}
+]
+},
+{
+"id": "s-6502",
+"type": "section",
+"num": "§ 6502",
+"heading": "Regulation of unfair and deceptive acts and practices in connection with collection and use of personal information from and about children on the Internet",
+"text": "",
+"children": [
+{
+"id": "s-6502.a",
+"type": "paragraph",
+"num": "(a)",
+"heading": "",
+"text": "Acts prohibited\n(1) In general\n    It is unlawful for an operator of a website or online service directed to children, or any operator that has actual knowledge that it is collecting personal information from a child, to collect personal information from a child in a manner that violates the regulations prescribed under subsection (b).\n(2) Disclosure to parent protected\n    Notwithstanding paragraph (1), neither an operator of such a website or online service nor the operator’s agent shall be held to be liable under any Federal or State law for any disclosure made in good faith and following reasonable procedures in responding to a request for disclosure of personal information under subsection (b)(1)(B)(iii) to the parent of a child.",
+"children": []
+},
+{
+"id": "s-6502.b",
+"type": "paragraph",
+"num": "(b)",
+"heading": "",
+"text": "Regulations\n(1) In general\n    Not later than 1 year after October 21, 1998, the Commission shall promulgate under section 553 of title 5 regulations that—\n    (A) require the operator of any website or online service directed to children that collects personal information from children or the operator of a website or online service that has actual knowledge that it is collecting personal information from a child—\n        (i) to provide notice on the website of what information is collected from children by the operator, how the operator uses such information, and the operator’s disclosure practices for such information; and\n        (ii) to obtain verifiable parental consent for the collection, use, or disclosure of personal information from children;\n    (B) require the operator to provide, upon request of a parent under this subparagraph whose child has provided personal information to that website or online service, upon proper identification of that parent, to such parent—\n        (i) a description of the specific types of personal information collected from the child by that operator;\n        (ii) the opportunity at any time to refuse to permit the operator’s further use or maintenance in retrievable form, or future online collection, of personal information from that child; and\n        (iii) notwithstanding any other provision of law, a means that is reasonable under the circumstances for the parent to obtain any personal information collected from that child;\n    (C) prohibit conditioning a child’s participation in a game, the offering of a prize, or another activity on the child disclosing more personal information than is reasonably necessary to participate in such activity; and\n    (D) require the operator of such a website or online service to establish and maintain reasonable procedures to protect the confidentiality, security, and integrity of personal information collected from children.\n(2) When consent not required\n    The regulations shall provide that verifiable parental consent under paragraph (1)(A)(ii) is not required in the case of—\n    (A) online contact information collected from a child that is used only to respond directly on a one-time basis to a specific request from the child and is not used to recontact the child and is not maintained in retrievable form by the operator;\n    (B) a request for the name or online contact information of a parent or child that is used for the sole purpose of obtaining parental consent or providing notice under this section and where such information is not maintained in retrievable form by the operator if parental consent is not obtained after a reasonable time;\n    (C) online contact information collected from a child that is used only to respond more than once directly to a specific request from the child and is not used to recontact the child beyond the scope of that request—\n        (i) if, before any additional response after the initial response to the child, the operator uses reasonable efforts to provide a parent notice of the online contact information collected from the child, the purposes for which it is to be used, and an opportunity for the parent to request that the operator make no further use of the information and that it not be maintained in retrievable form; or\n        (ii) without notice to the parent in such circumstances as the Commission may determine are appropriate, taking into consideration the benefits to the child of access to information and services, and risks to the security and privacy of the child, in regulations promulgated under this subsection;\n    (D) the name of the child and online contact information (to the extent reasonably necessary to protect the safety of a child participant on the site)—\n        (i) used only for the purpose of protecting such safety;\n        (ii) not used to recontact the child or for any other purpose; and\n        (iii) not disclosed on the site,\n        if the operator uses reasonable efforts to provide a parent notice of the name and online contact information collected from the child, the purposes for which it is to be used, and an opportunity for the parent to request that the operator make no further use of the information and that it not be maintained in retrievable form; or\n    (E) the collection, use, or dissemination of such information by the operator of such a website or online service necessary—\n        (i) to protect the security or integrity of its website;\n        (ii) to take precautions against liability;\n        (iii) to respond to judicial process; or\n        (iv) to the extent permitted under other provisions of law, to provide information to law enforcement agencies or for an investigation on a matter related to public safety.\n(3) Termination of service\n    The regulations shall permit the operator of a website or an online service to terminate service provided to a child whose parent has refused, under the regulations prescribed under paragraph (1)(B)(ii), to permit the operator’s further use or maintenance in retrievable form, or future online collection, of personal information from that child.",
+"children": []
+},
+{
+"id": "s-6502.c",
+"type": "paragraph",
+"num": "(c)",
+"heading": "",
+"text": "Enforcement\nSubject to sections 6503 and 6505 of this title, a violation of a regulation prescribed under subsection (a) shall be treated as a violation of a rule defining an unfair or deceptive act or practice prescribed under section 57a(a)(1)(B) of this title.",
+"children": []
+},
+{
+"id": "s-6502.d",
+"type": "paragraph",
+"num": "(d)",
+"heading": "",
+"text": "Inconsistent State law\nNo State or local government may impose any liability for commercial activities or actions by operators in interstate or foreign commerce in connection with an activity or action described in this chapter that is inconsistent with the treatment of those activities or actions under this section.",
+"children": []
+}
+]
+},
+{
+"id": "s-6503",
+"type": "section",
+"num": "§ 6503",
+"heading": "Safe harbors",
+"text": "",
+"children": [
+{
+"id": "s-6503.a",
+"type": "paragraph",
+"num": "(a)",
+"heading": "",
+"text": "Guidelines\nAn operator may satisfy the requirements of regulations issued under section 6502(b) of this title by following a set of self-regulatory guidelines, issued by representatives of the marketing or online industries, or by other persons, approved under subsection (b).",
+"children": []
+},
+{
+"id": "s-6503.b",
+"type": "paragraph",
+"num": "(b)",
+"heading": "",
+"text": "Incentives\n(1) Self-regulatory incentives\n    In prescribing regulations under section 6502 of this title, the Commission shall provide incentives for self-regulation by operators to implement the protections afforded children under the regulatory requirements described in subsection (b) of that section.\n(2) Deemed compliance\n    Such incentives shall include provisions for ensuring that a person will be deemed to be in compliance with the requirements of the regulations under section 6502 of this title if that person complies with guidelines that, after notice and comment, are approved by the Commission upon making a determination that the guidelines meet the requirements of the regulations issued under section 6502 of this title.\n(3) Expedited response to requests\n    The Commission shall act upon requests for safe harbor treatment within 180 days of the filing of the request, and shall set forth in writing its conclusions with regard to such requests.",
+"children": []
+},
+{
+"id": "s-6503.c",
+"type": "paragraph",
+"num": "(c)",
+"heading": "",
+"text": "Appeals\nFinal action by the Commission on a request for approval of guidelines, or the failure to act within 180 days on a request for approval of guidelines, submitted under subsection (b) may be appealed to a district court of the United States of appropriate jurisdiction as provided for in section 706 of title 5.",
+"children": []
+}
+]
+},
+{
+"id": "s-6504",
+"type": "section",
+"num": "§ 6504",
+"heading": "Actions by States",
+"text": "",
+"children": [
+{
+"id": "s-6504.a",
+"type": "paragraph",
+"num": "(a)",
+"heading": "",
+"text": "In general\n(1) Civil actions\n    In any case in which the attorney general of a State has reason to believe that an interest of the residents of that State has been or is threatened or adversely affected by the engagement of any person in a practice that violates any regulation of the Commission prescribed under section 6502(b) of this title, the State, as parens patriae, may bring a civil action on behalf of the residents of the State in a district court of the United States of appropriate jurisdiction to—\n    (A) enjoin that practice;\n    (B) enforce compliance with the regulation;\n    (C) obtain damage, restitution, or other compensation on behalf of residents of the State; or\n    (D) obtain such other relief as the court may consider to be appropriate.\n(2) Notice\n    (A) In general\n        Before filing an action under paragraph (1), the attorney general of the State involved shall provide to the Commission—\n        (i) written notice of that action; and\n        (ii) a copy of the complaint for that action.\n    (B) Exemption\n        (i) In general\n            Subparagraph (A) shall not apply with respect to the filing of an action by an attorney general of a State under this subsection, if the attorney general determines that it is not feasible to provide the notice described in that subparagraph before the filing of the action.\n        (ii) Notification\n            In an action described in clause (i), the attorney general of a State shall provide notice and a copy of the complaint to the Commission at the same time as the attorney general files the action.",
+"children": []
+},
+{
+"id": "s-6504.b",
+"type": "paragraph",
+"num": "(b)",
+"heading": "",
+"text": "Intervention\n(1) In general\n    On receiving notice under subsection (a)(2), the Commission shall have the right to intervene in the action that is the subject of the notice.\n(2) Effect of intervention\n    If the Commission intervenes in an action under subsection (a), it shall have the right—\n    (A) to be heard with respect to any matter that arises in that action; and\n    (B) to file a petition for appeal.\n(3) Amicus curiae\n    Upon application to the court, a person whose self-regulatory guidelines have been approved by the Commission and are relied upon as a defense by any defendant to a proceeding under this section may file amicus curiae in that proceeding.",
+"children": []
+},
+{
+"id": "s-6504.c",
+"type": "paragraph",
+"num": "(c)",
+"heading": "",
+"text": "Construction\nFor purposes of bringing any civil action under subsection (a), nothing in this chapter shall be construed to prevent an attorney general of a State from exercising the powers conferred on the attorney general by the laws of that State to—\n(1) conduct investigations;\n(2) administer oaths or affirmations; or\n(3) compel the attendance of witnesses or the production of documentary and other evidence.",
+"children": []
+},
+{
+"id": "s-6504.d",
+"type": "paragraph",
+"num": "(d)",
+"heading": "",
+"text": "Actions by Commission\nIn any case in which an action is instituted by or on behalf of the Commission for violation of any regulation prescribed under section 6502 of this title, no State may, during the pendency of that action, institute an action under subsection (a) against any defendant named in the complaint in that action for violation of that regulation.",
+"children": []
+},
+{
+"id": "s-6504.e",
+"type": "paragraph",
+"num": "(e)",
+"heading": "",
+"text": "Venue; service of process\n(1) Venue\n    Any action brought under subsection (a) may be brought in the district court of the United States that meets applicable requirements relating to venue under section 1391 of title 28.\n(2) Service of process\n    In an action brought under subsection (a), process may be served in any district in which the defendant—\n    (A) is an inhabitant; or\n    (B) may be found.",
+"children": []
+}
+]
+},
+{
+"id": "s-6505",
+"type": "section",
+"num": "§ 6505",
+"heading": "Administration and applicability",
+"text": "",
+"children": [
+{
+"id": "s-6505.a",
+"type": "paragraph",
+"num": "(a)",
+"heading": "",
+"text": "In general\nExcept as otherwise provided, this chapter shall be enforced by the Commission under the Federal Trade Commission Act (15 U.S.C. 41 et seq.).",
+"children": []
+},
+{
+"id": "s-6505.b",
+"type": "paragraph",
+"num": "(b)",
+"heading": "",
+"text": "Provisions\nCompliance with the requirements imposed under this chapter shall be enforced under—\n(1) section 8 of the Federal Deposit Insurance Act (12 U.S.C. 1818), in the case of—\n    (A) national banks, and Federal branches and Federal agencies of foreign banks, by the Office of the Comptroller of the Currency;\n    (B) member banks of the Federal Reserve System (other than national banks), branches and agencies of foreign banks (other than Federal branches, Federal agencies, and insured State branches of foreign banks), commercial lending companies owned or controlled by foreign banks, and organizations operating under section 25 or 25(a)  of the Federal Reserve Act (12 U.S.C. 601 et seq. and 611 et. seq.), by the Board; and\n    (C) banks insured by the Federal Deposit Insurance Corporation (other than members of the Federal Reserve System) and insured State branches of foreign banks, by the Board of Directors of the Federal Deposit Insurance Corporation;\n(2) section 8 of the Federal Deposit Insurance Act (12 U.S.C. 1818), by the Director of the Office of Thrift Supervision, in the case of a savings association the deposits of which are insured by the Federal Deposit Insurance Corporation;\n(3) the Federal Credit Union Act (12 U.S.C. 1751 et seq.) by the National Credit Union Administration Board with respect to any Federal credit union;\n(4) part A of subtitle VII of title 49 by the Secretary of Transportation with respect to any air carrier or foreign air carrier subject to that part;\n(5) the Packers and Stockyards Act, 1921 (7 U.S.C. 181 et. seq.) (except as provided in section 406 of that Act (7 U.S.C. 226, 227)), by the Secretary of Agriculture with respect to any activities subject to that Act; and\n(6) the Farm Credit Act of 1971 (12 U.S.C. 2001 et seq.) by the Farm Credit Administration with respect to any Federal land bank, Federal land bank association, Federal intermediate credit bank, or production credit association.",
+"children": []
+},
+{
+"id": "s-6505.c",
+"type": "paragraph",
+"num": "(c)",
+"heading": "",
+"text": "Exercise of certain powers\nFor the purpose of the exercise by any agency referred to in subsection (a)  of its powers under any Act referred to in that subsection, a violation of any requirement imposed under this chapter shall be deemed to be a violation of a requirement imposed under that Act. In addition to its powers under any provision of law specifically referred to in subsection (a), each of the agencies referred to in that subsection may exercise, for the purpose of enforcing compliance with any requirement imposed under this chapter, any other authority conferred on it by law.",
+"children": []
+},
+{
+"id": "s-6505.d",
+"type": "paragraph",
+"num": "(d)",
+"heading": "",
+"text": "Actions by Commission\nThe Commission shall prevent any person from violating a rule of the Commission under section 6502 of this title in the same manner, by the same means, and with the same jurisdiction, powers, and duties as though all applicable terms and provisions of the Federal Trade Commission Act (15 U.S.C. 41 et seq.) were incorporated into and made a part of this chapter. Any entity that violates such rule shall be subject to the penalties and entitled to the privileges and immunities provided in the Federal Trade Commission Act in the same manner, by the same means, and with the same jurisdiction, power, and duties as though all applicable terms and provisions of the Federal Trade Commission Act were incorporated into and made a part of this chapter.",
+"children": []
+},
+{
+"id": "s-6505.e",
+"type": "paragraph",
+"num": "(e)",
+"heading": "",
+"text": "Effect on other laws\nNothing contained in this chapter shall be construed to limit the authority of the Commission under any other provisions of law.",
+"children": []
+}
+]
+},
+{
+"id": "s-6506",
+"type": "section",
+"num": "§ 6506",
+"heading": "Review",
+"text": "Not later than 5 years after the effective date of the regulations initially issued under section 6502 of this title, the Commission shall—",
+"children": [
+{
+"id": "s-6506.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "review the implementation of this chapter, including the effect of the implementation of this chapter on practices relating to the collection and disclosure of information relating to children, children’s ability to obtain access to information of their choice online, and on the availability of websites directed to children; and",
+"children": []
+},
+{
+"id": "s-6506.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "prepare and submit to Congress a report on the results of the review under paragraph (1).",
+"children": []
+}
+]
+}
+]
+}
+]
+}
+}

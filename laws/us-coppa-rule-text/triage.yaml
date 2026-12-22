@@ -1,0 +1,57 @@
+# Triage of the COPPA Rule, 16 CFR part 312 (eCFR as of 18 Nov 2026), as amended by the FTC's
+# final rule of 22 Apr 2025 (90 FR 16918; effective 23 Jun 2025, compliance by 22 Apr 2026 for
+# most new requirements). Those dates come from the Federal Register notice, not from the CFR
+# text; the compliance date has passed, so no applies_from is set. Format: laws/README.md.
+# Binds operators of child-directed services and operators with actual knowledge that they
+# collect personal information from a child under 13 ('children' tag). Key AI points: separate
+# verifiable parental consent for disclosures to third parties (312.5(a)(2)), which the FTC
+# said covers disclosing children's data to train or develop AI; written security programme
+# (312.8(b)); written retention policy and no indefinite retention (312.10).
+instrument: us-coppa-rule-text
+rules:
+  root: {kind: reference}
+
+  sec-312.1: {kind: scope}
+  sec-312.2: {kind: definitions, note: "'Child', 'collects', 'directed to children' (incl. mixed audience), 'operator', 'personal information' (incl. biometric identifiers, voice, persistent identifiers), 'support for the internal operations'."}
+  sec-312.3:
+    kind: prohibition
+    requires: [children]
+    controls: [DAT-05, DAT-01, TRN-05]
+    provisions: [us-federal/coppa]
+    note: "General requirements: notice, verifiable parental consent, parental review, no conditioning, reasonable security."
+  sec-312.4:
+    kind: obligation
+    requires: [children]
+    controls: [TRN-05, DAT-05]
+    provisions: [us-federal/coppa]
+    note: "Online notice and direct notice to parents, incl. the third parties (and their categories) that receive children's data and the purposes, e.g. AI training."
+  sec-312.5:
+    kind: obligation
+    requires: [children]
+    controls: [DAT-05, DAT-01]
+    provisions: [us-federal/coppa]
+    note: "Verifiable parental consent before collection, use or disclosure; separate consent for disclosure to third parties unless integral to the service (a)(2); limited exceptions (c)."
+  sec-312.6:
+    kind: right
+    requires: [children]
+    controls: [ADM-02]
+    note: "Parents' right to review, delete and refuse further use of the child's data, across chat logs, memory and training stores."
+  sec-312.7:
+    kind: prohibition
+    requires: [children]
+    controls: [DAT-02]
+    note: "No conditioning participation on more personal information than reasonably necessary."
+  sec-312.8:
+    kind: obligation
+    requires: [children]
+    controls: [DAT-05, GOV-05]
+    note: "Reasonable security; written information security programme with annual risk assessments; ensure third parties receiving the data protect it."
+  sec-312.9: {kind: enforcement}
+  sec-312.10:
+    kind: obligation
+    requires: [children]
+    controls: [DAT-03]
+    note: "Retain children's data only as long as reasonably necessary for the specific purpose; written retention policy; no indefinite retention."
+  sec-312.11: {kind: reference, note: "Safe harbor programmes: obligations of the programmes, and deemed compliance for participating operators."}
+  sec-312.12: {kind: authorities, note: "Commission approval of new consent methods and support-for-internal-operations activities."}
+  sec-312.13: {kind: final}

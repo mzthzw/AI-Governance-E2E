@@ -1,0 +1,340 @@
+# Unified control catalog: the crosswalk that lets one review cover many jurisdictions.
+#
+# Each control is a concrete, testable expectation. `applies_if` uses the system-profile
+# tags defined in schemas/system-profile.schema.json (any tag matching = applies; "always" = all systems).
+# Links to legal provisions live in requirements/provisions.yaml (each provision lists the
+# controls that implement it); that register is the single source of truth for the crosswalk.
+# A finding should cite the control id AND the specific provisions for the jurisdictions in
+# scope. A control is only legally REQUIRED where a linked provision is in scope, its
+# applicability conditions are met, and it applies by the relevant date; otherwise it is good practice.
+#
+# severity_if_missing: default severity when the control is applicable but absent.
+#   blocker  = likely unlawful or prohibited; do not ship
+#   high     = legal obligation clearly unmet; fix before production
+#   medium   = obligation likely unmet or evidence insufficient; fix soon
+#   low      = good practice gap
+
+version: 1
+controls:
+
+  # ---------- Governance and accountability ----------
+  - id: GOV-01
+    title: AI system inventory entry with named accountable owner
+    category: governance
+    applies_if: [always]
+    requirement: The system is recorded in an AI inventory with an accountable owner, intended purpose, model(s) used, data categories, jurisdictions served, and risk classification.
+    evidence: [AI inventory/register file, CODEOWNERS or README naming owner, model/system card]
+    severity_if_missing: medium
+
+  - id: GOV-02
+    title: Documented risk classification per jurisdiction
+    category: governance
+    applies_if: [always]
+    requirement: The system's risk tier is documented for each in-scope regime (e.g. EU prohibited/high-risk/limited/minimal; Korea high-impact; Colorado/CCPA consequential decision), with reasoning, including any reliance on exemptions such as EU AI Act Art. 6(3).
+    evidence: [classification record, this repo's review report]
+    severity_if_missing: high
+
+  - id: GOV-03
+    title: Prohibited-practice screen passed
+    category: governance
+    applies_if: [always]
+    requirement: The system's purpose, objectives, system prompts and reward or optimisation targets have been screened against prohibited practices (EU Art. 5, Texas TRAIGA prohibited intents, China prohibited content, Brazil excessive-risk list if enacted) and none apply.
+    evidence: [screening record, system prompt review, objective/reward definitions]
+    severity_if_missing: blocker
+
+  - id: GOV-04
+    title: Impact assessment completed (fundamental rights / algorithmic / data protection)
+    category: governance
+    applies_if: [personal-data, consequential-decisions, public-sector, employment, credit, insurance, education, healthcare, housing, biometrics]
+    requirement: A documented impact assessment covers affected groups, potential harms, mitigations and residual risk. Combine DPIA, EU FRIA, CCPA risk assessment, Quebec PIA and Canada AIA where applicable (see templates/impact-assessment.md).
+    evidence: [DPIA, FRIA, AIA documents]
+    severity_if_missing: high
+
+  - id: GOV-05
+    title: Third-party model and AI vendor due diligence
+    category: governance
+    applies_if: [uses-llm]
+    requirement: Each external model/API/agent platform has been assessed (terms of use, data use for training, retention, region, security certifications, model documentation incl. EU Annex XII information), with a DPA/BAA where personal data flows.
+    evidence: [vendor assessment, DPA, model cards, provider usage policies]
+    severity_if_missing: medium
+
+  - id: GOV-06
+    title: AI literacy and operator training
+    category: governance
+    applies_if: [always]
+    requirement: Staff who operate, oversee or rely on the system have training proportionate to their role, covering limitations, automation bias and escalation.
+    evidence: [training material, onboarding docs, runbooks]
+    severity_if_missing: low
+
+  # ---------- Transparency ----------
+  - id: TRN-01
+    title: Disclosure that users are interacting with AI
+    category: transparency
+    applies_if: [chatbot, voice, consumer-facing, outbound-communications, companion]
+    requirement: People are clearly told they are interacting with an AI system at or before first interaction (unless obvious), including recipients of agent-sent messages, emails or calls. Companion bots repeat this periodically where required.
+    evidence: [UI copy, greeting messages, email footers, voice disclaimers, periodic reminders]
+    severity_if_missing: high
+
+  - id: TRN-02
+    title: Machine-readable marking of AI-generated content
+    category: transparency
+    applies_if: [generates-media, generates-text-public]
+    requirement: AI-generated images, audio, video (and text where required) carry machine-readable provenance (e.g. C2PA manifests, watermarks, metadata). Detection tooling offered where required.
+    evidence: [C2PA/watermark library usage, metadata writers, detection endpoint]
+    severity_if_missing: high
+
+  - id: TRN-03
+    title: Visible labelling of deepfakes and public-interest AI text
+    category: transparency
+    applies_if: [generates-media, generates-text-public]
+    requirement: Realistic synthetic depictions of people, places or events, and AI-generated text published to inform the public, are visibly labelled unless an exemption applies (e.g. human editorial review).
+    evidence: [visible labels, UI badges, publishing workflow]
+    severity_if_missing: high
+
+  - id: TRN-04
+    title: Instructions for use and limitations documented
+    category: transparency
+    applies_if: [always]
+    requirement: Users and deployers receive documentation of intended purpose, capabilities, known limitations, accuracy levels, and the oversight they are expected to perform.
+    evidence: [user docs, model/system card, in-product help]
+    severity_if_missing: medium
+
+  - id: TRN-05
+    title: Privacy notice covers AI processing
+    category: transparency
+    applies_if: [personal-data]
+    requirement: The privacy notice explains AI processing purposes, model vendors/recipients, retention, training use of user data, automated decision logic and rights.
+    evidence: [privacy policy, notice at collection]
+    severity_if_missing: medium
+
+  - id: TRN-06
+    title: Training data transparency
+    category: transparency
+    applies_if: [trains-models, gpai-provider]
+    requirement: A summary of training data sources is maintained and published where required.
+    evidence: [dataset cards, published training data summary]
+    severity_if_missing: high
+
+  # ---------- Automated decisions and individual rights ----------
+  - id: ADM-01
+    title: Notice, explanation, contest and human review for consequential decisions
+    category: individual-rights
+    applies_if: [consequential-decisions, employment, credit, insurance, education, healthcare, housing, public-sector]
+    requirement: Where the system makes or materially contributes to decisions with legal or similarly significant effects, affected people are told, can get a meaningful explanation (principal factors), can contest, and can obtain human review. Adverse-action reasons are specific and accurate.
+    evidence: [decision notices, explanation generation, appeal workflow, human review queue, adverse action templates]
+    severity_if_missing: high
+
+  - id: ADM-02
+    title: Data subject rights operable across AI data stores
+    category: individual-rights
+    applies_if: [personal-data]
+    requirement: Access, correction, deletion and objection requests can be fulfilled across prompts/logs, agent memory, vector stores, fine-tuning datasets and analytics, with documented limits for model weights.
+    evidence: [DSR tooling, deletion jobs touching vector DB and memory, user-ID keyed storage]
+    severity_if_missing: medium
+
+  - id: ADM-03
+    title: Opt-out of profiling / personalised recommendations where required
+    category: individual-rights
+    applies_if: [personalisation, consequential-decisions, pricing]
+    requirement: Users can opt out of profiling-based significant decisions or personalised recommendations where law requires; algorithmic personalised pricing is disclosed.
+    evidence: [settings toggles, opt-out endpoints, pricing disclosures]
+    severity_if_missing: medium
+
+  # ---------- Data governance and privacy ----------
+  - id: DAT-01
+    title: Lawful basis and purpose limitation for each AI data use
+    category: data
+    applies_if: [personal-data]
+    requirement: Each purpose (inference, training/fine-tuning, evaluation, analytics) has a documented lawful basis/consent; user content is not used for training without basis and notice.
+    evidence: [ROPA, consent flows, training data opt-out flags]
+    severity_if_missing: high
+
+  - id: DAT-02
+    title: Data minimisation and PII redaction before model calls and logging
+    category: data
+    applies_if: [personal-data]
+    requirement: Only data necessary for the task is sent to models and tools; PII/secrets are redacted or tokenised where feasible; logs and traces avoid storing raw sensitive content or are access-controlled.
+    evidence: [redaction middleware e.g. Presidio, log scrubbing, field allow-lists]
+    severity_if_missing: medium
+
+  - id: DAT-03
+    title: Retention limits on prompts, logs, memory and vector stores
+    category: data
+    applies_if: [personal-data, memory, rag]
+    requirement: Retention periods are defined and enforced (TTL/deletion jobs) for each store, balanced against legal log-retention duties (e.g. EU AI Act high-risk logs at least 6 months).
+    evidence: [TTL config, deletion cron jobs, retention policy]
+    severity_if_missing: medium
+
+  - id: DAT-04
+    title: Training/evaluation data governance and representativeness
+    category: data
+    applies_if: [trains-models, consequential-decisions]
+    requirement: Datasets have documented provenance, licensing/consent, quality checks and representativeness analysis relative to the population affected; copyright opt-outs are respected.
+    evidence: [datasheets, data lineage, licence records, robots/TDM opt-out handling in scrapers]
+    severity_if_missing: high
+
+  - id: DAT-05
+    title: Special category, biometric and children's data safeguards
+    category: data
+    applies_if: [special-category-data, biometrics, children]
+    requirement: Explicit consent or another valid condition for sensitive data; biometric written consent and retention policy; verifiable parental consent and age-appropriate design for children.
+    evidence: [consent records, age assurance, biometric policy]
+    severity_if_missing: high
+
+  - id: DAT-06
+    title: Cross-border transfer mechanism for model APIs and hosting
+    category: data
+    applies_if: [personal-data]
+    requirement: Transfers of personal data to model providers/hosting in other countries have a valid mechanism (adequacy/DPF, SCCs + TIA, China standard contract/assessment, etc.) and data residency options are considered.
+    evidence: [DPA with SCCs, DPF certification check, region config of API endpoints]
+    severity_if_missing: medium
+
+  # ---------- Fairness ----------
+  - id: FAI-01
+    title: Bias and disparate impact testing
+    category: fairness
+    applies_if: [consequential-decisions, employment, credit, insurance, housing, education, healthcare, biometrics]
+    requirement: Outcomes are tested for disparate impact across protected characteristics (and intersections) before launch and periodically; results and mitigations are documented. Independent audit where required (NYC LL144).
+    evidence: [fairness eval scripts e.g. fairlearn, bias audit reports, published audit summary]
+    severity_if_missing: high
+
+  - id: FAI-02
+    title: Employment-specific notices and consents
+    category: fairness
+    applies_if: [employment]
+    requirement: Candidates/employees are notified of AI use in hiring and management decisions with required lead times; video-interview AI consent; job-posting disclosures; worker representative information.
+    evidence: [candidate notices, ATS configuration, job posting templates]
+    severity_if_missing: high
+
+  # ---------- Human oversight ----------
+  - id: HOV-01
+    title: Meaningful human oversight with override and stop
+    category: human-oversight
+    applies_if: [consequential-decisions, agentic, high-risk]
+    requirement: Humans with competence and authority can monitor, interpret, override or reverse outputs, and halt the system. Oversight is designed to counter automation bias (not rubber-stamping).
+    evidence: [review queues, override UI, stop/disable switch, reviewer guidance, metrics on override rates]
+    severity_if_missing: high
+
+  # ---------- Agent-specific ----------
+  - id: AGT-01
+    title: Least-privilege tools and scoped credentials
+    category: agent
+    applies_if: [agentic, tools]
+    requirement: Each tool exposes the minimum capability; agents use dedicated, scoped, short-lived credentials (not a human's full credentials or shared admin keys); tool arguments are validated against allow-lists/schemas.
+    evidence: [tool definitions, OAuth scopes, IAM policies, argument validators]
+    severity_if_missing: high
+
+  - id: AGT-02
+    title: Human approval gates for consequential or irreversible actions
+    category: agent
+    applies_if: [agentic, tools]
+    requirement: Actions that are irreversible, financial, external-facing (sending messages, publishing), destructive, or that affect people's rights require explicit human confirmation, with an honest action summary shown at approval time. Approval tiers are risk-based to avoid approval fatigue.
+    evidence: [confirmation steps, approval middleware, risk-tiered action policy]
+    severity_if_missing: high
+
+  - id: AGT-03
+    title: Sandboxed code execution and egress control
+    category: agent
+    applies_if: [code-execution]
+    requirement: Model-generated code/commands run only in an isolated sandbox without host secrets, with restricted filesystem and network egress, resource limits, and review for high-risk commands.
+    evidence: [container/gVisor/WASM sandbox config, egress allow-list, absence of exec/eval on raw model output]
+    severity_if_missing: blocker
+
+  - id: AGT-04
+    title: Prompt injection and untrusted-content defences
+    category: agent
+    applies_if: [uses-llm]
+    requirement: External content (web, email, files, tool outputs, RAG) is treated as untrusted data; instructions in it are not followed; actions triggered after reading untrusted content are constrained or confirmed; injection detection/classifiers and output validation are used.
+    evidence: [content delimiting, prompt shields/classifiers, tool-call policy after untrusted reads, red-team tests]
+    severity_if_missing: high
+
+  - id: AGT-05
+    title: Memory and RAG integrity and isolation
+    category: agent
+    applies_if: [memory, rag]
+    requirement: Memory/RAG writes are validated and attributed; per-user/tenant isolation and access control on retrieval; ability to inspect and purge memory.
+    evidence: [namespace/tenant filters in vector queries, memory write validation, purge tooling]
+    severity_if_missing: medium
+
+  - id: AGT-06
+    title: Resource bounds and kill switch
+    category: agent
+    applies_if: [agentic]
+    requirement: Max iterations/steps, token and cost budgets, timeouts, rate limits and circuit breakers are enforced; operators can immediately disable an agent or a tool.
+    evidence: [max_iterations, budget config, feature flags, disable endpoint]
+    severity_if_missing: medium
+
+  - id: AGT-07
+    title: Multi-agent trust boundaries
+    category: agent
+    applies_if: [multi-agent]
+    requirement: Inter-agent messages are authenticated and schema-validated; downstream agents do not inherit upstream privileges by default; failures are contained.
+    evidence: [signed messages, schemas, per-agent identities]
+    severity_if_missing: medium
+
+  - id: AGT-08
+    title: Agent component supply chain (models, MCP servers, plugins) pinned and vetted
+    category: agent
+    applies_if: [uses-llm]
+    requirement: Model versions, packages, MCP servers and plugins are pinned, from trusted sources, reviewed before adoption; unsafe serialisation (pickle) avoided; AI-BOM maintained.
+    evidence: [lockfiles, pinned model IDs, MCP server allow-list, safetensors usage]
+    severity_if_missing: medium
+
+  # ---------- Logging, monitoring, incidents ----------
+  - id: LOG-01
+    title: Traceable, tamper-evident logging of AI decisions and agent actions
+    category: monitoring
+    applies_if: [always]
+    requirement: Inputs (or references), outputs, model and prompt versions, tool calls with arguments and results, human approvals, and timestamps are logged with integrity protection and access control, balanced with data minimisation.
+    evidence: [structured trace logging, OpenTelemetry GenAI spans, append-only audit store]
+    severity_if_missing: medium
+
+  - id: MON-01
+    title: Pre-deployment evaluation and ongoing monitoring
+    category: monitoring
+    applies_if: [always]
+    requirement: Task accuracy, hallucination, safety and robustness evals run before release and on model/prompt changes; production monitoring for drift, failures and harmful outputs; red-teaming proportionate to risk.
+    evidence: [eval suites in CI, red-team reports e.g. PyRIT/garak/promptfoo, dashboards]
+    severity_if_missing: medium
+
+  - id: INC-01
+    title: AI incident response and regulatory reporting
+    category: monitoring
+    applies_if: [always]
+    requirement: A process exists to detect, triage and report AI incidents (harmful outputs, data leakage, safety events), including regulator notification timelines where applicable.
+    evidence: [incident runbook, on-call, reporting contacts]
+    severity_if_missing: medium
+
+  # ---------- Safety / content ----------
+  - id: SAF-01
+    title: Harmful content safeguards and vulnerable-user protocols
+    category: safety
+    applies_if: [chatbot, companion, mental-health, children, generates-media, consumer-facing]
+    requirement: Moderation for illegal/harmful content (incl. CSAM, NCII), self-harm/suicide detection with crisis referral, protections for minors (age assurance, break reminders, sexual content blocks), no manipulation of vulnerable users.
+    evidence: [moderation API usage, crisis-referral logic, age gating, published protocols]
+    severity_if_missing: high
+
+  - id: SAF-02
+    title: Truthful AI claims and no deceptive design
+    category: safety
+    applies_if: [consumer-facing]
+    requirement: Marketing and in-product claims about AI capability are substantiated; no dark patterns, fake reviews, impersonation of humans or professionals, or implied licensure.
+    evidence: [marketing copy review, UI review]
+    severity_if_missing: medium
+
+  - id: SAF-03
+    title: Domain-specific professional and regulated-use checks
+    category: safety
+    applies_if: [healthcare, credit, insurance, legal-advice, critical-infrastructure]
+    requirement: Regulated-domain requirements are identified (medical device rules, insurance AI bulletins, financial model risk management, healthcare AI disclaimers) and met.
+    evidence: [regulatory assessment, disclaimers, model risk documentation]
+    severity_if_missing: high
+
+  # ---------- Frontier / GPAI ----------
+  - id: GPAI-01
+    title: GPAI / frontier model obligations
+    category: model-provider
+    applies_if: [gpai-provider, frontier]
+    requirement: Technical documentation, downstream provider information, copyright policy, training data summary; for systemic-risk/frontier models also evaluations, risk framework publication, incident reporting and cybersecurity.
+    evidence: [model documentation, published frameworks, eval reports]
+    severity_if_missing: high

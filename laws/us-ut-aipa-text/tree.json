@@ -1,0 +1,840 @@
+{
+"source": {
+"url": "https://le.utah.gov/xcode/Title13/Chapter72/13-72.html",
+"fetched_from": "https://le.utah.gov/xcode/Title13/Chapter72/C13-72_2024050120240501.xml ; https://le.utah.gov/xcode/Title13/Chapter77/C13-77_2025050820250508.xml",
+"version": "Utah Code, current versions as published by the Utah Legislature: Chapter 13-72 version C13-72_2024050120240501; Chapter 13-77 version C13-77_2025050820250508",
+"licence": "Utah State Legislature website; no reuse licence is stated for the Utah Code text. Enacted legislative text is not subject to copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).",
+"id": "us-ut-aipa-text",
+"regime": "us-ut",
+"title": "Utah Artificial Intelligence Policy Act (Utah Code Title 13, Chapter 72) and Generative Artificial Intelligence consumer disclosures (Chapter 77), current text",
+"retrieved": "2026-12-04T11:11:29+00:00",
+"sha256": "5583d5e5ec2c080c8486c344caf49e22723cfc8f93e8b805e1e2e2bc6d012166",
+"counts": {
+"act": 1,
+"chapter": 2,
+"part": 5,
+"section": 12,
+"paragraph": 80
+}
+},
+"tree": {
+"id": "root",
+"type": "act",
+"num": "",
+"heading": "Utah Artificial Intelligence Policy Act (Utah Code Title 13, Chapter 72) and Generative Artificial Intelligence consumer disclosures (Chapter 77), current text",
+"text": "",
+"children": [
+{
+"id": "chap-13-72",
+"type": "chapter",
+"num": "Chapter 13-72",
+"heading": "Artificial Intelligence Policy Act",
+"text": "Chapter effective 5/1/2024. Repealed on 7/1/2027 by Section 63I-2-213 (sunset).",
+"children": [
+{
+"id": "part-13-72-1",
+"type": "part",
+"num": "Part 1",
+"heading": "General Provisions",
+"text": "",
+"children": [
+{
+"id": "s-13-72-101",
+"type": "section",
+"num": "Utah Code § 13-72-101",
+"heading": "Definitions",
+"text": "As used in this chapter:",
+"children": [
+{
+"id": "s-13-72-101.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "\"Agency\" means the same as that term is defined in Section 63G-4-103.",
+"children": []
+},
+{
+"id": "s-13-72-101.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "\"Agency head\" means the same as that term is defined in Section 63G-4-103.",
+"children": []
+},
+{
+"id": "s-13-72-101.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "\"Artificial intelligence\" means a machine-based system that makes predictions, recommendations, or decisions influencing real or virtual environments.",
+"children": []
+},
+{
+"id": "s-13-72-101.4",
+"type": "paragraph",
+"num": "(4)",
+"heading": "",
+"text": "\"Artificial intelligence technology\" means a computer system, application, or other product that uses or incorporates one or more forms of artificial intelligence.",
+"children": []
+},
+{
+"id": "s-13-72-101.5",
+"type": "paragraph",
+"num": "(5)",
+"heading": "",
+"text": "\"Audit\" means the same as that term is defined in Section 63G-2-103.",
+"children": []
+},
+{
+"id": "s-13-72-101.6",
+"type": "paragraph",
+"num": "(6)",
+"heading": "",
+"text": "\"Demonstration period\" means the period during which:\n(a) regulatory mitigation is in effect in accordance with the terms of a regulatory mitigation agreement; or\n(b) joint interpretation is in effect in accordance with the terms of a joint interpretation agreement.",
+"children": []
+},
+{
+"id": "s-13-72-101.7",
+"type": "paragraph",
+"num": "(7)",
+"heading": "",
+"text": "\"Department\" means the Department of Commerce.",
+"children": []
+},
+{
+"id": "s-13-72-101.8",
+"type": "paragraph",
+"num": "(8)",
+"heading": "",
+"text": "\"Director\" means the director of the office.",
+"children": []
+},
+{
+"id": "s-13-72-101.9",
+"type": "paragraph",
+"num": "(9)",
+"heading": "",
+"text": "\"Executive director\" means the executive director of the Department of Commerce.",
+"children": []
+},
+{
+"id": "s-13-72-101.10",
+"type": "paragraph",
+"num": "(10)",
+"heading": "",
+"text": "\"Governmental entity\" means:\n(a) the judiciary;\n(b) a state-funded institution of higher education or public education; or\n(c) a political subdivision of the state.",
+"children": []
+},
+{
+"id": "s-13-72-101.11",
+"type": "paragraph",
+"num": "(11)",
+"heading": "",
+"text": "\"Governmental entity head\" means the individual or body with ultimate executive or administrative authority over a governmental entity.",
+"children": []
+},
+{
+"id": "s-13-72-101.12",
+"type": "paragraph",
+"num": "(12)",
+"heading": "",
+"text": "\"Joint interpretation agreement\" means an agreement between a participant, the office, and a relevant agency or governmental entity that clarifies the application of a provision of state law or rule to artificial intelligence technology.",
+"children": []
+},
+{
+"id": "s-13-72-101.13",
+"type": "paragraph",
+"num": "(13)",
+"heading": "",
+"text": "\"Learning agenda\" means the areas of artificial intelligence applications, risks, and policy considerations selected by the office for focus by the learning laboratory.",
+"children": []
+},
+{
+"id": "s-13-72-101.14",
+"type": "paragraph",
+"num": "(14)",
+"heading": "",
+"text": "\"Learning laboratory\" means the artificial intelligence analysis and research program created in Section 13-72-301.",
+"children": []
+},
+{
+"id": "s-13-72-101.15",
+"type": "paragraph",
+"num": "(15)",
+"heading": "",
+"text": "\"Office\" means the Office of Artificial Intelligence Policy created in Section 13-72-201.",
+"children": []
+},
+{
+"id": "s-13-72-101.16",
+"type": "paragraph",
+"num": "(16)",
+"heading": "",
+"text": "\"Participant\" means a person seeking or holding a regulatory mitigation agreement or a joint interpretation agreement with the office.",
+"children": []
+},
+{
+"id": "s-13-72-101.17",
+"type": "paragraph",
+"num": "(17)",
+"heading": "",
+"text": "\"Political subdivision\" means the same as that term is defined in Section 63G-7-102.",
+"children": []
+},
+{
+"id": "s-13-72-101.18",
+"type": "paragraph",
+"num": "(18)",
+"heading": "",
+"text": "\"Regulatory mitigation agreement\" means an agreement between a participant, the office, and a relevant agency or a governmental entity described in Section 13-72-401 that:\n(a) permits a participant to use or deploy artificial intelligence technology despite a law or rule that might impede or interfere with that use or deployment; and\n(b)\n(i) sets terms and conditions related to any cure period or similar remedies before penalties may be assessed;\n(ii) provides for reduced civil fines during the demonstration period; or\n(iii) sets other terms and conditions tailored to identified issues of the artificial intelligence technology, including reporting requirements and safeguards necessary for safe and successful use or deployment.",
+"children": []
+},
+{
+"id": "s-13-72-101.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Amended by Chapter 127, 2026 General Session",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "part-13-72-2",
+"type": "part",
+"num": "Part 2",
+"heading": "Office of Artificial Intelligence Policy",
+"text": "",
+"children": [
+{
+"id": "s-13-72-201",
+"type": "section",
+"num": "Utah Code § 13-72-201",
+"heading": "Creation of Office of Artificial Intelligence Policy -- Director appointed -- Duties and authority",
+"text": "",
+"children": [
+{
+"id": "s-13-72-201.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "There is created in the department the Office of Artificial Intelligence Policy.",
+"children": []
+},
+{
+"id": "s-13-72-201.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "The executive director of the department shall appoint a director to oversee the management and operations of the office.",
+"children": []
+},
+{
+"id": "s-13-72-201.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "The office shall:\n(a) create and administer an artificial intelligence learning laboratory program;\n(b) consult with businesses and other stakeholders in the state about potential regulatory proposals;\n(c) make rules in accordance with Title 63G, Chapter 3, Utah Administrative Rulemaking Act, establishing:\n(i) required participant disclosures to consumers;\n(ii) reporting requirements for participants to the office;\n(iii) criteria for limited extension of the participation period; and\n(iv) other requirements necessary to administer the learning laboratory; and\n(d) report annually, before November 30, to the Business and Labor Interim Committee regarding:\n(i) the proposed learning agenda for the learning laboratory;\n(ii) the findings, participation, and outcomes of the learning laboratory;\n(iii) any regulatory mitigation or joint interpretation agreements executed by the office; and\n(iv) recommended legislation from findings from the learning laboratory.",
+"children": []
+},
+{
+"id": "s-13-72-201.4",
+"type": "paragraph",
+"num": "(4)",
+"heading": "",
+"text": "The office may develop and publish guidance and other resources, including best practices, to inform and educate Utah consumers about artificial intelligence technology.",
+"children": []
+},
+{
+"id": "s-13-72-201.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Amended by Chapter 127, 2026 General Session",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "part-13-72-3",
+"type": "part",
+"num": "Part 3",
+"heading": "Artificial Intelligence Learning Laboratory Program",
+"text": "",
+"children": [
+{
+"id": "s-13-72-301",
+"type": "section",
+"num": "Utah Code § 13-72-301",
+"heading": "Artificial Intelligence Learning Laboratory Program",
+"text": "",
+"children": [
+{
+"id": "s-13-72-301.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "There is established the Artificial Intelligence Learning Laboratory Program, to be administered by the office.",
+"children": []
+},
+{
+"id": "s-13-72-301.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "The purpose of the learning laboratory is to:\n(a) analyze and research the risks, benefits, impacts, and policy implications of artificial intelligence technologies to inform the state regulatory framework;\n(b) encourage responsible deployment of artificial intelligence technologies in the state;\n(c) evaluate the effectiveness and viability of current, potential, or proposed regulation on artificial intelligence technologies with artificial intelligence companies; and\n(d) produce findings and recommendations for legislation and regulation of artificial intelligence.",
+"children": []
+},
+{
+"id": "s-13-72-301.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "(a) The office shall periodically set a learning agenda for the learning laboratory that establishes the specific areas of artificial intelligence policy the office intends to study.\n(b) In establishing the learning agenda, the office may consult with individuals from:\n(i) relevant agencies;\n(ii) governmental entities;\n(iii) relevant industries;\n(iv) academic institutions in the state; and\n(v) other public or private entities with relevant knowledge, experience, or expertise in the area.\n(c) In selecting individuals to consult with under Subsection (3)(b), the office shall consider:\n(i) the individual's knowledge of artificial intelligence technology and applications;\n(ii) the individual's expertise in artificial intelligence policy; and\n(iii) the individual's relevant experience.",
+"children": []
+},
+{
+"id": "s-13-72-301.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Amended by Chapter 127, 2026 General Session",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "part-13-72-4",
+"type": "part",
+"num": "Part 4",
+"heading": "Regulatory Mitigation And Joint Interpretation Agreements",
+"text": "",
+"children": [
+{
+"id": "s-13-72-401",
+"type": "section",
+"num": "Utah Code § 13-72-401",
+"heading": "Regulatory mitigation agreements and joint interpretation agreements",
+"text": "",
+"children": [
+{
+"id": "s-13-72-401.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "A participant who uses or wants to utilize an artificial intelligence technology in the state may apply for a regulatory mitigation agreement or a joint interpretation agreement according to criteria and procedures outlined by the office by rule made under Section 13-72-201.",
+"children": []
+},
+{
+"id": "s-13-72-401.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "The office may grant, on a temporary basis, regulatory mitigation to a participant by entering into a regulatory mitigation agreement or a joint interpretation agreement with the office and relevant agency heads or governmental entity heads.",
+"children": []
+},
+{
+"id": "s-13-72-401.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "To receive a regulatory mitigation agreement or a joint interpretation agreement, a participant must demonstrate that the participant meets eligibility criteria established in Section 13-72-402.",
+"children": []
+},
+{
+"id": "s-13-72-401.4",
+"type": "paragraph",
+"num": "(4)",
+"heading": "",
+"text": "A regulatory mitigation agreement or a joint interpretation agreement between a participant and the office and relevant agencies or governmental entities shall specify:\n(a) limitations on scope of the use of the participant's artificial intelligence technology, which may include:\n(i) the number and types of users;\n(ii) geographic limitations; and\n(iii) other limitations to implementation;\n(b) safeguards to be implemented;\n(c) any regulatory mitigation granted to the applicant;\n(d) any required disclosures to consumers; and\n(e) reporting requirements to comply with audits from the office.",
+"children": []
+},
+{
+"id": "s-13-72-401.5",
+"type": "paragraph",
+"num": "(5)",
+"heading": "",
+"text": "The office shall consult with relevant agencies and governmental entities regarding appropriate terms in a regulatory mitigation agreement or a joint interpretation agreement.",
+"children": []
+},
+{
+"id": "s-13-72-401.6",
+"type": "paragraph",
+"num": "(6)",
+"heading": "",
+"text": "The office shall perform regular audits of a participant's application of artificial intelligence technology while a regulatory mitigation agreement or a joint interpretation agreement remains in effect.",
+"children": []
+},
+{
+"id": "s-13-72-401.7",
+"type": "paragraph",
+"num": "(7)",
+"heading": "",
+"text": "A participant remains subject to all legal and regulatory requirements not expressly waived or modified by the terms of the regulatory mitigation agreement or clarified in a joint interpretation agreement.",
+"children": []
+},
+{
+"id": "s-13-72-401.8",
+"type": "paragraph",
+"num": "(8)",
+"heading": "",
+"text": "(a) The office may terminate a regulatory mitigation agreement or a joint interpretation agreement at any time and for any reason, and the participant does not have an expectation of a property right or license to participate in the learning laboratory.\n(b) A participant using or deploying an artificial intelligence technology that violates legal or regulatory requirements or the terms of a regulatory mitigation agreement or a joint interpretation agreement may be immediately removed from further participation and subject to all applicable civil and criminal penalties.",
+"children": []
+},
+{
+"id": "s-13-72-401.9",
+"type": "paragraph",
+"num": "(9)",
+"heading": "",
+"text": "Participation in the learning laboratory, including signing a regulatory mitigation agreement or joint interpretation agreement, does not constitute an endorsement or approval from the state.",
+"children": []
+},
+{
+"id": "s-13-72-401.10",
+"type": "paragraph",
+"num": "(10)",
+"heading": "",
+"text": "The state shall not be responsible for any claims, liabilities, damages, losses, or expenses arising out of a participant's:\n(a) involvement in the learning laboratory; or\n(b) actions taken in accordance with a regulatory mitigation agreement or joint interpretation agreement.",
+"children": []
+},
+{
+"id": "s-13-72-401.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Renumbered and Amended by Chapter 127, 2026 General Session",
+"children": []
+}
+]
+},
+{
+"id": "s-13-72-402",
+"type": "section",
+"num": "Utah Code § 13-72-402",
+"heading": "Regulatory mitigation and joint interpretation agreement eligibility requirements -- Application evaluation and admission",
+"text": "",
+"children": [
+{
+"id": "s-13-72-402.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "To be eligible for a regulatory mitigation agreement or a joint interpretation agreement, a participant shall demonstrate to the office that:\n(a) the participant has the technical expertise and capability to responsibly develop, implement, and use or supervise the use of the proposed artificial intelligence technology;\n(b) the participant has sufficient financial resources to meet obligations during testing;\n(c) the artificial intelligence technology provides potential substantial consumer benefits that may outweigh identified risks from mitigated enforcement of regulations;\n(d) the participant has an effective plan to monitor and minimize identified risks from testing; and\n(e) the scale, scope, and duration of proposed testing is appropriately limited based on risk assessments.",
+"children": []
+},
+{
+"id": "s-13-72-402.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "To evaluate whether a participant meets eligibility criteria to obtain a regulatory mitigation agreement or a joint interpretation agreement, the office may consult with relevant agencies, governmental entities, and outside experts regarding the application.",
+"children": []
+},
+{
+"id": "s-13-72-402.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Renumbered and Amended by Chapter 127, 2026 General Session",
+"children": []
+}
+]
+},
+{
+"id": "s-13-72-403",
+"type": "section",
+"num": "Utah Code § 13-72-403",
+"heading": "Agreement extension",
+"text": "",
+"children": [
+{
+"id": "s-13-72-403.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "The demonstration period for an initial regulatory mitigation agreement or a joint interpretation agreement may not exceed 12 months.",
+"children": []
+},
+{
+"id": "s-13-72-403.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "A participant may request a 12-month extension of the demonstration period for any regulatory mitigation agreement or joint interpretation agreement no later than 30 days before the end of the ongoing demonstration period.",
+"children": []
+},
+{
+"id": "s-13-72-403.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "The office shall grant or deny an extension request before expiration of an ongoing demonstration period.",
+"children": []
+},
+{
+"id": "s-13-72-403.4",
+"type": "paragraph",
+"num": "(4)",
+"heading": "",
+"text": "The office may grant up to two extensions for any regulatory mitigation or joint interpretation agreement.",
+"children": []
+},
+{
+"id": "s-13-72-403.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Renumbered and Amended by Chapter 127, 2026 General Session",
+"children": []
+}
+]
+}
+]
+}
+]
+},
+{
+"id": "chap-13-77",
+"type": "chapter",
+"num": "Chapter 13-77",
+"heading": "Generative Artificial Intelligence — Consumer Disclosures and Enforcement",
+"text": "Chapter effective 5/7/2025.",
+"children": [
+{
+"id": "part-13-77-1",
+"type": "part",
+"num": "Part 1",
+"heading": "General Provisions",
+"text": "",
+"children": [
+{
+"id": "s-13-77-101",
+"type": "section",
+"num": "Utah Code § 13-77-101",
+"heading": "Definitions",
+"text": "As used in this chapter:",
+"children": [
+{
+"id": "s-13-77-101.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "\"Artificial intelligence technology\" means the same as that term is defined in Section 13-72-101.",
+"children": []
+},
+{
+"id": "s-13-77-101.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "\"Consumer transaction\" means the same as that term is defined in Section 13-11-3.",
+"children": []
+},
+{
+"id": "s-13-77-101.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "\"Division\" means the Division of Consumer Protection created in Section 13-2-102.",
+"children": []
+},
+{
+"id": "s-13-77-101.4",
+"type": "paragraph",
+"num": "(4)",
+"heading": "",
+"text": "\"Generative artificial intelligence\" means an artificial intelligence technology system that:\n(a) is trained on data;\n(b) is designed to simulate human conversation with a consumer through one or more of the following:\n(i) text;\n(ii) audio; or\n(iii) visual communication; and\n(c) generates non-scripted outputs similar to outputs created by a human, with limited or no human oversight.",
+"children": []
+},
+{
+"id": "s-13-77-101.5",
+"type": "paragraph",
+"num": "(5)",
+"heading": "",
+"text": "\"High-risk artificial intelligence interaction\" means an interaction with generative artificial intelligence that involves:\n(a) the collection of sensitive personal information, including:\n(i) health data;\n(ii) financial data; or\n(iii) biometric data;\n(b) the provision of personalized recommendations, advice, or information that could reasonably be relied upon to make significant personal decisions, including the provision of:\n(i) financial advice or services;\n(ii) legal advice or services;\n(iii) medical advice or services; or\n(iv) mental health advice or services; or\n(c) other applications as defined by division rule.",
+"children": []
+},
+{
+"id": "s-13-77-101.6",
+"type": "paragraph",
+"num": "(6)",
+"heading": "",
+"text": "\"License\" means a state-granted authorization for an individual to engage in a specified occupation:\n(a) based on the individual meeting personal qualifications established under state law; and\n(b) that is required before the individual may lawfully engage in the occupation for compensation.",
+"children": []
+},
+{
+"id": "s-13-77-101.7",
+"type": "paragraph",
+"num": "(7)",
+"heading": "",
+"text": "\"Office\" means the Office of Artificial Intelligence Policy created in Section 13-72-201.",
+"children": []
+},
+{
+"id": "s-13-77-101.8",
+"type": "paragraph",
+"num": "(8)",
+"heading": "",
+"text": "\"Regulated occupation\" means an occupation that:\n(a) is regulated by the Department of Commerce; and\n(b) requires an individual to obtain a license or state certification to practice the occupation.",
+"children": []
+},
+{
+"id": "s-13-77-101.9",
+"type": "paragraph",
+"num": "(9)",
+"heading": "",
+"text": "\"State certification\" means a state-granted authorization that:\n(a) permits an individual to use the term \"state certified\" as part of a designated title related to a specified occupation:\n(i) based on the individual meeting personal qualifications established under state law; and\n(ii) where state law prohibits a noncertified individual from using the term \"state certified\" as part of a designated title; and\n(b) does not prohibit a noncertified individual from engaging in the occupation for compensation.",
+"children": []
+},
+{
+"id": "s-13-77-101.10",
+"type": "paragraph",
+"num": "(10)",
+"heading": "",
+"text": "\"Supplier\" means the same as that term is defined in Section 13-11-3.",
+"children": []
+},
+{
+"id": "s-13-77-101.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Amended by Chapter 95, 2026 General Session",
+"children": []
+}
+]
+},
+{
+"id": "s-13-77-102",
+"type": "section",
+"num": "Utah Code § 13-77-102",
+"heading": "Liability for violation of consumer protection law",
+"text": "It is not a defense to the violation of any statute administered and enforced by the division under Section 13-2-102 that generative artificial intelligence:",
+"children": [
+{
+"id": "s-13-77-102.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "made the violative statement;",
+"children": []
+},
+{
+"id": "s-13-77-102.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "undertook the violative act; or",
+"children": []
+},
+{
+"id": "s-13-77-102.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "was used in furtherance of the violation.",
+"children": []
+},
+{
+"id": "s-13-77-102.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Amended by Chapter 95, 2026 General Session",
+"children": []
+}
+]
+},
+{
+"id": "s-13-77-103",
+"type": "section",
+"num": "Utah Code § 13-77-103",
+"heading": "Required disclosures",
+"text": "",
+"children": [
+{
+"id": "s-13-77-103.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "(a) A supplier that uses generative artificial intelligence to interact with an individual in connection with a consumer transaction shall disclose to the individual that the individual is interacting with generative artificial intelligence and not a human, if the individual asks or otherwise prompts the supplier about whether artificial intelligence is being used.\n(b) The individual's prompt or question under Subsection (1)(a) must be a clear and unambiguous request to determine whether the interaction is with a human or with artificial intelligence.",
+"children": []
+},
+{
+"id": "s-13-77-103.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "An individual providing services in a regulated occupation shall:\n(a) prominently disclose when an individual receiving services is interacting with generative artificial intelligence in the provision of regulated services if the use of generative artificial intelligence constitutes a high-risk artificial intelligence interaction; and\n(b) comply with all requirements of the regulated occupation when providing services through generative artificial intelligence.",
+"children": []
+},
+{
+"id": "s-13-77-103.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "A disclosure required under Subsection (2) shall be provided:\n(a) verbally at the start of a verbal interaction; and\n(b) in writing before the start of a written interaction.",
+"children": []
+},
+{
+"id": "s-13-77-103.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Enacted by Chapter 465, 2025 General Session",
+"children": []
+}
+]
+},
+{
+"id": "s-13-77-104",
+"type": "section",
+"num": "Utah Code § 13-77-104",
+"heading": "Safe harbor",
+"text": "",
+"children": [
+{
+"id": "s-13-77-104.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "A person is not subject to an enforcement action for violating Section 13-77-103 if the person's generative artificial intelligence clearly and conspicuously discloses:\n(a) at the outset of any interaction with an individual in connection with:\n(i) a consumer transaction; or\n(ii) the provision of regulated services; and\n(b) throughout the interaction that it:\n(i) is generative artificial intelligence;\n(ii) is not human; or\n(iii) is an artificial intelligence assistant.",
+"children": []
+},
+{
+"id": "s-13-77-104.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "In accordance with Title 63G, Chapter 3, Utah Administrative Rulemaking Act, the division in consultation with the office, may make rules specifying forms and methods of disclosure that:\n(a) satisfy the requirements of Subsection (1); or\n(b) do not satisfy the requirements of Subsection (1).",
+"children": []
+},
+{
+"id": "s-13-77-104.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Enacted by Chapter 465, 2025 General Session",
+"children": []
+}
+]
+},
+{
+"id": "s-13-77-105",
+"type": "section",
+"num": "Utah Code § 13-77-105",
+"heading": "Enforcement",
+"text": "",
+"children": [
+{
+"id": "s-13-77-105.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "A violation of this chapter constitutes a violation of Subsection 13-11-4(1).",
+"children": []
+},
+{
+"id": "s-13-77-105.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "The division shall administer and enforce this chapter in accordance with Chapter 2, Division of Consumer Protection.",
+"children": []
+},
+{
+"id": "s-13-77-105.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "The attorney general shall:\n(a) give legal advice to the division regarding the division's responsibilities under this chapter; and\n(b) act as counsel for the division in the exercise of the division's responsibilities under this chapter.",
+"children": []
+},
+{
+"id": "s-13-77-105.4",
+"type": "paragraph",
+"num": "(4)",
+"heading": "",
+"text": "In addition to the division's enforcement powers under Chapter 2, Division of Consumer Protection:\n(a) the division director may impose an administrative fine of up to $2,500 for each violation of this chapter; and\n(b) the division may bring an action in court to enforce this chapter.",
+"children": []
+},
+{
+"id": "s-13-77-105.5",
+"type": "paragraph",
+"num": "(5)",
+"heading": "",
+"text": "In an action brought by the division to enforce this chapter, the court may:\n(a) declare that an act or practice violates this chapter;\n(b) issue an injunction for a violation of this chapter;\n(c) order disgorgement of money received in violation of this chapter;\n(d) order payment of disgorged money to an individual injured by a violation of this chapter;\n(e) impose a fine of up to $2,500 for each violation of this chapter; or\n(f) award other reasonable and necessary relief.",
+"children": []
+},
+{
+"id": "s-13-77-105.6",
+"type": "paragraph",
+"num": "(6)",
+"heading": "",
+"text": "If a court of competent jurisdiction grants judgment or injunctive relief to the division, the court shall award the division:\n(a) reasonable attorney fees;\n(b) court costs; and\n(c) investigative fees.",
+"children": []
+},
+{
+"id": "s-13-77-105.7",
+"type": "paragraph",
+"num": "(7)",
+"heading": "",
+"text": "(a) A person who violates an administrative or court order issued for a violation of this chapter is subject to a civil penalty of up to $5,000 for each violation.\n(b) The attorney general may impose a civil penalty authorized under this section in any civil action brought on behalf of the division.",
+"children": []
+},
+{
+"id": "s-13-77-105.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Enacted by Chapter 465, 2025 General Session",
+"children": []
+}
+]
+},
+{
+"id": "s-13-77-106",
+"type": "section",
+"num": "Utah Code § 13-77-106",
+"heading": "Scope",
+"text": "This chapter does not displace any other remedy or right authorized under:",
+"children": [
+{
+"id": "s-13-77-106.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "the laws of this state; or",
+"children": []
+},
+{
+"id": "s-13-77-106.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "federal law.",
+"children": []
+},
+{
+"id": "s-13-77-106.history",
+"type": "paragraph",
+"num": "History",
+"heading": "",
+"text": "Enacted by Chapter 465, 2025 General Session",
+"children": []
+}
+]
+}
+]
+}
+]
+}
+]
+}
+}

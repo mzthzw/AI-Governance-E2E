@@ -1,0 +1,19 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023L2225-20231030",
+  "fetched_from": "https://publications.europa.eu/resource/celex/02023L2225-20231030",
+  "celex": "02023L2225-20231030",
+  "version": "consolidated 2023-10-30",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "id": "eu-ccd2-text",
+  "regime": "eu-adjacent",
+  "title": "Directive (EU) 2023/2225 (Consumer Credit Directive)",
+  "retrieved": "2026-12-04T10:10:26+00:00",
+  "sha256": "febaa1a5e05a9d40821f000b2756f91ad7434bbefaa997d3b904eec2823e7543",
+  "counts": {
+    "act": 1,
+    "chapter": 15,
+    "article": 50,
+    "paragraph": 172,
+    "annex": 4
+  }
+}

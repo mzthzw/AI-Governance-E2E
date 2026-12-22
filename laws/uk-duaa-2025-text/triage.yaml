@@ -1,0 +1,99 @@
+# Triage of the Data (Use and Access) Act 2025 (revised text, legislation.gov.uk, publisher update 2026-11-09).
+# Format: laws/README.md. Mostly amending: the amended UK GDPR, DPA 2018, PECR and OSA texts are triaged in their
+# own files. s.142: most provisions commence by regulations; see notes for dates (DSIT commencement plan, Oct 2026).
+instrument: uk-duaa-2025-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Part 1 Customer data and business data (smart data)
+  part-1: {kind: authorities, note: "Enabling powers only; duties arise from smart data regulations under ss.2 and 4, none of which are in this Act."}
+  s-1: {kind: definitions}
+  s-25: {kind: definitions}
+  s-26: {kind: definitions}
+  s-2: {kind: obligation, applies_if: [consumer-facing, financial-services], decide: reviewer, controls: [ADM-02, DAT-06], note: Binds a data holder only if smart data regulations under s.2 cover its sector (customer data sharing with customers / authorised persons); check whether any scheme regulations are in force.}
+  s-4: {kind: obligation, applies_if: [consumer-facing, financial-services], decide: reviewer, note: Binds a data holder only if regulations under s.4 (business data publication/provision) cover its sector; check scheme regulations.}
+  s-20: {kind: scope, note: Smart data regulations do not authorise processing contrary to data protection law.}
+  s-24: {kind: amending, note: Repeals ERRA 2013 ss.89-91.}
+
+  # ---------------------------------------------------------------- Part 2 Digital verification services
+  part-2: {kind: authorities, note: Majority commenced 1 Dec 2025. Voluntary register; duties fall on registered DVS providers only.}
+  s-27: {kind: definitions}
+  s-54: {kind: definitions}
+  s-28: {kind: obligation, applies_if: [personal-data], decide: reviewer, controls: [DAT-01, DAT-05, AGT-01], note: "Only for digital verification (identity/attribute) services registered or certified against the DVS trust framework, whose rules they must follow."}
+  s-29: {kind: obligation, applies_if: [personal-data], decide: reviewer, note: "Only for registered DVS providers holding a supplementary note: comply with the supplementary code."}
+  s-46: {kind: prohibition, applies_if: [personal-data], decide: reviewer, controls: [DAT-01], note: Registered DVS providers and onward recipients must not further disclose HMRC information (offence under CRCA 2005 s.19).}
+  s-47: {kind: prohibition, applies_if: [personal-data], decide: reviewer, controls: [DAT-01], note: As s.46 for Welsh Revenue Authority information.}
+  s-48: {kind: prohibition, applies_if: [personal-data], decide: reviewer, controls: [DAT-01], note: As s.46 for Revenue Scotland information.}
+  s-50: {kind: prohibition, decide: reviewer, controls: [SAF-02], note: Only DVS-registered persons may use the designated trust mark when providing or offering digital verification services.}
+  s-51: {kind: enforcement, note: Information notices to conformity assessment bodies and registered persons.}
+  s-55: {kind: amending, note: Amends immigration legislation to recognise DVS-registered providers.}
+
+  # ---------------------------------------------------------------- Part 3 NUAR, Part 4 registers of births and deaths
+  part-3: {kind: amending, note: "Amends NRSWA 1991 / NI Street Works Order: duties on street works undertakers only; not commenced as at Dec 2026 (check)."}
+  s-60: {kind: final}
+  part-4: {kind: amending, note: Births and deaths registration; binds registration officers only.}
+  s-64: {kind: final}
+
+  # ---------------------------------------------------------------- Part 5 Data protection and privacy
+
+  # Majority of Part 5 commenced 5 Feb 2026; s.103 on 19 Jun 2026 (SI 2026/82). The amended UK GDPR, DPA 2018 and PECR are triaged in their own files.
+  part-5: {kind: amending, note: Amends the UK GDPR; triage the amended text in uk-gdpr-text. / Amends the DPA 2018; triage the amended text in uk-dpa-2018-text.}
+  s-66: {kind: definitions}
+  s-109: {kind: definitions}
+  s-70: {kind: amending, note: "Recognised legitimate interests (Art. 6(1)(ea), Annex 1); Amends the UK GDPR; triage the amended text in uk-gdpr-text."}
+  s-71: {kind: amending, note: "Purpose limitation and compatible purposes (Art. 8A, Annex 2); Amends the UK GDPR; triage the amended text in uk-gdpr-text."}
+  s-74: {kind: amending, note: Art. 11A power on special categories; Amends the UK GDPR; triage the amended text in uk-gdpr-text.}
+  s-78: {kind: amending, note: Reasonable and proportionate searches for SARs (Art. 15(1A)); in force on Royal Assent 19 Jun 2025.}
+  s-80: {kind: amending, provisions: [uk/gdpr-22a], note: Replaces Art. 22 with Arts. 22A-22D (automated decision-making safeguards); Amends the UK GDPR; triage the amended text in uk-gdpr-text.}
+  s-81: {kind: amending, note: "Art. 25(1A) children's higher protection matters for information society services; Amends the UK GDPR; triage the amended text in uk-gdpr-text."}
+  s-85: {kind: amending, note: New transfers regime (Sch 7-9); Amends the UK GDPR; triage the amended text in uk-gdpr-text.}
+  s-86: {kind: amending, note: Research safeguards (Arts. 84A-84D); Amends the UK GDPR; triage the amended text in uk-gdpr-text.}
+  s-103: {kind: amending, note: Inserts DPA 2018 s.164A-164B (controller complaints); in force 19 Jun 2026 (SI 2026/82).}
+  s-112: {kind: amending, note: "Cookies / terminal equipment (PECR reg. 6, Sch A1); triage in uk-pecr-text."}
+  s-114: {kind: amending, note: Charity soft opt-in (PECR reg. 22); triage in uk-pecr-text.}
+  s-115: {kind: amending, note: PECR fines aligned with UK GDPR levels; triage in uk-pecr-text.}
+
+  # ---------------------------------------------------------------- Part 6 The Information Commission
+  part-6: {kind: amending, note: ICO replaced by the Information Commission (commenced 30 Sep 2026 per DSIT commencement plan).}
+  s-118: {kind: authorities}
+  s-119: {kind: authorities}
+  s-120: {kind: final}
+
+  # ---------------------------------------------------------------- Part 7 Other provision
+  part-7: {kind: amending}
+  s-124: {kind: amending, note: OSA 2023 ss.100-101 data retention notices on child deaths; triage in uk-osa-text.}
+  s-125: {kind: amending, note: OSA 2023 s.154A researcher access regulations; triage in uk-osa-text.}
+  s-129: {kind: definitions}
+  s-135: {kind: authorities}
+  s-136: {kind: authorities, note: SoS report on copyright works in AI development; no duty on organisations.}
+  s-137: {kind: authorities}
+  s-138: {kind: prohibition, applies_if: [generates-media], decide: reviewer, controls: [SAF-01, GOV-03], note: "Inserts SOA 2003 ss.66E-66H (not in KB): offences to create, or request creation of, a purported intimate image of an adult without consent; in force 6 Feb 2026 (check). Screen image-generation features and misuse."}
+
+  # ---------------------------------------------------------------- Part 8 Final provisions
+  part-8: {kind: final}
+  s-139: {kind: authorities}
+  s-140: {kind: authorities}
+
+  # ---------------------------------------------------------------- Schedules
+  sch-1: {kind: amending}
+  sch-2: {kind: amending}
+  sch-3: {kind: amending}
+  sch-4: {kind: amending}
+  sch-5: {kind: amending}
+  sch-6: {kind: amending}
+  sch-7: {kind: amending}
+  sch-8: {kind: amending}
+  sch-9: {kind: amending}
+  sch-10: {kind: amending}
+  sch-11: {kind: amending}
+  sch-12: {kind: amending}
+  sch-13: {kind: amending}
+  sch-14: {kind: amending}
+  sch-15: {kind: amending}
+  sch-16: {kind: amending}
+  s-8: {kind: enforcement}
+  s-10: {kind: enforcement}
+  sch-9.part-2: {kind: final, note: Transitional provision for the new transfers regime.}
+  sch-14.para-2: {kind: final}
+  sch-14.para-3: {kind: final}
+  sch-14.para-4: {kind: final}

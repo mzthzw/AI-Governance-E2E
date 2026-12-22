@@ -1,0 +1,20 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02005L0029-20260927",
+  "fetched_from": "https://publications.europa.eu/resource/celex/02005L0029-20260927",
+  "celex": "02005L0029-20260927",
+  "version": "consolidated 2026-09-27",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "id": "eu-ucpd-text",
+  "regime": "eu-adjacent",
+  "title": "Directive 2005/29/EC (Unfair Commercial Practices Directive)",
+  "retrieved": "2026-12-04T10:10:23+00:00",
+  "sha256": "1ebbb7b9f2c7c7712b0c3bd19f4319cb5a52ac9514dc008bd34084c550f77138",
+  "counts": {
+    "act": 1,
+    "chapter": 4,
+    "article": 22,
+    "paragraph": 37,
+    "division": 2,
+    "annex": 2
+  }
+}

@@ -1,0 +1,221 @@
+# Triage of Regulation (EU) 2017/745 (Medical Device Regulation), consolidated 9 Nov 2026.
+# Format: laws/README.md. Dates: Art. 123 (applies from 26 May 2021; Eudamed-linked duties 6 months after
+# the Art. 34(3) notice per module: Decision (EU) 2025/2371 of 27 Nov 2025 made actor, UDI/device, notified
+# body/certificate and market-surveillance modules mandatory from 28 May 2026; vigilance and clinical-
+# investigation modules not yet, so the corresponding Directive 93/42/EEC provisions continue (Art. 123(3)(d)).
+# Art. 120: legacy-certificate devices may be placed on the market until 31 Dec 2027/2028.
+# Software with a medical intended purpose (Art. 2(1)) is a device; Annex VIII Rule 11 classifies it.
+# Manufacturer = provider. MDR devices are excluded from the CRA (CRA Art. 2(2)); AI devices needing a
+# notified body are high-risk under the AI Act (Art. 6(1), Annex I).
+instrument: eu-mdr-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope, note: "Placing on the market and putting into service of medical devices and accessories; Annex XVI non-medical products; exclusions in para. 6."}
+  art-1.1:
+    kind: classification
+    applies_if: [healthcare, medical-device]
+    decide: reviewer
+    controls: [GOV-02, SAF-03]
+    provisions: [eu-adjacent/mdr]
+    note: "Qualify the software: does its intended purpose (labelling, IFU, marketing) include diagnosis, prevention, monitoring, prediction, prognosis, treatment or alleviation of disease (Art. 2(1))? If yes, tag medical-device. See MDCG 2019-11."
+  art-2: {kind: definitions, note: "Art. 2(1) 'medical device' expressly includes software; 'intended purpose', 'manufacturer', 'placing on the market'."}
+  art-3: {kind: authorities}
+  art-4: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter II
+  art-5:
+    kind: obligation
+    requires: [medical-device]
+    roles: [provider]
+    controls: [SAF-03, MON-01, GOV-02]
+    provisions: [eu-adjacent/mdr]
+    note: "Device must comply with the MDR and Annex I GSPRs, with a clinical evaluation. Para. 5: in-house devices of health institutions only need Annex I plus the listed conditions."
+  art-5.6: {kind: authorities}
+  art-6:
+    kind: obligation
+    requires: [medical-device]
+    roles: [provider, deployer, operator]
+    controls: [SAF-03]
+    provisions: [eu-adjacent/mdr]
+    note: "Devices offered online, and devices not placed on the market but used commercially to provide a diagnostic or therapeutic service online (para. 2), must comply; show the DoC on request."
+  art-6.4: {kind: authorities}
+  art-7:
+    kind: prohibition
+    requires: [medical-device]
+    controls: [SAF-02, TRN-04]
+    note: "No misleading claims on intended purpose, safety or performance in labelling, IFU or advertising, incl. suggesting uses outside the assessed intended purpose."
+  art-8: {kind: reference, note: "Harmonised standards give a presumption of conformity."}
+  art-9: {kind: reference, note: "Common specifications: manufacturers must comply unless they justify an equivalent level (para. 3)."}
+  art-10:
+    kind: obligation
+    requires: [medical-device]
+    roles: [provider]
+    controls: [GOV-01, GOV-04, MON-01, INC-01, TRN-04, LOG-01, SAF-03]
+    provisions: [eu-adjacent/mdr]
+    note: "Manufacturer: risk management, clinical evaluation, technical docs, conformity assessment, UDI and registration, QMS, PMS, IFU and labelling, corrective action, cooperation, liability coverage (para. 16)."
+  art-10a: {kind: obligation, requires: [medical-device], roles: [provider, importer, distributor], decide: reviewer, controls: [GOV-01], note: "Only when an interruption or discontinuation of supply could cause serious harm: notify at least 6 months ahead."}
+  art-10a.2: {kind: authorities}
+  art-11: {kind: obligation, requires: [medical-device], roles: [provider], decide: reviewer, controls: [GOV-01], note: "Non-EU manufacturers must designate a sole EU authorised representative."}
+  art-12: {kind: obligation, requires: [medical-device], roles: [provider], decide: reviewer, note: "Only on a change of authorised representative."}
+  art-13: {kind: obligation, requires: [medical-device], roles: [importer], decide: reviewer, controls: [GOV-05]}
+  art-14: {kind: obligation, requires: [medical-device], roles: [distributor], decide: reviewer, controls: [GOV-05]}
+  art-15: {kind: obligation, requires: [medical-device], roles: [provider], controls: [GOV-01], note: "Person responsible for regulatory compliance (micro/small firms: permanently at disposal)."}
+  art-16:
+    kind: obligation
+    requires: [medical-device]
+    decide: reviewer
+    controls: [GOV-05, SAF-03]
+    note: "Rebranding, changing the intended purpose or modifying a device (e.g. integrating a CE-marked AI model into a new medical use) makes you the manufacturer."
+  art-17: {kind: obligation, requires: [medical-device], decide: reviewer, note: "Only for reprocessing of single-use devices (hardware); not relevant to software."}
+  art-17.3: {kind: authorities}
+  art-17.5: {kind: authorities}
+  art-18: {kind: obligation, requires: [medical-device], roles: [provider], decide: reviewer, note: "Only implantable devices."}
+  art-19: {kind: obligation, requires: [medical-device], roles: [provider], controls: [GOV-02]}
+  art-19.4: {kind: authorities}
+  art-20: {kind: obligation, requires: [medical-device], roles: [provider], controls: [GOV-02], note: "CE marking; for software, in the IFU/start screen."}
+  art-21: {kind: authorities, note: "Investigational and custom-made devices; trade fair display."}
+  art-22: {kind: obligation, requires: [medical-device], decide: reviewer, note: "Only when combining devices into systems or procedure packs."}
+  art-23: {kind: obligation, requires: [medical-device], decide: reviewer, note: "Only for replacement parts and components."}
+  art-24: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter III
+  art-25: {kind: obligation, requires: [medical-device], roles: [provider, importer, distributor], controls: [GOV-01]}
+  art-26: {kind: authorities}
+  art-27: {kind: obligation, requires: [medical-device], roles: [provider, importer, distributor], controls: [GOV-01], note: "Assign UDI (software: Annex VI Part C Section 6.5); store UDIs. Paras. 2, 10-11 are Commission tasks."}
+  art-27.2: {kind: authorities}
+  art-27.10: {kind: authorities}
+  art-27.11: {kind: authorities}
+  art-28: {kind: authorities}
+  art-29: {kind: obligation, requires: [medical-device], roles: [provider], applies_from: 2026-05-28, controls: [GOV-01], note: "Device registration in Eudamed mandatory since 28 May 2026 (Decision (EU) 2025/2371); verify transitional deadline for legacy devices (Art. 123(3)(e))."}
+  art-30: {kind: authorities}
+  art-31: {kind: obligation, requires: [medical-device], roles: [provider, importer], applies_from: 2026-05-28, controls: [GOV-01], note: "Actor registration (SRN) in Eudamed mandatory since 28 May 2026."}
+  art-31.2: {kind: authorities}
+  art-32: {kind: obligation, requires: [medical-device], roles: [provider], applies_from: 2026-05-28, decide: reviewer, controls: [TRN-04], note: "Only implantable and class III devices: summary of safety and clinical performance. Eudamed upload date per Art. 123(3)(eb); verify."}
+  art-33: {kind: authorities}
+  art-34: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter IV
+  chap-iv: {kind: authorities, note: "Notified bodies."}
+
+  # ---------------------------------------------------------------- Chapter V
+  art-51:
+    kind: classification
+    requires: [medical-device]
+    roles: [provider]
+    controls: [GOV-02]
+    provisions: [eu-adjacent/mdr]
+    decide: reviewer
+    note: "Classify I/IIa/IIb/III under Annex VIII; software informing diagnostic or therapeutic decisions is at least IIa under Rule 11. Paras. 2-4 are authority powers."
+  art-51.2: {kind: authorities}
+  art-51.3: {kind: authorities}
+  art-51.4: {kind: authorities}
+  art-52: {kind: obligation, requires: [medical-device], roles: [provider], controls: [GOV-02, SAF-03], provisions: [eu-adjacent/mdr], note: "Conformity assessment under Annexes IX-XI; class IIa and above needs a notified body."}
+  art-52.12: {kind: authorities}
+  art-52.13: {kind: reference}
+  art-52.14: {kind: authorities}
+  art-53: {kind: authorities}
+  art-54: {kind: authorities}
+  art-55: {kind: authorities}
+  art-56: {kind: authorities}
+  art-57: {kind: authorities}
+  art-58: {kind: reference}
+  art-59: {kind: authorities}
+  art-60: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter VI
+  art-61:
+    kind: obligation
+    requires: [medical-device]
+    roles: [provider]
+    controls: [MON-01, FAI-01, SAF-03]
+    provisions: [eu-adjacent/mdr]
+    note: "Clinical evaluation with sufficient clinical evidence and PMCF (Annex XIV); for AI, includes valid clinical association, technical and clinical performance."
+  art-61.2: {kind: reference}
+  chap-vi:
+    kind: obligation
+    requires: [medical-device]
+    decide: reviewer
+    controls: [DAT-05, GOV-04]
+    note: "Only sponsors conducting clinical investigations in the EU. Arts. 70-77 and 79-82 tie to the Eudamed CI module, not yet mandatory; Directive 93/42/EEC procedures continue meanwhile (Art. 123(3)(d))."
+  art-67: {kind: authorities}
+  art-69: {kind: authorities, note: "Member States ensure compensation systems; sponsors must use them (para. 2)."}
+  art-71: {kind: authorities}
+  art-73: {kind: authorities}
+  art-76: {kind: authorities}
+  art-78: {kind: authorities}
+  art-79: {kind: authorities}
+  art-81: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter VII
+  chap-vii.sec-1:
+    kind: obligation
+    requires: [medical-device]
+    roles: [provider]
+    controls: [MON-01, INC-01, LOG-01]
+    note: "Post-market surveillance system, plan, PMS report (class I) or PSUR (IIa-III); PSUR submission via Eudamed (Art. 86(2)) awaits the vigilance module."
+  art-87:
+    kind: obligation
+    requires: [medical-device]
+    roles: [provider]
+    controls: [INC-01, MON-01]
+    note: "Report serious incidents (max. 15 days; 2 days serious public health threat; 10 days death) and field safety corrective actions. Until the Eudamed vigilance module is mandatory, report to national authorities per Directive procedures (Art. 123(3)(d))."
+  art-87.10: {kind: authorities}
+  art-87.11: {kind: authorities}
+  art-88: {kind: obligation, requires: [medical-device], roles: [provider], controls: [MON-01, INC-01], note: "Trend reporting of non-serious incidents; Eudamed channel pending (Art. 123(3)(d))."}
+  art-88.2: {kind: authorities}
+  art-89: {kind: authorities}
+  art-89.1: {kind: obligation, requires: [medical-device], roles: [provider], controls: [INC-01], note: "Investigate serious incidents and cooperate; do not alter the device before informing authorities."}
+  art-90: {kind: authorities}
+  art-91: {kind: authorities}
+  art-92: {kind: authorities}
+  chap-vii.sec-3: {kind: enforcement, note: "Market surveillance; corrective action ordered by authorities."}
+
+  # ---------------------------------------------------------------- Chapters VIII-X
+  chap-viii: {kind: authorities}
+  chap-ix: {kind: authorities}
+  art-113: {kind: enforcement}
+  art-114: {kind: authorities}
+  art-115: {kind: authorities}
+  art-116: {kind: authorities}
+  art-117: {kind: amending}
+  art-118: {kind: amending}
+  art-119: {kind: amending}
+  art-120: {kind: final, note: "Legacy MDD/AIMDD-certified devices may be placed until 31 Dec 2027 (class III, IIb implantables) or 31 Dec 2028 (others) if para. 3c conditions are met; MDR PMS, vigilance and registration still apply (para. 3d)."}
+  art-121: {kind: authorities}
+  art-122: {kind: final}
+  art-123: {kind: final}
+
+  # ---------------------------------------------------------------- Annexes
+  annex-es: {kind: reference, note: "List of annexes."}
+  annex-i:
+    kind: obligation
+    requires: [medical-device]
+    roles: [provider]
+    controls: [SAF-03, MON-01, AGT-08, AGT-03, TRN-04]
+    provisions: [eu-adjacent/mdr]
+    note: "General safety and performance requirements: risk management (Ch. I), software lifecycle, verification/validation and IT security (Section 17), labelling and IFU (Ch. III)."
+  annex-ii: {kind: obligation, requires: [medical-device], roles: [provider], controls: [GOV-01, TRN-04], note: "Technical documentation contents."}
+  annex-iii: {kind: obligation, requires: [medical-device], roles: [provider], controls: [MON-01], note: "Technical documentation on post-market surveillance."}
+  annex-iv: {kind: reference, note: "Content of the EU declaration of conformity (Art. 19)."}
+  annex-v: {kind: reference, note: "CE marking graphic (Art. 20)."}
+  annex-vi: {kind: reference, note: "Registration data and UDI system (Arts. 27, 29, 31); Part C 6.5 covers software UDI."}
+  annex-vii: {kind: authorities, note: "Requirements for notified bodies."}
+  annex-viii:
+    kind: classification
+    requires: [medical-device]
+    roles: [provider]
+    controls: [GOV-02]
+    provisions: [eu-adjacent/mdr]
+    decide: reviewer
+    note: "Rule 11: decision-support software IIa (IIb if serious deterioration, III if death/irreversible harm); monitoring software IIa/IIb; else I. Class IIa+ needs a notified body and makes an AI device high-risk under AI Act Art. 6(1)."
+  annex-ix: {kind: reference, note: "QMS and technical documentation assessment procedure (Art. 52)."}
+  annex-x: {kind: reference, note: "Type-examination procedure (Art. 52)."}
+  annex-xi: {kind: reference, note: "Product conformity verification procedure (Art. 52)."}
+  annex-xii: {kind: authorities, note: "Notified body certificates."}
+  annex-xiii: {kind: reference, note: "Custom-made devices procedure."}
+  annex-xiv: {kind: obligation, requires: [medical-device], roles: [provider], controls: [MON-01, FAI-01], note: "Clinical evaluation (Part A) and post-market clinical follow-up (Part B)."}
+  annex-xv: {kind: obligation, requires: [medical-device], decide: reviewer, controls: [DAT-05, GOV-04], note: "Only sponsors of clinical investigations."}
+  annex-xvi: {kind: scope, note: "Non-medical products covered by Art. 1(2) (e.g. brain stimulation, aesthetic devices)."}
+  annex-xvii: {kind: reference, note: "Correlation table."}

@@ -1,0 +1,25 @@
+{
+  "url": "https://www.legislation.gov.au/C2004A00109/latest/text",
+  "fetched_from": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/word/1 https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/word/2 https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/word/3 https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/word/4",
+  "version": "Compilation No. 168 (C2026C00486), compilation date 2026-10-27",
+  "register_id": "C2026C00486",
+  "compilation_number": "168",
+  "compilation_date": "2026-10-27",
+  "uncompiled_versions": 1,
+  "note": "The Register lists later versions not yet compiled (see unapplied-effects.json); amendments that have commenced after the compilation date are not shown in this text.",
+  "licence": "Based on content from the Federal Register of Legislation at 4 December 2026. For the latest information on Australian Government law please go to https://www.legislation.gov.au. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Changes: reformatted into a tree; tables flattened to text; the cover page, table of contents and endnotes of the compilation omitted. Only the authorised version on the Register is authoritative.",
+  "scope": "Schedule 2 only",
+  "id": "au-acl-text",
+  "regime": "au",
+  "title": "Australian Consumer Law (Schedule 2 to the Competition and Consumer Act 2010 (Cth))",
+  "retrieved": "2026-12-04T10:58:41+00:00",
+  "sha256": "a606269b8d16210c6b3e8a7f46abf41d91fd3d029659112fb7e9a750a85ae94f",
+  "counts": {
+    "act": 1,
+    "chapter": 6,
+    "section": 325,
+    "paragraph": 871,
+    "part": 30,
+    "division": 71
+  }
+}

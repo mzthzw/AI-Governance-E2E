@@ -1,0 +1,185 @@
+# Triage of the Data Protection Act 2018 (revised text, legislation.gov.uk, publisher update 2026-09-30,
+# incorporating DUAA 2025 amendments). Format: laws/README.md.
+# Part 2 supplements the UK GDPR (triaged in uk-gdpr-text). Part 3 binds competent authorities only;
+# Part 4 the intelligence services only. 9 unapplied effects (minor; see unapplied-effects.json).
+instrument: uk-dpa-2018-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Part 1 Preliminary
+  s-1: {kind: reference, note: Overview of the Act.}
+  s-2: {kind: scope}
+  s-3: {kind: definitions}
+
+  # ---------------------------------------------------------------- Part 2 General processing (supplements the UK GDPR)
+  s-4: {kind: scope, note: Part 2 applies to processing to which the UK GDPR applies.}
+  s-5: {kind: definitions}
+  s-6: {kind: definitions}
+  s-7: {kind: definitions}
+  s-8: {kind: scope, note: Interprets the public-task basis in UK GDPR Art. 6(1)(e); relevant only to public bodies and functions under an enactment.}
+  s-9: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-9a: {kind: scope, note: Processing under relevant international law (Schedule A1).}
+  s-10: {kind: obligation, applies_if: [special-category-data], roles: [controller], decide: reviewer, controls: [DAT-05, DAT-01], note: "Art. 9(2)(b),(g),(h),(i),(j) and Art. 10 processing is lawful only if a Schedule 1 condition is met; also covers criminal-offence data (no tag): reviewer to check."}
+  s-10.6: {kind: authorities}
+  s-10.7: {kind: authorities}
+  s-11: {kind: definitions}
+  s-12: {kind: authorities, note: Power to cap SAR fees; no regulations bind controllers unless made.}
+  s-13: {kind: obligation, requires: [consumer-reporting-agency], roles: [controller], controls: [ADM-02], note: "Only where the controller is a credit reference agency (CCA 1974 s.145(8)): SAR scope and s.159 CCA statement."}
+  s-13a: {kind: authorities}
+  s-14: {kind: reference, note: Repealed (text omitted in the revised version). ADM safeguards now in UK GDPR Arts. 22A-22D.}
+  s-15: {kind: scope, note: Signposts Schedules 2-4 exemptions.}
+  s-16: {kind: authorities}
+  s-17: {kind: authorities}
+  s-17a: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-17b: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-17c: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-18: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-19: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-20: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-21: {kind: definitions}
+  s-22: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-23: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-24: {kind: scope, note: Manual unstructured data held by FOI public authorities.}
+  s-25: {kind: scope}
+  s-26: {kind: scope, note: National security and defence exemption.}
+  s-27: {kind: authorities, note: Ministerial national security certificates.}
+  s-28: {kind: scope}
+
+  # ---------------------------------------------------------------- Part 3 Law enforcement processing
+
+  # Binds only competent authorities (s.30, Sch 7) and their processors processing for law enforcement purposes (s.31).
+  part-3: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, note: "Only competent authorities (s.30 / Sch 7) and their processors, for the law enforcement purposes (s.31)."}
+  s-29: {kind: scope}
+  s-30: {kind: definitions}
+  s-31: {kind: definitions}
+  s-32: {kind: definitions}
+  s-33: {kind: definitions}
+  part-3.chap-2: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [DAT-01, DAT-02, DAT-03], note: Six LE data protection principles; sensitive processing needs Sch 8 condition and policy document (s.42).}
+  s-42: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [DAT-05, DAT-01], note: "Sensitive processing: consent or strictly necessary with a Sch 8 condition, plus an appropriate policy document."}
+  s-42a: {kind: authorities}
+  s-43: {kind: scope}
+  s-45a: {kind: scope, note: LPP exemption.}
+  part-3.chap-3: {kind: right, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [ADM-02, TRN-05], note: "LE data subject rights: information, access, rectification, erasure/restriction."}
+  s-49: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-50: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-50a: {kind: definitions, note: Solely automated = no meaningful human involvement; significant = adverse legal or similarly significant effect.}
+  s-50b: {kind: prohibition, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [ADM-01, HOV-01], note: Significant solely automated LE decisions based on sensitive processing restricted.}
+  s-50c: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [ADM-01, HOV-01], note: "Safeguards for significant solely automated LE decisions: inform, representations, human intervention, contest."}
+  s-50d: {kind: authorities}
+  s-51: {kind: enforcement, note: Exercise of rights through the Commission where restricted.}
+  s-54: {kind: definitions}
+  part-3.chap-4: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [GOV-01, DAT-01], note: LE controller and processor duties.}
+  s-55: {kind: scope}
+  s-57: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [DAT-02]}
+  s-59: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [GOV-05]}
+  s-61: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [GOV-01]}
+  s-62: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [LOG-01], note: "Logs of collection, alteration, consultation, disclosure, combination and erasure in automated systems."}
+  s-64: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [GOV-04]}
+  s-65: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [GOV-04]}
+  s-66: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [AGT-01, AGT-04]}
+  s-67: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [INC-01]}
+  s-68: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [INC-01]}
+  s-71a: {kind: reference, note: Codes of conduct (voluntary).}
+  part-3.chap-5: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [DAT-06], note: Transfers of LE personal data to third countries.}
+  s-74: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-74a: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-72: {kind: definitions}
+  s-74aa: {kind: authorities}
+  s-74ab: {kind: authorities}
+  s-74b: {kind: authorities}
+  s-78a: {kind: scope}
+  s-79: {kind: authorities}
+  s-80: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [DAT-06]}
+  s-81: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [INC-01], note: Mechanisms to encourage reporting of infringements (whistleblowing).}
+
+  # ---------------------------------------------------------------- Part 4 Intelligence services processing
+  part-4: {kind: authorities, note: Binds the intelligence services (and competent authorities under a s.82A designation notice) only; not commercial operators.}
+
+  # ---------------------------------------------------------------- Part 5 The Information Commission
+  part-5: {kind: authorities}
+  s-123: {kind: authorities, provisions: [uk/aadc], note: Duty to prepare the Age-appropriate design code; its effect is s.127.}
+  s-127: {kind: enforcement, note: Codes are admissible and must be taken into account by courts and the Commission.}
+  s-137: {kind: obligation, applies_if: [personal-data], roles: [controller], decide: reviewer, note: Data protection fee under the Data Protection (Charges and Information) Regulations 2018; check exemptions.}
+  s-114: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-128: {kind: reference, note: Repealed (text omitted in the revised version).}
+  s-141: {kind: reference, note: Repealed (text omitted in the revised version).}
+
+  # ---------------------------------------------------------------- Part 6 Enforcement
+  part-6: {kind: enforcement}
+  s-144: {kind: enforcement, note: "Offence: false statement in response to an information notice; only arises on receipt of a notice."}
+  s-148: {kind: enforcement, note: "Offence: destroying or falsifying information sought by a notice."}
+  s-148c: {kind: enforcement, note: "Offence: false statement in response to an interview notice."}
+  s-164a: {kind: obligation, applies_if: [personal-data], roles: [controller], applies_from: 2026-06-19, controls: [ADM-02, TRN-05], note: "Complaints to controllers: facilitate (e.g. electronic form), acknowledge within 30 days, respond without undue delay. In force 19 Jun 2026 (SI 2026/82), complaints received from that date."}
+  s-164b: {kind: authorities, note: Power to require controllers to report complaint numbers; binds only once regulations are made.}
+  s-170: {kind: prohibition, applies_if: [personal-data], controls: [DAT-01, AGT-01], note: "Offence for any person to obtain, disclose, procure or retain personal data without the controller's consent (e.g. agents scraping or exfiltrating data)."}
+  s-171: {kind: prohibition, applies_if: [personal-data], controls: [DAT-02, DAT-04], note: "Offence to re-identify de-identified personal data without the controller's consent; s.172 testing defence."}
+  s-172: {kind: enforcement, note: Conditions for the effectiveness-testing defence to s.171.}
+  s-173: {kind: prohibition, applies_if: [personal-data], roles: [controller], controls: [ADM-02], note: "Offence for a controller (or its staff) to alter, erase or conceal data to prevent disclosure under a subject access or portability request."}
+  s-181: {kind: definitions}
+
+  # ---------------------------------------------------------------- Part 7 Supplementary and final
+  part-7: {kind: reference}
+  s-182: {kind: authorities}
+  s-183: {kind: authorities}
+  s-183a: {kind: scope}
+  s-183b: {kind: scope}
+  s-184: {kind: prohibition, applies_if: [employment, consumer-facing, insurance], decide: reviewer, controls: [DAT-05, FAI-02], note: "Offence to require a person to produce a relevant record (Sch 18, e.g. criminal records via SAR) for recruitment, employment or as a condition of services."}
+  s-185: {kind: prohibition, applies_if: [insurance, employment, healthcare], decide: reviewer, controls: [DAT-05], note: Contract terms requiring an individual to supply health records obtained by SAR are void.}
+  s-186: {kind: scope}
+  s-186a: {kind: scope}
+  s-187: {kind: enforcement, note: Representation of data subjects by not-for-profit bodies.}
+  s-188: {kind: enforcement, note: Representation of data subjects by not-for-profit bodies.}
+  s-189: {kind: authorities}
+  s-190: {kind: authorities}
+  s-191: {kind: authorities}
+  s-192: {kind: authorities}
+  s-193: {kind: authorities}
+  s-194: {kind: obligation, applies_if: [public-sector], decide: reviewer, note: Must have regard to the Framework for Data Processing by Government when processing within its scope (DEA 2017 / government functions).}
+  s-195: {kind: authorities}
+  s-196: {kind: enforcement}
+  s-197: {kind: enforcement}
+  s-198: {kind: enforcement}
+  s-199: {kind: enforcement}
+  s-201: {kind: enforcement}
+  s-202: {kind: enforcement}
+  s-203: {kind: enforcement}
+  s-200: {kind: authorities}
+  s-204: {kind: definitions}
+  s-205: {kind: definitions}
+  s-206: {kind: definitions}
+  s-207: {kind: scope, note: Territorial application follows UK GDPR Art. 3 for Part 2.}
+  s-208: {kind: scope}
+  s-209: {kind: scope}
+  s-210: {kind: scope}
+  s-211: {kind: amending}
+  s-212: {kind: final}
+  s-213: {kind: final}
+  s-214: {kind: final}
+  s-215: {kind: final}
+
+  # ---------------------------------------------------------------- Schedules
+  sch-a1: {kind: scope}
+  sch-1: {kind: obligation, applies_if: [special-category-data], roles: [controller], decide: reviewer, controls: [DAT-05, DAT-01], note: Permissive conditions for special-category and criminal-offence data; reviewer confirms which condition is relied on and that it is met.}
+  sch-1.part-4: {kind: obligation, applies_if: [special-category-data], roles: [controller], decide: reviewer, controls: [DAT-05, DAT-03], note: Appropriate policy document (retention and erasure policies) and Art. 30 record entries where a Part 1-3 condition requiring one is relied on.}
+  sch-2: {kind: scope, note: "Exemptions from UK GDPR transparency and rights (Arts 13-21, 34); relevant only if the controller relies on one, record it."}
+  sch-3: {kind: scope, note: "Restrictions for health, social work, education and child abuse data; para. 6 needs a health professional's opinion before withholding health data."}
+  sch-4: {kind: scope, note: Restrictions where disclosure is prohibited by other enactments.}
+  sch-5: {kind: authorities}
+  sch-6: {kind: reference, note: Repealed (text omitted in the revised version).}
+  sch-7: {kind: scope, note: List of competent authorities for Part 3.}
+  sch-8: {kind: obligation, requires: [law-enforcement], roles: [controller, processor], decide: reviewer, controls: [DAT-05], note: Conditions for sensitive processing under Part 3.}
+  sch-9: {kind: authorities}
+  sch-10: {kind: authorities}
+  sch-11: {kind: authorities}
+  sch-12: {kind: reference, note: Repealed (text omitted in the revised version).}
+  sch-12a: {kind: authorities}
+  sch-13: {kind: authorities}
+  sch-14: {kind: authorities}
+  sch-15: {kind: enforcement}
+  sch-16: {kind: enforcement}
+  sch-17: {kind: authorities}
+  sch-18: {kind: definitions, note: Relevant records for s.184.}
+  sch-19: {kind: amending}
+  sch-19.part-4: {kind: final}
+  sch-20: {kind: final}
+  sch-21: {kind: final}

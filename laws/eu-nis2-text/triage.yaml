@@ -1,0 +1,129 @@
+# Triage of Directive (EU) 2022/2555 (NIS2), consolidated 27 Dec 2022.
+# Format: laws/README.md. A directive: duties bind entities through national transposing law,
+# due by 17 Oct 2024 and applicable from 18 Oct 2024 (Art. 41); several Member States transposed
+# late, so check the national act. Only essential and important entities (Annex I/II sectors,
+# usually medium-sized or larger, Art. 2-3) are bound; most of the text addresses authorities.
+# Annex I covers e.g. cloud computing, data centre and managed (security) service providers;
+# Annex II covers online marketplaces, online search engines and social networking platforms.
+instrument: eu-nis2-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope}
+  art-2:
+    kind: classification
+    applies_if: [essential-entity, critical-infrastructure, online-platform, search-service]
+    decide: reviewer
+    controls: [GOV-02]
+    note: "Size-cap rule (medium-sized or larger) for Annex I/II entity types, with size-independent exceptions (para. 2-4). Record whether the organisation is in scope in the relevant Member State."
+  art-2.5: {kind: authorities}
+  art-2.6: {kind: scope}
+  art-2.7: {kind: scope}
+  art-2.8: {kind: authorities}
+  art-2.9: {kind: scope}
+  art-2.10: {kind: scope}
+  art-2.11: {kind: scope}
+  art-2.12: {kind: scope}
+  art-2.13: {kind: scope}
+  art-2.14: {kind: scope}
+  art-3:
+    kind: classification
+    applies_if: [essential-entity, critical-infrastructure, online-platform, search-service]
+    decide: reviewer
+    controls: [GOV-02]
+    note: "Essential vs important entity: drives the supervisory regime (Arts. 32-33) and fine levels."
+  art-3.3: {kind: authorities}
+  art-3.4:
+    kind: obligation
+    requires: [essential-entity]
+    decide: reviewer
+    controls: [GOV-01]
+    note: "Submit entity information (name, address, sector, contacts, IP ranges, Member States) to the competent authority and update it within two weeks of changes."
+  art-3.5: {kind: authorities}
+  art-3.6: {kind: authorities}
+  art-4: {kind: scope, note: "Sector-specific Union acts (e.g. DORA) with equivalent requirements take precedence."}
+  art-5: {kind: scope}
+  art-6: {kind: definitions}
+
+  # ---------------------------------------------------------------- Chapters II, III
+  chap-ii: {kind: authorities}
+  chap-iii: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter IV
+  art-20:
+    kind: obligation
+    requires: [essential-entity]
+    decide: reviewer
+    controls: [GOV-01, GOV-06]
+    note: "Management body approves and oversees cyber risk measures, can be held liable, and must follow training. Via national transposition."
+  art-21:
+    kind: obligation
+    requires: [essential-entity]
+    decide: reviewer
+    controls: [AGT-01, AGT-03, AGT-04, AGT-08, GOV-05, INC-01, LOG-01, MON-01]
+    note: "All-hazards cyber risk-management measures (para. 2 points a-j), incl. supply-chain security covering AI model and tool suppliers. Via national transposition."
+  art-21.5: {kind: authorities, note: "Commission implementing acts (Reg. 2024/2690 for digital infrastructure and digital providers)."}
+  art-22: {kind: authorities}
+  art-23:
+    kind: obligation
+    requires: [essential-entity]
+    decide: reviewer
+    controls: [INC-01]
+    note: "Significant incidents: early warning within 24h, notification within 72h, final report within one month (para. 4); inform affected recipients (paras. 1-2). Via national transposition."
+  art-23.3: {kind: definitions, note: "When an incident is significant."}
+  art-23.5: {kind: authorities}
+  art-23.6: {kind: authorities}
+  art-23.7: {kind: authorities}
+  art-23.8: {kind: authorities}
+  art-23.9: {kind: authorities}
+  art-23.10: {kind: authorities}
+  art-23.11: {kind: authorities}
+  art-24:
+    kind: obligation
+    requires: [essential-entity]
+    decide: reviewer
+    controls: [GOV-05]
+    note: "Only where the Member State or a Commission delegated act requires certified ICT products, services or processes."
+  art-24.2: {kind: authorities}
+  art-24.3: {kind: authorities}
+  art-25: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter V
+  art-26: {kind: scope, note: "Jurisdiction: Member State of establishment; main establishment for digital infrastructure and digital providers."}
+  art-26.3: {kind: obligation, requires: [essential-entity], decide: reviewer, controls: [GOV-01], note: "Digital providers/infrastructure not established in the EU but offering services there: designate an EU representative."}
+  art-26.5: {kind: authorities}
+  art-27: {kind: authorities}
+  art-27.2: {kind: obligation, requires: [essential-entity], decide: reviewer, controls: [GOV-01], note: "Only DNS, TLD, cloud, data centre, CDN, managed (security) service providers, marketplaces, search engines, social networks: register with the competent authority."}
+  art-27.3: {kind: obligation, requires: [essential-entity], decide: reviewer, controls: [GOV-01], note: "Notify changes to registered information within three months."}
+  art-28: {kind: obligation, requires: [essential-entity], decide: reviewer, controls: [DAT-01], note: "Only TLD name registries and domain name registration services."}
+
+  # ---------------------------------------------------------------- Chapter VI
+  chap-vi: {kind: reference, note: "Voluntary information sharing and notifications."}
+  art-29.4: {kind: obligation, requires: [essential-entity], decide: reviewer, controls: [INC-01], note: "Notify the competent authority of participation in information-sharing arrangements."}
+  art-29.5: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapters VII-IX
+  chap-vii: {kind: enforcement}
+  art-37: {kind: authorities}
+  chap-viii: {kind: authorities}
+  chap-ix: {kind: final}
+  art-40: {kind: authorities}
+  art-41: {kind: final, note: "Transposition by 17 Oct 2024; national measures apply from 18 Oct 2024."}
+  art-42: {kind: amending}
+  art-43: {kind: amending}
+
+  # ---------------------------------------------------------------- Annexes
+  annex-i:
+    kind: classification
+    applies_if: [essential-entity, critical-infrastructure]
+    decide: reviewer
+    controls: [GOV-02]
+    note: "Sectors of high criticality, incl. digital infrastructure (cloud, data centres, CDNs) and ICT service management (B2B)."
+  annex-ii:
+    kind: classification
+    applies_if: [essential-entity, online-platform, search-service]
+    decide: reviewer
+    controls: [GOV-02]
+    note: "Other critical sectors, incl. digital providers (online marketplaces, search engines, social networking platforms) and manufacturing."
+  annex-iii: {kind: reference}

@@ -1,0 +1,144 @@
+# Triage of the Online Safety Act 2021 (Cth), Federal Register of Legislation, Compilation No. 4
+# (C2026C00396), compilation date 12 Sep 2026. Format: laws/README.md.
+#
+# Not in this text: the Online Safety Amendment (Digital Duty of Care) Act 2026, which the Register
+# lists as amending the Act from 3 Dec 2026 (Sch. 1 items 1-24, 26-91) and 2 Dec 2027 (Sch. 2-3) but
+# has not compiled yet (see unapplied-effects.json). It commenced in part the day before this import:
+# review its text before relying on this triage for platforms.
+#
+# Services: "social media service" (s. 13), "relevant electronic service" (s. 13A, end-user to
+# end-user communication incl. messaging and online games) and "designated internet service"
+# (s. 14, almost any other service giving Australian end-users access to material, which includes
+# public generative AI chatbots and image generators). The obligations that bite in practice are
+# the registered industry codes and industry standards (s. 146; e.g. eSafety's standard for
+# designated internet services covering generative AI), and notice-based removal duties.
+# Roles: the OSA "provider" of the service; mapped to [provider, deployer, operator].
+instrument: au-osa-text
+rules:
+  root: {kind: reference}
+
+  part-1: {kind: definitions}
+  s-1: {kind: final}
+  s-2: {kind: final}
+  s-3: {kind: reference}
+  s-4: {kind: reference}
+  s-13:
+    kind: classification
+    applies_if: [user-to-user-service, online-platform, chatbot, generates-media, generates-text-public]
+    decide: reviewer
+    controls: [GOV-02]
+    provisions: [au/osa]
+    note: "Classify the service for Australian end-users: social media service (s. 13), relevant electronic service (s. 13A) or designated internet service (s. 14). A public genAI chatbot is at least a designated internet service; one with user-to-user sharing may be a social media or relevant electronic service."
+  s-13a: {kind: definitions}
+  s-14: {kind: definitions}
+  s-22: {kind: scope}
+  s-23: {kind: scope}
+  s-24: {kind: reference}
+
+  part-2: {kind: authorities}
+  part-3: {kind: authorities, note: "Complaints to and investigations by the eSafety Commissioner."}
+
+  # ---------------------------------------------------------------- Part 4 Basic online safety expectations
+  part-4: {kind: authorities}
+  s-45:
+    kind: obligation
+    applies_if: [user-to-user-service, online-platform, chatbot, generates-media]
+    roles: [provider, deployer, operator]
+    decide: reviewer
+    controls: [SAF-01, DAT-05]
+    provisions: [au/osa]
+    note: "Basic Online Safety Expectations (Ministerial determination) for social media, relevant electronic and designated internet services, incl. expectations about generative AI features. Not directly enforceable; reporting on them is (ss. 49-62)."
+  s-46: {kind: reference, note: "Core expectations that any BOSE determination must include."}
+  s-50: {kind: obligation, applies_if: [user-to-user-service, online-platform, chatbot, generates-media], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, GOV-01], note: "Only if given a periodic reporting notice."}
+  s-53: {kind: obligation, applies_if: [user-to-user-service, online-platform, chatbot, generates-media], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, GOV-01], note: "Only if covered by a periodic reporting determination."}
+  s-57: {kind: obligation, applies_if: [user-to-user-service, online-platform, chatbot, generates-media], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, GOV-01], note: "Only if given a non-periodic reporting notice."}
+  s-60: {kind: obligation, applies_if: [user-to-user-service, online-platform, chatbot, generates-media], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, GOV-01], note: "Only if covered by a non-periodic reporting determination."}
+  s-63: {kind: reference}
+
+  # ---------------------------------------------------------------- Part 4A Social media minimum age
+  part-4a: {kind: authorities}
+  s-63a: {kind: reference}
+  s-63b: {kind: reference}
+  s-63c:
+    kind: classification
+    applies_if: [user-to-user-service, online-platform]
+    decide: reviewer
+    controls: [GOV-02]
+    provisions: [au/osa]
+    note: "Age-restricted social media platform: a significant purpose is online social interaction between end-users who can link, interact and post (or specified by rules); exclusions in s. 63C(6) and rules. If it is one, set the age-restricted-social-media tag, which drives ss. 63D-63H."
+  s-63d:
+    kind: obligation
+    requires: [age-restricted-social-media]
+    roles: [provider, deployer, operator]
+    controls: [DAT-05, SAF-01]
+    provisions: [au/osa]
+    note: "Take reasonable steps to prevent under-16s having accounts on an age-restricted social media platform. Effective from the day set by Ministerial instrument (s. 63E; reported as 10 Dec 2025, not shown in this text)."
+  s-63da: {kind: prohibition, requires: [age-restricted-social-media], roles: [provider, deployer, operator], controls: [DAT-01, DAT-02], provisions: [au/osa], note: "Age assurance must not collect specified information (e.g. government ID) except as permitted."}
+  s-63db: {kind: prohibition, requires: [age-restricted-social-media], roles: [provider, deployer, operator], controls: [DAT-01, DAT-02], provisions: [au/osa], note: "Must not require government-issued ID or Digital ID as the only age assurance option."}
+  s-63e: {kind: final}
+  s-63f: {kind: obligation, requires: [age-restricted-social-media, personal-data], roles: [provider, deployer, operator], controls: [DAT-01, DAT-03], provisions: [au/osa], note: "Information collected for age assurance: purpose limitation, consent for other uses, destruction after use (interference with privacy under the Privacy Act)."}
+  s-63h: {kind: obligation, requires: [age-restricted-social-media], roles: [provider, deployer, operator], decide: reviewer, controls: [GOV-01], note: "Only if given an information notice by the Commissioner."}
+
+  # ---------------------------------------------------------------- Parts 5-8 removal schemes
+  part-5: {kind: authorities}
+  s-67: {kind: obligation, applies_if: [user-to-user-service, online-platform, intermediary-service], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, INC-01], provisions: [au/osa], note: "Remove cyber-bullying material targeted at an Australian child within 24 hours of a removal notice."}
+  s-71: {kind: reference, note: "End-user notices bind end-users."}
+  part-6: {kind: authorities}
+  s-75: {kind: prohibition, applies_if: [generates-media, user-to-user-service], decide: reviewer, controls: [SAF-01], provisions: [au/osa], note: "End-users must not post or threaten to post an intimate image (incl. digitally altered or generated images) without consent. Binds end-users; relevant to the design of image-generation and sharing features."}
+  s-80: {kind: obligation, applies_if: [user-to-user-service, online-platform, intermediary-service, generates-media], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, INC-01], provisions: [au/osa], note: "Remove non-consensual intimate images within 24 hours of a removal notice."}
+  s-83: {kind: obligation, applies_if: [user-to-user-service, generates-media], decide: reviewer, controls: [SAF-01], note: "Only if given a remedial direction."}
+  s-86: {kind: scope}
+  part-7: {kind: authorities}
+  s-91: {kind: obligation, applies_if: [user-to-user-service, online-platform, intermediary-service], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, INC-01], provisions: [au/osa], note: "Remove cyber-abuse material targeted at an Australian adult within 24 hours of a removal notice."}
+  part-8: {kind: authorities, note: "Blocking of abhorrent violent conduct material (ISPs)."}
+  s-103: {kind: reference, note: "Internet service providers only."}
+  s-104: {kind: scope}
+
+  # ---------------------------------------------------------------- Part 9 Online content scheme
+  part-9: {kind: authorities}
+  s-106: {kind: definitions}
+  s-107: {kind: definitions}
+  s-108: {kind: definitions}
+  s-111: {kind: obligation, applies_if: [user-to-user-service, online-platform, intermediary-service, generates-media, chatbot], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, INC-01], provisions: [au/osa], note: "Remove class 1 material (refused classification, e.g. CSAM, pro-terror) within 24 hours of a removal notice; can be given to designated internet services incl. genAI services."}
+  s-116: {kind: obligation, applies_if: [user-to-user-service, online-platform, intermediary-service, generates-media], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, INC-01], provisions: [au/osa], note: "Remove class 2 material hosted in Australia on notice."}
+  s-121: {kind: obligation, applies_if: [user-to-user-service, online-platform, intermediary-service, generates-media], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01, DAT-05], provisions: [au/osa], note: "Put class 2 material behind a restricted access system on notice."}
+  s-125: {kind: reference, note: "Search engine providers only (link deletion)."}
+  s-129: {kind: reference, note: "App distribution services only."}
+  part-9.div-7.sdiv-a: {kind: definitions}
+  s-137: {kind: reference}
+  s-138: {kind: reference}
+  s-139: {kind: reference}
+  s-143:
+    kind: obligation
+    applies_if: [user-to-user-service, online-platform, intermediary-service, chatbot, generates-media, search-service]
+    roles: [provider, deployer, operator]
+    decide: reviewer
+    controls: [SAF-01, DAT-05]
+    provisions: [au/osa]
+    note: "Comply with a direction to comply with a registered industry code for your section of the online industry (Phase 1 class 1 codes; Phase 2 age-restricted material codes incl. AI companion chatbots). Codes themselves bind on registration; check which apply."
+  s-146:
+    kind: obligation
+    applies_if: [user-to-user-service, online-platform, intermediary-service, chatbot, generates-media, search-service]
+    roles: [provider, deployer, operator]
+    decide: reviewer
+    controls: [SAF-01, DAT-05, MON-01]
+    provisions: [au/osa]
+    note: "Must comply with any registered industry standard for the section of the online industry (e.g. the Designated Internet Services standard covering high-impact generative AI services: CSAM and pro-terror safeguards). Identify the applicable codes and standards on the eSafety register."
+  s-149: {kind: authorities}
+  s-150: {kind: reference}
+  s-153: {kind: obligation, applies_if: [user-to-user-service, online-platform, intermediary-service, chatbot, generates-media], roles: [provider, deployer, operator], decide: reviewer, controls: [SAF-01], note: "Comply with service provider rules (determinations) applying to the service."}
+  part-9.div-9: {kind: enforcement}
+
+  # ---------------------------------------------------------------- Parts 10-16
+  part-10: {kind: enforcement}
+  part-11: {kind: authorities}
+  part-12: {kind: authorities}
+  part-13: {kind: authorities}
+  s-195: {kind: obligation, applies_if: [user-to-user-service, online-platform, intermediary-service, chatbot], roles: [provider, deployer, operator], decide: reviewer, controls: [GOV-01, LOG-01], note: "Only if given an end-user identity information notice."}
+  part-14: {kind: authorities}
+  part-15: {kind: authorities}
+  part-16: {kind: reference}
+  s-220: {kind: enforcement}
+  s-220a: {kind: enforcement}
+  s-235: {kind: scope, note: "Hosting and internet service providers: no liability for unknowingly hosting content (State/Territory laws displaced)."}
+  s-240: {kind: final}

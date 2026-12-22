@@ -1,0 +1,103 @@
+# Triage of Regulation (EU) 2023/988 (General Product Safety Regulation), consolidated 29 May 2026
+# (incl. Arts. 8a-8c inserted by Regulation (EU) 2024/2747, Internal Market Emergency and Resilience Act).
+# Format: laws/README.md. Dates: Art. 52 (applies from 13 Dec 2024).
+# Scope: consumer products not covered by specific Union safety law (Art. 2(1)); for products under
+# harmonisation legislation (e.g. CRA, MDR, AI Act high-risk) only residual risks and selected chapters apply.
+# Whether standalone software/AI is a 'product' (Art. 3(1)) is unsettled: hence decide: reviewer.
+instrument: eu-gpsr-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope}
+  art-2:
+    kind: classification
+    requires: [consumer-facing]
+    applies_if: [connected-product, digital-product]
+    decide: reviewer
+    controls: [GOV-02]
+    note: "Is the system (or the device it runs on) a consumer product under Art. 3(1), and which risks are not covered by sector law (Art. 2(1))? Clearly covers consumer devices with AI; standalone software is unsettled."
+  art-3: {kind: definitions, note: "Product includes items supplied in the context of a service; safe product; substantial modification."}
+  art-4: {kind: scope, note: "Online offers targeted at EU consumers are made available on the market."}
+
+  # ---------------------------------------------------------------- Chapter II
+  art-5:
+    kind: obligation
+    requires: [consumer-facing]
+    applies_if: [connected-product, digital-product]
+    roles: [provider, importer, distributor]
+    decide: reviewer
+    controls: [SAF-01, MON-01, AGT-08]
+    note: "Place or make available only safe products."
+  art-6: {kind: reference, note: "Safety criteria incl. vulnerable consumers (1(e)), cybersecurity (1(g)) and evolving, learning and predictive functionalities (1(h)). Read with Art. 5."}
+  art-7: {kind: reference, note: "Presumption of conformity via standards."}
+  art-8: {kind: reference}
+  art-8a: {kind: scope, note: "Arts. 8b-8c apply only in an internal market emergency mode for designated crisis-relevant goods."}
+  art-8b: {kind: authorities}
+  art-8c: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter III
+  chap-iii: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], decide: reviewer}
+  art-9:
+    kind: obligation
+    requires: [consumer-facing]
+    applies_if: [connected-product, digital-product]
+    roles: [provider]
+    decide: reviewer
+    controls: [GOV-04, MON-01, TRN-04, INC-01, SAF-01]
+    note: "Manufacturer: internal risk analysis and technical documentation, identification and contact details, instructions and safety info, corrective action and alerts for dangerous products, complaint channel and register."
+  art-9.9: {kind: authorities}
+  art-10: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [provider], decide: reviewer, note: "Only if an authorised representative is appointed."}
+  art-11: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [importer], decide: reviewer, controls: [GOV-05]}
+  art-12: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [distributor], decide: reviewer, controls: [GOV-05]}
+  art-13: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], decide: reviewer, controls: [GOV-05], note: "Rebranding or substantial modification (incl. by digital means, para. 3) makes the person a manufacturer."}
+  art-14: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [provider, importer, distributor], decide: reviewer, controls: [GOV-01, MON-01]}
+  art-15: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [provider, importer, distributor], decide: reviewer, controls: [INC-01]}
+  art-16: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [provider, importer, distributor], decide: reviewer, controls: [GOV-01], note: "An EU-established responsible economic operator is required for products placed on the EU market."}
+  art-17: {kind: authorities}
+  art-18: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], decide: reviewer, note: "Only once a delegated act designates the product category for a traceability system."}
+  art-18.3: {kind: authorities}
+  art-18.5: {kind: authorities}
+  art-19: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [provider, importer, distributor], decide: reviewer, controls: [TRN-04], note: "Online offers must show manufacturer, responsible person, product identification and safety warnings."}
+  art-20: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [provider, importer, distributor], decide: reviewer, controls: [INC-01], note: "Notify accidents causing death or serious health effects via the Safety Business Gateway."}
+  art-21: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter IV
+  art-22:
+    kind: obligation
+    requires: [online-platform]
+    decide: reviewer
+    controls: [INC-01, SAF-01]
+    note: "Only providers of online marketplaces letting consumers conclude distance contracts for products: contact points, safety processes, orders within 2 working days, notices within 3 working days, recalls."
+  art-22.4: {kind: obligation, requires: [online-platform], decide: reviewer, note: "Act on authority orders to remove dangerous product offers within 2 working days; the powers themselves are national."}
+
+  # ---------------------------------------------------------------- Chapters V-VII
+  chap-v: {kind: authorities}
+  chap-vi: {kind: authorities}
+  chap-vii: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter VIII
+  art-33: {kind: authorities}
+  art-34: {kind: authorities}
+  art-35: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product, online-platform], decide: reviewer, controls: [INC-01], note: "Directly notify affected consumers of recalls and safety warnings; use registration/loyalty data for that."}
+  art-35.3: {kind: authorities}
+  art-36: {kind: obligation, requires: [consumer-facing], applies_if: [connected-product, digital-product, online-platform], decide: reviewer, controls: [INC-01]}
+  art-36.3: {kind: authorities}
+  art-37: {kind: right, requires: [consumer-facing], applies_if: [connected-product, digital-product], roles: [provider, importer, distributor], decide: reviewer, controls: [INC-01], note: "Consumer remedy on recall: choice of at least two of repair, replacement, refund."}
+  art-38: {kind: authorities}
+  art-39: {kind: enforcement}
+
+  # ---------------------------------------------------------------- Chapters IX-XI
+  chap-ix: {kind: authorities}
+  chap-x: {kind: authorities}
+  art-43: {kind: reference}
+  art-44: {kind: enforcement}
+  art-45: {kind: authorities}
+  art-46: {kind: authorities}
+  art-47: {kind: authorities}
+  art-48: {kind: amending}
+  art-49: {kind: amending}
+  art-50: {kind: final}
+  art-51: {kind: final}
+  art-52: {kind: final}
+  annex-1: {kind: reference, note: "Correlation table."}

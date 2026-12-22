@@ -1,0 +1,21 @@
+{
+  "url": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+  "fetched_from": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592&section=xml",
+  "licence": "© His Majesty the King in right of Canada, represented by the President of the Treasury Board. Canada.ca terms and conditions: unless otherwise specified, the materials may be reproduced in whole or in part for non-commercial purposes, in any format, without charge or further permission, provided due diligence is exercised to ensure accuracy, the complete title and author are indicated, and the reproduction is indicated to be a copy of the version available at the source URL; commercial redistribution requires prior written permission.",
+  "version": "current version, date modified 2025-06-24 (versionID 4)",
+  "form": "Treasury Board policy instrument (directive), not legislation",
+  "id": "ca-dadm-text",
+  "regime": "ca",
+  "title": "Treasury Board Directive on Automated Decision-Making",
+  "retrieved": "2026-12-04T10:54:23+00:00",
+  "sha256": "44d4b38ba7ed8f4f3a9d25a0485ed9d67ad90d17fe5554908690dab21d073ec7",
+  "counts": {
+    "act": 1,
+    "chapter": 10,
+    "section": 46,
+    "paragraph": 15,
+    "subchapter": 7,
+    "heading": 13,
+    "annex": 3
+  }
+}

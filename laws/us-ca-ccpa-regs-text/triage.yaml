@@ -1,0 +1,159 @@
+# Triage of the CCPA regulations (Cal. Code Regs., tit. 11, sec. 7000 et seq.), consolidated
+# text published by the California Privacy Protection Agency, effective 1 Jan 2026, incl. the
+# 2025 rulemaking on automated decisionmaking technology (ADMT), risk assessments and
+# cybersecurity audits. Most articles restate long-standing duties already in force; the
+# document does not state when each was first effective, so only dates printed in the text are
+# recorded: ADMT compliance by 1 Jan 2027 (7200(b)); risk assessments before initiating
+# listed processing from the regulations' effective date (1 Jan 2026), with pre-2026 processing
+# assessed by 31 Dec 2027 (7155(b)) and first submissions by 1 Apr 2028 (7157(a)); first
+# cybersecurity audit reports 1 Apr 2028/2029/2030 by revenue band (7121(a)).
+# Scope: the regulations bind a CCPA "business" (Civ. Code 1798.140(d)); that threshold is
+# decided at the statute (us-ca-ccpa-text, s-1798.140.d). Duties here are conditioned on the
+# personal-data tag and the controller role (service providers/contractors: processor).
+instrument: us-ca-ccpa-regs-text
+rules:
+  root: {kind: reference}
+  art-1: {kind: reference}
+  s-7000: {kind: scope, note: "Violation of the regulations is a violation of the CCPA."}
+  s-7001: {kind: definitions, note: "Incl. 'automated decisionmaking technology' (e): technology that processes personal information and uses computation to replace or substantially replace human decisionmaking; 'significant decision' (ddd): financial/lending, housing, education, employment or compensation, healthcare."}
+  s-7002:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [controller]
+    controls: [DAT-01, DAT-02]
+    provisions: [us-ca/ccpa]
+    note: "Collection and use must be reasonably necessary and proportionate to purposes consistent with consumers' reasonable expectations; other purposes need consent."
+  s-7003: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [TRN-05], provisions: [us-ca/ccpa], note: "Disclosures easy to read, accessible, in the languages used with consumers; links conspicuous."}
+  s-7004: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [SAF-02, ADM-02], provisions: [us-ca/ccpa], note: "Request and consent methods must be symmetric and free of dark patterns; consent obtained through dark patterns is not consent."}
+
+  art-2: {kind: reference}
+  s-7010: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [TRN-05], provisions: [us-ca/ccpa]}
+  s-7011: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [TRN-05], provisions: [us-ca/ccpa], note: "Privacy policy contents, incl. categories, sources, purposes, rights and how to exercise them."}
+  s-7012: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [TRN-05], provisions: [us-ca/ccpa], note: "Notice at collection at or before the point of collection (e.g. in the chat interface before prompts are collected)."}
+  s-7013: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-03], provisions: [us-ca/ccpa]}
+  s-7014: {kind: obligation, applies_if: [personal-data, special-category-data], roles: [controller], controls: [ADM-03, DAT-05], provisions: [us-ca/ccpa]}
+  s-7015: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-03], provisions: [us-ca/ccpa]}
+  s-7016: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [TRN-05], provisions: [us-ca/ccpa]}
+
+  art-3: {kind: reference}
+  s-7020: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-02], provisions: [us-ca/ccpa]}
+  s-7021: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-02], provisions: [us-ca/ccpa], note: "Confirm receipt within 10 business days; respond within 45 calendar days."}
+  s-7022: {kind: right, applies_if: [personal-data], roles: [controller, processor], controls: [ADM-02, DAT-03], provisions: [us-ca/ccpa], note: "Requests to delete, incl. notifying service providers, contractors and third parties."}
+  s-7023: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02], provisions: [us-ca/ccpa]}
+  s-7024: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-02], provisions: [us-ca/ccpa]}
+  s-7025: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-03], provisions: [us-ca/ccpa], note: "Honour opt-out preference signals (e.g. Global Privacy Control)."}
+  s-7026: {kind: right, applies_if: [personal-data], roles: [controller], controls: [ADM-03], provisions: [us-ca/ccpa]}
+  s-7027: {kind: right, applies_if: [personal-data, special-category-data], roles: [controller], controls: [ADM-03, DAT-05], provisions: [us-ca/ccpa]}
+  s-7028: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-03], provisions: [us-ca/ccpa]}
+
+  art-4: {kind: reference}
+  s-7050: {kind: obligation, applies_if: [personal-data], roles: [processor], controls: [GOV-05, DAT-01], provisions: [us-ca/ccpa], note: "Service providers and contractors may use personal information only for the contracted business purposes (limited internal use, e.g. to improve their services, without building profiles for others)."}
+  s-7051: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], controls: [GOV-05], provisions: [us-ca/ccpa], note: "Contract terms required with service providers and contractors (e.g. model API vendors processing prompts)."}
+  s-7052: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [GOV-05, ADM-03], provisions: [us-ca/ccpa]}
+  s-7053: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [GOV-05], provisions: [us-ca/ccpa]}
+
+  art-5: {kind: reference}
+  s-7060: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-02], provisions: [us-ca/ccpa]}
+  s-7061: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-02], provisions: [us-ca/ccpa]}
+  s-7062: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-02], provisions: [us-ca/ccpa]}
+  s-7063: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [ADM-02], provisions: [us-ca/ccpa]}
+
+  art-6: {kind: reference}
+  s-7070: {kind: obligation, applies_if: [personal-data], requires: [children], roles: [controller], controls: [DAT-05], provisions: [us-ca/ccpa], note: "Under-13s: affirmative authorisation by a parent or guardian before selling or sharing."}
+  s-7071: {kind: obligation, applies_if: [personal-data], requires: [children], roles: [controller], controls: [DAT-05], provisions: [us-ca/ccpa], note: "13-15 year-olds: opt-in to sale or sharing."}
+  s-7072: {kind: obligation, applies_if: [personal-data], requires: [children], roles: [controller], controls: [TRN-05], provisions: [us-ca/ccpa]}
+
+  art-7: {kind: reference}
+  s-7080: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [SAF-02], provisions: [us-ca/ccpa], note: "No discriminatory treatment for exercising rights; financial incentives tied to the value of data."}
+  s-7081: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [SAF-02], provisions: [us-ca/ccpa]}
+
+  art-8: {kind: reference}
+  s-7100: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [GOV-06], provisions: [us-ca/ccpa]}
+  s-7101: {kind: obligation, applies_if: [personal-data], roles: [controller], controls: [LOG-01], provisions: [us-ca/ccpa], note: "Keep records of consumer requests and responses for at least 24 months."}
+  s-7102:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [controller]
+    decide: reviewer
+    controls: [ADM-02]
+    provisions: [us-ca/ccpa]
+    note: "Only businesses handling personal information of >= 10,000,000 consumers a year: publish request metrics by 1 July each year."
+
+  art-9: {kind: reference}
+  s-7120:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [controller]
+    applies_from: 2027-01-01
+    decide: reviewer
+    controls: [GOV-04, MON-01]
+    provisions: [us-ca/ccpa-ra]
+    note: "Annual independent cybersecurity audit if the business gets >= 50% of revenue from selling/sharing PI, or exceeds the revenue threshold and processed PI of >= 250,000 consumers or sensitive PI of >= 50,000 consumers in the preceding year. applies_from is the start of the first audit period (7121(a)(1)); first reports are due 1 Apr 2028, 2029 or 2030 by revenue band."
+  s-7121: {kind: obligation, applies_if: [personal-data], roles: [controller], applies_from: 2027-01-01, decide: reviewer, controls: [GOV-04], provisions: [us-ca/ccpa-ra]}
+  s-7122: {kind: obligation, applies_if: [personal-data], roles: [controller], applies_from: 2027-01-01, decide: reviewer, controls: [GOV-04], provisions: [us-ca/ccpa-ra]}
+  s-7123: {kind: obligation, applies_if: [personal-data], roles: [controller], applies_from: 2027-01-01, decide: reviewer, controls: [GOV-04], provisions: [us-ca/ccpa-ra]}
+  s-7124: {kind: obligation, applies_if: [personal-data], roles: [controller], applies_from: 2027-01-01, decide: reviewer, controls: [GOV-04], provisions: [us-ca/ccpa-ra]}
+
+  art-10: {kind: reference}
+  s-7150:
+    kind: obligation
+    applies_if: [personal-data]
+    roles: [controller]
+    applies_from: 2026-01-01
+    decide: reviewer
+    controls: [GOV-04]
+    provisions: [us-ca/ccpa-ra]
+    note: "Risk assessment before: selling/sharing PI; processing sensitive PI; ADMT for a significant decision; automated inference about applicants, students, employees or contractors, or from presence at a sensitive location; using PI to train ADMT for significant decisions or facial/emotion recognition or identity verification. Reviewer confirms which listed activity the system performs. applies_from = the regulations' effective date (assumed from the document date; processing begun before 2026 must be assessed by 31 Dec 2027, 7155(b))."
+  s-7151: {kind: obligation, applies_if: [personal-data], roles: [controller, processor], applies_from: 2026-01-01, decide: reviewer, controls: [GOV-04], provisions: [us-ca/ccpa-ra]}
+  s-7152: {kind: obligation, applies_if: [personal-data], roles: [controller], applies_from: 2026-01-01, decide: reviewer, controls: [GOV-04], provisions: [us-ca/ccpa-ra]}
+  s-7153:
+    kind: obligation
+    applies_if: [personal-data, trains-models]
+    roles: [controller]
+    applies_from: 2026-01-01
+    decide: reviewer
+    controls: [GOV-04, TRN-04]
+    provisions: [us-ca/ccpa-ra]
+    note: "Businesses that make ADMT or identification/profiling technology available to others for the listed uses must give recipients the facts needed for their own risk assessments."
+  s-7154: {kind: obligation, applies_if: [personal-data], roles: [controller], applies_from: 2026-01-01, decide: reviewer, controls: [GOV-04], provisions: [us-ca/ccpa-ra]}
+  s-7155: {kind: obligation, applies_if: [personal-data], roles: [controller], applies_from: 2026-01-01, decide: reviewer, controls: [GOV-04], provisions: [us-ca/ccpa-ra], note: "Assess before initiating; review at least every three years; update within 45 days of a material change; retain for the processing period or five years."}
+  s-7156: {kind: obligation, applies_if: [personal-data], roles: [controller], applies_from: 2026-01-01, decide: reviewer, controls: [GOV-04], provisions: [us-ca/ccpa-ra]}
+  s-7157: {kind: obligation, applies_if: [personal-data], roles: [controller], applies_from: 2026-01-01, decide: reviewer, controls: [GOV-04], provisions: [us-ca/ccpa-ra], note: "Submit risk-assessment information to the Agency: for 2026-2027 assessments by 1 Apr 2028, then by 1 April each year."}
+
+  art-11: {kind: reference}
+  s-7200:
+    kind: classification
+    applies_if: [consequential-decisions, employment, credit, insurance, housing, education, healthcare]
+    roles: [controller]
+    applies_from: 2027-01-01
+    decide: reviewer
+    controls: [GOV-02, ADM-01]
+    provisions: [us-ca/ccpa-admt]
+    note: "Does the business use ADMT (technology that replaces or substantially replaces human decisionmaking) to make a significant decision (financial/lending, housing, education, employment/compensation, healthcare) about a consumer? Compliance with Article 11 by 1 Jan 2027 (7200(b))."
+  s-7220:
+    kind: obligation
+    applies_if: [consequential-decisions, employment, credit, insurance, housing, education, healthcare]
+    roles: [controller]
+    applies_from: 2027-01-01
+    controls: [ADM-01, TRN-05]
+    provisions: [us-ca/ccpa-admt]
+    note: "Pre-use Notice at or before collection: specific purpose, opt-out (or appeal) and access rights, non-retaliation, how the ADMT works and the alternative process."
+  s-7221:
+    kind: right
+    applies_if: [consequential-decisions, employment, credit, insurance, housing, education, healthcare]
+    roles: [controller]
+    applies_from: 2027-01-01
+    controls: [ADM-01, ADM-03, HOV-01]
+    provisions: [us-ca/ccpa-admt]
+    note: "Opt-out of ADMT (two or more methods), unless a human appeal with authority to overturn is offered, or the admission/hiring and work-allocation exceptions apply."
+  s-7222:
+    kind: right
+    applies_if: [consequential-decisions, employment, credit, insurance, housing, education, healthcare]
+    roles: [controller]
+    applies_from: 2027-01-01
+    controls: [ADM-01, ADM-02]
+    provisions: [us-ca/ccpa-admt]
+    note: "Access ADMT: purpose, logic, output about the consumer and how it was used, and how to exercise other rights."
+
+  art-12: {kind: scope, note: "Application of the CCPA to insurance companies."}
+  art-13: {kind: enforcement}

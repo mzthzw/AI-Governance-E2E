@@ -1,0 +1,18 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024L2831-20241111",
+  "fetched_from": "https://publications.europa.eu/resource/celex/02024L2831-20241111",
+  "celex": "02024L2831-20241111",
+  "version": "consolidated 2024-11-11",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "id": "eu-pwd-text",
+  "regime": "eu-adjacent",
+  "title": "Directive (EU) 2024/2831 (Platform Work Directive)",
+  "retrieved": "2026-12-04T10:10:29+00:00",
+  "sha256": "3c890d39e936d077914dbe415a75c9a7c50a5c016e266ab1aeb70c9161003804",
+  "counts": {
+    "act": 1,
+    "chapter": 6,
+    "article": 32,
+    "paragraph": 68
+  }
+}

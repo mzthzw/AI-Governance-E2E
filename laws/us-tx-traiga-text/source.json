@@ -1,0 +1,20 @@
+{
+  "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB149",
+  "fetched_from": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00149F.htm",
+  "version": "enrolled bill (89R H.B. 149), signed by the Governor 2025-06-22",
+  "licence": "Texas Legislature Online (Texas Legislative Council); no reuse licence is stated by the publisher. Enacted legislative text is not subject to copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).",
+  "id": "us-tx-traiga-text",
+  "regime": "us-tx",
+  "title": "Texas HB 149 (89th Leg., R.S.): Texas Responsible Artificial Intelligence Governance Act (TRAIGA), enrolled",
+  "retrieved": "2026-12-04T11:10:53+00:00",
+  "sha256": "82b55443766cdd0ec090a32e40b0e10e1becf81123c303ec43517e142215e3ed",
+  "counts": {
+    "act": 1,
+    "section": 43,
+    "division": 6,
+    "paragraph": 64,
+    "title": 1,
+    "chapter": 4,
+    "subchapter": 8
+  }
+}

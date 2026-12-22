@@ -1,0 +1,819 @@
+{
+"source": {
+"url": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+"fetched_from": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592&section=xml",
+"licence": "© His Majesty the King in right of Canada, represented by the President of the Treasury Board. Canada.ca terms and conditions: unless otherwise specified, the materials may be reproduced in whole or in part for non-commercial purposes, in any format, without charge or further permission, provided due diligence is exercised to ensure accuracy, the complete title and author are indicated, and the reproduction is indicated to be a copy of the version available at the source URL; commercial redistribution requires prior written permission.",
+"version": "current version, date modified 2025-06-24 (versionID 4)",
+"form": "Treasury Board policy instrument (directive), not legislation",
+"id": "ca-dadm-text",
+"regime": "ca",
+"title": "Treasury Board Directive on Automated Decision-Making",
+"retrieved": "2026-12-04T10:54:23+00:00",
+"sha256": "44d4b38ba7ed8f4f3a9d25a0485ed9d67ad90d17fe5554908690dab21d073ec7",
+"counts": {
+"act": 1,
+"chapter": 10,
+"section": 46,
+"paragraph": 15,
+"subchapter": 7,
+"heading": 13,
+"annex": 3
+}
+},
+"tree": {
+"id": "root",
+"type": "act",
+"num": "",
+"heading": "Directive on Automated Decision-Making",
+"text": "",
+"children": [
+{
+"id": "chap-1",
+"type": "chapter",
+"num": "1.",
+"heading": "Effective date",
+"text": "",
+"children": [
+{
+"id": "cl-1.1",
+"type": "section",
+"num": "1.1",
+"heading": "",
+"text": "This directive takes effect on April 1, 2019, with compliance required by no later than April 1, 2020.",
+"children": []
+},
+{
+"id": "cl-1.2",
+"type": "section",
+"num": "1.2",
+"heading": "",
+"text": "This directive applies to all automated decision systems developed or procured after April 1, 2020.",
+"children": [
+{
+"id": "cl-1.2.1",
+"type": "paragraph",
+"num": "1.2.1",
+"heading": "",
+"text": "Existing automated decision systems developed or procured prior to June 24, 2025, will have until June 24, 2026 to comply with the new or updated requirements.",
+"children": []
+},
+{
+"id": "cl-1.2.2",
+"type": "paragraph",
+"num": "1.2.2",
+"heading": "",
+"text": "Agents of Parliament will have until June 24, 2026, to comply with the requirements.",
+"children": []
+}
+]
+},
+{
+"id": "cl-1.3",
+"type": "section",
+"num": "1.3",
+"heading": "",
+"text": "This directive will be reviewed every two years, and as determined by the Chief Information Officer of Canada.",
+"children": []
+}
+]
+},
+{
+"id": "chap-2",
+"type": "chapter",
+"num": "2.",
+"heading": "Authorities",
+"text": "",
+"children": [
+{
+"id": "cl-2.1",
+"type": "section",
+"num": "2.1",
+"heading": "",
+"text": "This directive is issued pursuant to the same authority indicated in section 2 of the Policy on Service and Digital.",
+"children": []
+}
+]
+},
+{
+"id": "chap-3",
+"type": "chapter",
+"num": "3.",
+"heading": "Definitions",
+"text": "",
+"children": [
+{
+"id": "cl-3.1",
+"type": "section",
+"num": "3.1",
+"heading": "",
+"text": "Definitions to be used in the interpretation of this directive are listed in Appendix A.",
+"children": []
+}
+]
+},
+{
+"id": "chap-4",
+"type": "chapter",
+"num": "4.",
+"heading": "Objectives and expected results",
+"text": "",
+"children": [
+{
+"id": "cl-4.1",
+"type": "section",
+"num": "4.1",
+"heading": "",
+"text": "The objective of this directive is to ensure that automated decision systems are used in a manner that reduces risks to clients, departments and Canadian society, and leads to more efficient, accurate, consistent and interpretable decisions made pursuant to Canadian law.",
+"children": []
+},
+{
+"id": "cl-4.2",
+"type": "section",
+"num": "4.2",
+"heading": "",
+"text": "The expected results of this directive as it applies to automated decision systems are as follows:",
+"children": [
+{
+"id": "cl-4.2.1",
+"type": "paragraph",
+"num": "4.2.1",
+"heading": "",
+"text": "Decisions made by departments are data-driven and responsible, and comply with procedural fairness and due process requirements.",
+"children": []
+},
+{
+"id": "cl-4.2.2",
+"type": "paragraph",
+"num": "4.2.2",
+"heading": "",
+"text": "Impacts to administrative decisions are assessed and negative outcomes are reduced.",
+"children": []
+},
+{
+"id": "cl-4.2.3",
+"type": "paragraph",
+"num": "4.2.3",
+"heading": "",
+"text": "Data and information on the use of automated decision systems in departments are made available to the public, while protecting privacy, security and intellectual property.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "chap-5",
+"type": "chapter",
+"num": "5.",
+"heading": "Scope",
+"text": "",
+"children": [
+{
+"id": "cl-5.1",
+"type": "section",
+"num": "5.1",
+"heading": "",
+"text": "This directive applies to any automated decision system in production used to make an administrative decision or a related assessment about a client.",
+"children": []
+},
+{
+"id": "cl-5.2",
+"type": "section",
+"num": "5.2",
+"heading": "",
+"text": "This directive excludes automated decision systems used solely for research and experimentation purposes, and those operating in test environments.",
+"children": []
+}
+]
+},
+{
+"id": "chap-6",
+"type": "chapter",
+"num": "6.",
+"heading": "Requirements",
+"text": "The assistant deputy minister responsible for the program using the automated decision system, or any other senior official named by the deputy head, is responsible for:",
+"children": [
+{
+"id": "chap-6.1",
+"type": "subchapter",
+"num": "6.1",
+"heading": "Algorithmic impact assessment",
+"text": "",
+"children": [
+{
+"id": "cl-6.1.1",
+"type": "section",
+"num": "6.1.1",
+"heading": "",
+"text": "Completing, approving and publishing the final results of an algorithmic impact assessment in an accessible format on the Open Government Portal prior to the production of any automated decision system.",
+"children": []
+},
+{
+"id": "cl-6.1.2",
+"type": "section",
+"num": "6.1.2",
+"heading": "",
+"text": "Applying the relevant requirements prescribed in Appendix C as determined by the algorithmic impact assessment.",
+"children": []
+},
+{
+"id": "cl-6.1.3",
+"type": "section",
+"num": "6.1.3",
+"heading": "",
+"text": "Reviewing, approving, and updating the published algorithmic impact assessment on a scheduled basis, including when the functionality or scope of the automated decision system changes.",
+"children": []
+}
+]
+},
+{
+"id": "chap-6.2",
+"type": "subchapter",
+"num": "6.2",
+"heading": "Transparency",
+"text": "",
+"children": [
+{
+"id": "chap-6.2.h-providing-notice-before-decisions",
+"type": "heading",
+"num": "",
+"heading": "Providing notice before decisions",
+"text": "",
+"children": [
+{
+"id": "cl-6.2.1",
+"type": "section",
+"num": "6.2.1",
+"heading": "",
+"text": "Providing notice through all service delivery channels in use that the decision will be made or assisted by an automated decision system, as prescribed in Appendix C.",
+"children": []
+},
+{
+"id": "cl-6.2.2",
+"type": "section",
+"num": "6.2.2",
+"heading": "",
+"text": "Providing notices prominently and in plain language.",
+"children": [
+{
+"id": "cl-6.2.2.1",
+"type": "paragraph",
+"num": "6.2.2.1",
+"heading": "",
+"text": "Providing notices pursuant to the Canada.ca Content Style Guide.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "chap-6.2.h-providing-explanations-after-decisions",
+"type": "heading",
+"num": "",
+"heading": "Providing explanations after decisions",
+"text": "",
+"children": [
+{
+"id": "cl-6.2.3",
+"type": "section",
+"num": "6.2.3",
+"heading": "",
+"text": "Providing a meaningful explanation to clients of how and why the decision was made, as prescribed in Appendix C.",
+"children": []
+}
+]
+},
+{
+"id": "chap-6.2.h-access-to-components",
+"type": "heading",
+"num": "",
+"heading": "Access to components",
+"text": "",
+"children": [
+{
+"id": "cl-6.2.4",
+"type": "section",
+"num": "6.2.4",
+"heading": "",
+"text": "Determining the appropriate licence for software components, including consideration of open source software.",
+"children": []
+},
+{
+"id": "cl-6.2.5",
+"type": "section",
+"num": "6.2.5",
+"heading": "",
+"text": "Obtaining and safeguarding all released versions of software components used for automated decision systems.",
+"children": []
+},
+{
+"id": "cl-6.2.6",
+"type": "section",
+"num": "6.2.6",
+"heading": "",
+"text": "If using a proprietary licence, ensuring that:",
+"children": [
+{
+"id": "cl-6.2.6.1",
+"type": "paragraph",
+"num": "6.2.6.1",
+"heading": "",
+"text": "The department responsible for the automated decision system retains the right to access, test and monitor the automated decision system, including all released versions of proprietary software components, in case it is necessary for a specific audit, investigation, inspection, examination, enforcement action, or judicial proceeding, subject to safeguards against unauthorized disclosure.",
+"children": []
+},
+{
+"id": "cl-6.2.6.2",
+"type": "paragraph",
+"num": "6.2.6.2",
+"heading": "",
+"text": "As part of this access, the department responsible for the automated decision system retains the right to authorize external parties to review, test, monitor, and audit these components as necessary.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "chap-6.2.h-documenting-decisions",
+"type": "heading",
+"num": "",
+"heading": "Documenting decisions",
+"text": "",
+"children": [
+{
+"id": "cl-6.2.7",
+"type": "section",
+"num": "6.2.7",
+"heading": "",
+"text": "Documenting the decisions and assessments made or assisted by automated decision systems in accordance with the Directive on Service and Digital, and in support of the testing (6.3.1), monitoring (6.3.2), data governance (6.3.6) and reporting requirements (6.5.1 and 6.5.2).",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "chap-6.3",
+"type": "subchapter",
+"num": "6.3",
+"heading": "Quality assurance",
+"text": "",
+"children": [
+{
+"id": "chap-6.3.h-testing-and-monitoring-outcomes",
+"type": "heading",
+"num": "",
+"heading": "Testing and monitoring outcomes",
+"text": "",
+"children": [
+{
+"id": "cl-6.3.1",
+"type": "section",
+"num": "6.3.1",
+"heading": "",
+"text": "Before an automated decision system is in production, testing the data, information, and underlying model for accuracy, unintended biases and all factors that may unintentionally or unfairly impact the outcomes or violate human rights and freedoms.",
+"children": []
+},
+{
+"id": "cl-6.3.2",
+"type": "section",
+"num": "6.3.2",
+"heading": "",
+"text": "Monitoring the outcomes of the automated decision system to safeguard against unintentional or unfair outcomes and to verify compliance with human rights obligations, departmental and program legislation, and this directive, on a scheduled basis.",
+"children": []
+},
+{
+"id": "cl-6.3.3",
+"type": "section",
+"num": "6.3.3",
+"heading": "",
+"text": "Ensuring that testing and monitoring assesses human rights and is consistent with applicable legislation such as the Canadian Charter of Rights and Freedoms, Canadian Human Rights Act, and the United Nations Declaration on the Rights of Indigenous Peoples Act.",
+"children": []
+},
+{
+"id": "cl-6.3.4",
+"type": "section",
+"num": "6.3.4",
+"heading": "",
+"text": "Documenting client feedback, unexpected impacts, human overrides of the decision or assessment made by the system and other system failures as appropriate.",
+"children": [
+{
+"id": "cl-6.3.4.1",
+"type": "paragraph",
+"num": "6.3.4.1",
+"heading": "",
+"text": "Using findings from outcome monitoring and documented feedback, unexpected impacts and human overrides to identify issues and take corrective actions.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "chap-6.3.h-data-quality",
+"type": "heading",
+"num": "",
+"heading": "Data quality",
+"text": "",
+"children": [
+{
+"id": "cl-6.3.5",
+"type": "section",
+"num": "6.3.5",
+"heading": "",
+"text": "Validating that the data used to train the automated decision system and the data input into the system are relevant, accurate, up-to-date, and in accordance with the Policy on Service and Digital and the Privacy Act.",
+"children": []
+}
+]
+},
+{
+"id": "chap-6.3.h-data-governance",
+"type": "heading",
+"num": "",
+"heading": "Data governance",
+"text": "",
+"children": [
+{
+"id": "cl-6.3.6",
+"type": "section",
+"num": "6.3.6",
+"heading": "",
+"text": "Establishing measures to ensure that data used and produced by the automated decision system are traceable, protected and accessed appropriately, and lawfully collected, used, retained, disclosed and disposed of in accordance with the Directive on Service and Digital, Directive on Privacy Practices, and Directive on Security Management.",
+"children": []
+}
+]
+},
+{
+"id": "chap-6.3.h-peer-review",
+"type": "heading",
+"num": "",
+"heading": "Peer review",
+"text": "",
+"children": [
+{
+"id": "cl-6.3.7",
+"type": "section",
+"num": "6.3.7",
+"heading": "",
+"text": "Consulting the appropriate qualified experts to review the automated decision system, algorithmic impact assessment and supporting documentation, and publishing the complete review or a plain language summary prior to the automated decision system’s production, as prescribed in Appendix C.",
+"children": []
+}
+]
+},
+{
+"id": "chap-6.3.h-gender-based-analysis-plus",
+"type": "heading",
+"num": "",
+"heading": "Gender-based Analysis Plus",
+"text": "",
+"children": [
+{
+"id": "cl-6.3.8",
+"type": "section",
+"num": "6.3.8",
+"heading": "",
+"text": "Completing a Gender-based Analysis Plus during the development or modification of the automated decision system, as prescribed in Appendix C.",
+"children": []
+}
+]
+},
+{
+"id": "chap-6.3.h-employee-training",
+"type": "heading",
+"num": "",
+"heading": "Employee training",
+"text": "",
+"children": [
+{
+"id": "cl-6.3.9",
+"type": "section",
+"num": "6.3.9",
+"heading": "",
+"text": "Providing training to each employee involved in any aspect of the development, use or management of automated decision systems, as prescribed in Appendix C.",
+"children": []
+}
+]
+},
+{
+"id": "chap-6.3.h-security",
+"type": "heading",
+"num": "",
+"heading": "Security",
+"text": "",
+"children": [
+{
+"id": "cl-6.3.10",
+"type": "section",
+"num": "6.3.10",
+"heading": "",
+"text": "Conducting risk assessments during the development and maintenance of the automated decision system and implementing appropriate information management and information technology security protections, in accordance with the Policy on Government Security and the Policy on Service and Digital.",
+"children": []
+},
+{
+"id": "cl-6.3.11",
+"type": "section",
+"num": "6.3.11",
+"heading": "",
+"text": "Implementing measures to secure data and model integrity to prevent tampering and unauthorized modifications, ensuring alignment with Government of Canada guidance, standards, and industry best practices, as prescribed by Treasury Board of Canada Secretariat.",
+"children": []
+}
+]
+},
+{
+"id": "chap-6.3.h-legal",
+"type": "heading",
+"num": "",
+"heading": "Legal",
+"text": "",
+"children": [
+{
+"id": "cl-6.3.12",
+"type": "section",
+"num": "6.3.12",
+"heading": "",
+"text": "Consulting with the department’s legal services from the concept stage of an automation project to ensure that the use of the automated decision system is compliant with applicable legal requirements.",
+"children": []
+}
+]
+},
+{
+"id": "chap-6.3.h-ensuring-human-involvement",
+"type": "heading",
+"num": "",
+"heading": "Ensuring human involvement",
+"text": "",
+"children": [
+{
+"id": "cl-6.3.13",
+"type": "section",
+"num": "6.3.13",
+"heading": "",
+"text": "Ensuring that the automated decision system allows for human involvement, as prescribed in Appendix C.",
+"children": []
+},
+{
+"id": "cl-6.3.14",
+"type": "section",
+"num": "6.3.14",
+"heading": "",
+"text": "Obtaining the appropriate level of approvals prior to the production of an automated decision system, as prescribed in Appendix C.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "chap-6.4",
+"type": "subchapter",
+"num": "6.4",
+"heading": "Recourse",
+"text": "",
+"children": [
+{
+"id": "cl-6.4.1",
+"type": "section",
+"num": "6.4.1",
+"heading": "",
+"text": "Informing clients of recourse options to challenge the administrative decision.",
+"children": [
+{
+"id": "cl-6.4.1.1",
+"type": "paragraph",
+"num": "6.4.1.1",
+"heading": "",
+"text": "Ensuring that recourse options are timely, effective, and easy to access.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "chap-6.5",
+"type": "subchapter",
+"num": "6.5",
+"heading": "Reporting",
+"text": "",
+"children": [
+{
+"id": "cl-6.5.1",
+"type": "section",
+"num": "6.5.1",
+"heading": "",
+"text": "Publishing information on the effectiveness and efficiency of the automated decision system in meeting program objectives on the Open Government Portal.",
+"children": []
+},
+{
+"id": "cl-6.5.2",
+"type": "section",
+"num": "6.5.2",
+"heading": "",
+"text": "Publishing information on the Open Government Portal on how the use of the automated decision system is fair and transparent and does not violate human rights and freedoms.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "chap-7",
+"type": "chapter",
+"num": "7.",
+"heading": "Roles and responsibilities of Treasury Board of Canada Secretariat",
+"text": "The Treasury Board of Canada Secretariat is responsible for:",
+"children": [
+{
+"id": "cl-7.1",
+"type": "section",
+"num": "7.1",
+"heading": "",
+"text": "Providing government-wide guidance on the use of automated decision systems.",
+"children": []
+},
+{
+"id": "cl-7.2",
+"type": "section",
+"num": "7.2",
+"heading": "",
+"text": "Developing and maintaining the Algorithmic Impact Assessment tool and any supporting documentation.",
+"children": []
+},
+{
+"id": "cl-7.3",
+"type": "section",
+"num": "7.3",
+"heading": "",
+"text": "Communicating and engaging government-wide and with partners in other jurisdictions and sectors to develop common strategies, approaches, and processes to support the responsible use of automated decision systems.",
+"children": []
+},
+{
+"id": "cl-7.4",
+"type": "section",
+"num": "7.4",
+"heading": "",
+"text": "Raising with the relevant deputy head as appropriate any compliance issues that arise with this directive.",
+"children": []
+},
+{
+"id": "cl-7.5",
+"type": "section",
+"num": "7.5",
+"heading": "",
+"text": "Supporting policy implementation by working with departments, as appropriate, to ensure that automated decision systems are fair, effective and transparent.",
+"children": []
+}
+]
+},
+{
+"id": "chap-8",
+"type": "chapter",
+"num": "8.",
+"heading": "Application",
+"text": "",
+"children": [
+{
+"id": "cl-8.1",
+"type": "section",
+"num": "8.1",
+"heading": "",
+"text": "This directive applies to all institutions subject to the Policy on Service and Digital.",
+"children": []
+},
+{
+"id": "cl-8.2",
+"type": "section",
+"num": "8.2",
+"heading": "",
+"text": "Other departments or separate agencies that are not subject to the Policy on Service and Digital are encouraged to meet the requirements of this directive as good practice.",
+"children": []
+},
+{
+"id": "cl-8.3",
+"type": "section",
+"num": "8.3",
+"heading": "",
+"text": "Agents of Parliament",
+"children": [
+{
+"id": "cl-8.3.1",
+"type": "paragraph",
+"num": "8.3.1",
+"heading": "",
+"text": "The following organizations are considered agents of Parliament for the purposes of the directive:\n- Office of the Auditor General of Canada\n- Office of the Chief Electoral Officer\n- Office of the Commissioner of Lobbying of Canada\n- Office of the Commissioner of Official Languages\n- Office of the Information Commissioner of Canada\n- Office of the Privacy Commissioner of Canada\n- Office of the Public Sector Integrity Commissioner of Canada",
+"children": []
+},
+{
+"id": "cl-8.3.2",
+"type": "paragraph",
+"num": "8.3.2",
+"heading": "",
+"text": "The heads of agents of Parliaments are solely responsible for monitoring and ensuring compliance with this directive within their organizations, as well as for responding to cases of non-compliance in accordance with any Treasury Board instruments that address the management of compliance.",
+"children": []
+},
+{
+"id": "cl-8.3.3",
+"type": "paragraph",
+"num": "8.3.3",
+"heading": "",
+"text": "The subsections 6.2.2.1 and 7.4 do not apply to agents of Parliament.",
+"children": []
+},
+{
+"id": "cl-8.3.4",
+"type": "paragraph",
+"num": "8.3.4",
+"heading": "",
+"text": "Agents of Parliament are not required to publish the algorithmic impact assessment (6.1.1) or reporting information on the Open Government Portal (6.5.1 and 6.5.2).",
+"children": []
+},
+{
+"id": "cl-8.3.5",
+"type": "paragraph",
+"num": "8.3.5",
+"heading": "",
+"text": "The heads of agents of Parliaments are responsible for approval of level 4 systems to operate (6.3.14, Appendix C).",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "chap-9",
+"type": "chapter",
+"num": "9.",
+"heading": "References",
+"text": "",
+"children": [
+{
+"id": "chap-9.1",
+"type": "subchapter",
+"num": "9.1",
+"heading": "Legislation",
+"text": "- Financial Administration Act\n- Access to Information Act\n- Canadian Charter of Rights and Freedoms\n- Canadian Human Rights Act\n- United Nations Declaration on the Rights of Indigenous Peoples Act\n- Privacy Act\n- Security of Information Act\n- Accessible Canada Act",
+"children": []
+},
+{
+"id": "chap-9.2",
+"type": "subchapter",
+"num": "9.2",
+"heading": "Related policy instruments",
+"text": "- Policy on Access to Information\n- Policy on Service and Digital\n- Policy on Government Security\n- Policy on Privacy Protection\n- Policy on People Management\n- Directive on Open Government\n- Directive on Security Screening\n- Directive on Security Management\n- Directive on Service and Digital\n- Directive on Privacy Practices\n- Values and Ethics Code for the Public Service",
+"children": []
+}
+]
+},
+{
+"id": "chap-10",
+"type": "chapter",
+"num": "10.",
+"heading": "Enquiries",
+"text": "",
+"children": [
+{
+"id": "cl-10.1",
+"type": "section",
+"num": "10.1",
+"heading": "",
+"text": "For interpretation of any aspect of this directive, contact Treasury Board of Canada Secretariat Public Enquiries.",
+"children": []
+},
+{
+"id": "cl-10.2",
+"type": "section",
+"num": "10.2",
+"heading": "",
+"text": "Individuals from departments may contact ai-ia@tbs-sct.gc.ca for any questions regarding this directive, including the Algorithmic Impact Assessment tool.",
+"children": []
+}
+]
+},
+{
+"id": "app-a",
+"type": "annex",
+"num": "Appendix A",
+"heading": "Definitions",
+"text": "administrative decision: Any decision that is made by an authorized official of a department as identified in section 8 of this directive pursuant to powers conferred by an Act of Parliament or an order made pursuant to a prerogative of the Crown that affects legal rights, privileges or interests.\nalgorithmic impact assessment: A framework to help departments better understand and reduce the risks associated with automated decision systems and to provide the appropriate requirements that best match the type of system being designed.\nautomated decision system: Any technology that either assists or replaces the judgment of human decision makers. These systems draw from fields like statistics, linguistics and computer science, and use techniques such as rules-based systems, regression, predictive analytics, machine learning, deep learning, and neural networks.\nhuman rights: The rights to which persons are inherently entitled because they are human beings (Source). Human rights are protected in the Canadian Charter of Rights and Freedoms, Canadian Human Rights Act, and the United Nations Declaration on the Rights of Indigenous Peoples Act.\nproduction: An automated decision system is in production when it is in use and has impacts on real clients. This can include when it is in beta or user testing and producing outputs that impact clients.\nproprietary: Refers to systems, algorithms or software owned by an entity, such as a company or government. These systems are often closed source, meaning the source code is not publicly available.\ntest environment: An environment containing hardware, instrumentation, simulators, software tools, and other support elements needed to conduct a test. A system in a test environment may mimic a production environment but does not impact real clients. Test environments may include exploration zones and sandboxes.",
+"children": []
+},
+{
+"id": "app-b",
+"type": "annex",
+"num": "Appendix B",
+"heading": "Impact Assessment Levels",
+"text": "Level | Description\nI | The context in which the system is operating likely has low levels of risk associated with it. This may be because of: - the identity factors of the clients that may be impacted - the line of business and the decision that the system is supporting - the type of technology being used The decision will likely have little to no, easily reversible, and brief impacts on some of: - the rights of individuals or communities - the equality, dignity, privacy, and autonomy of individuals - the health or well-being of individuals or communities - the economic interests of individuals, entities, or communities - the ongoing sustainability of an ecosystem The data used by the system likely presents low levels of risk. This may be because of: - the sensitivity of the data (such as the use of non-personal or unclassified information) - the use of structured data - the data collection approach\nII | The context in which the system is operating likely has moderate levels of risk associated with it. This may be because of: - the identity factors of the clients that may be impacted - the line of business and the decision that the system is supporting - the type of technology being used The decision will likely have moderate, likely reversible and short-term impacts on some or all of : - the rights of individuals or communities - the equality, dignity, privacy, and autonomy of individuals - the health or well-being of individuals or communities - the economic interests of individuals, entities, or communities - the ongoing sustainability of an ecosystem The data used by the system likely presents moderate levels of risk. This may be because of: - the sensitivity of the data (such as the use of personal, non-personal, unclassified or protected information) - the use of structured or unstructured data - the data collection approach\nIII | The context in which the system is operating likely has high levels of risk associated with it. This may be because of: - the identity factors of the clients that may be impacted - the line of business and the decision that the system is supporting - the type of technology being used The decision will likely have high, difficult to reverse and potentially ongoing impacts on some or all of : - the rights of individuals or communities - the equality, dignity, privacy, and autonomy of individuals - the health or well-being of individuals or communities - the economic interests of individuals, entities, or communities - the ongoing sustainability of an ecosystem The data used by the system likely presents high levels of risk. This may be because of: - the sensitivity of the data (such as the use of personal or protected information) - the use of unstructured data - the data collection approach\nIV | The context in which the system is operating likely has very high levels of risk associated with it. This may be because of: - the identity factors of the clients that will be impacted - the line of business and the decision that the system is supporting - the type of technology being used The decision will likely have very high, irreversible and perpetual impacts on some or all of: - the rights of individuals or communities - the equality, dignity, privacy, and autonomy of individuals - the health or well-being of individuals or communities - the economic interests of individuals, entities, or communities - the ongoing sustainability of an ecosystem The data used by the system likely presents very high levels of risk. This may be because of: - the sensitivity of the data (such as the use of personal, protected, or classified information) - the use of unstructured or incomplete data - the data collection approach",
+"children": []
+},
+{
+"id": "app-c",
+"type": "annex",
+"num": "Appendix C",
+"heading": "Impact Level Requirements",
+"text": "Requirement | Level I | Level II | Level III | Level IV\nNotice (sections 6.2.1–6.2.2) | Plain language notice posted through all service delivery channels in use (Internet, in person, mail or telephone). | Same as level I | Plain language notice posted through all service delivery channels in use (Internet, in person, mail or telephone). In addition, the notice must direct clients to the published explanation required under Explanation level I. | Same as level III\nExplanation (section 6.2.3) | In addition to any applicable legal requirement, ensure that a meaningful explanation is published on how the system works in general. The explanation must be in plain language and include information about: - the role of the system in the decision-making process - input data, its source and method of collection - the criteria used to evaluate input data and the operations applied to process it - results of any reviews or audits - the output produced by the automated decision system and any relevant information needed to interpret it in the context of the administrative decision - the principal factors behind a decision This explanation must be made on a discoverable departmental website and linked in the algorithmic impact assessment. Explanations must also inform clients of relevant recourse options, where appropriate. | The explanation from level I is published. In addition, a more detailed, meaningful, plain language, explanation is provided to the client with any decision that results in the denial of a benefit or service, or involves a regulatory action. This explanation must inform the client of the reason or justification of the administrative decision. This involves a clear and client-focused description of how the automated decision system came to the output it did, including: - the principal factors that led to it, such as, where appropriate, a description of the decision tree, scoring or weights of certain factors, and - how the automated decision system output was used by human officers The client must also be provided with the link to the published level I explanation. | Same as level II | Same as level II\nPeer review (section 6.3.7) | None | Consult at least one of the following qualified experts and publish the complete review or a plain language summary on a Government of Canada website: - Experts from a federal, provincial, territorial or municipal government institution - Faculty members of a post-secondary institution - Researchers from a relevant non-governmental organization - Contracted third-party vendor with a relevant specialization - A data and automation advisory board specified by Treasury Board of Canada Secretariat | Same as level II | Consult at least two of the following qualified experts and publish the complete review or a plain language summary on a Government of Canada website: - Experts from the National Research Council of Canada, Statistics Canada, the Communications Security Establishment, or Shared Services Canada - Faculty members of a post-secondary institution - Researchers from a relevant non-governmental organization - Contracted third-party vendor with a relevant specialization - A data and automation advisory board specified by Treasury Board of Canada Secretariat\nGender-based Analysis Plus (section 6.3.8) | None | Ensure that the Gender-based Analysis Plus has been consulted with your department’s diversity and inclusion experts and includes: - An assessment of how the automation project might impact different population groups. This includes consideration of the impacts of the automated decision system and data used in the project, as well as the likely impact of the final decision. Where possible, cite the data used to assess the impacts. It is recommended that the data be gender-disaggregated and include other intersecting identity factors such as age, disability and race. If the data is unavailable, identify where the data gaps exist - Details of planned or existing measures to address risks identified through the Gender-based Analysis Plus or other assessments | Same as level II | Same as level II\nTraining (section 6.3.9) | Role-based training on how to appropriately use and explain the functionalities of the automated decision system, at a high level. | Same as level I | Role-based training on how to appropriately manage, secure, and use the functionalities and explain the capabilities of the automated decision system, including: - the technical aspects of the automated decision system to ensure an up-to-date understanding of the how the system works - potential impacts of the automated decision system on privacy, fairness, and human rights and how to detect them - how to evaluate and, if necessary, override decisions Training must be recurring. | Same as level III\nEnsuring human involvement (section 6.3.13) | The system may make decisions and assessments without direct human involvement. Humans are to be involved in system quality assurance and can intervene in the making of decisions by the system where appropriate. | Same as level I | The final decision must be made by a human. Decisions cannot be made without having clearly defined human involvement during the decision-making process. Humans review the decisions or recommendations made by the system for accuracy and appropriateness. Humans are to be involved in ongoing quality assurance and can intervene in the making of decisions and assessments made by the system. | Same as level III\nApproval for the system to operate (section 6.3.14) | Assistant deputy minister responsible for the program. | Same as level I | Deputy head | Treasury Board",
+"children": []
+}
+]
+}
+}

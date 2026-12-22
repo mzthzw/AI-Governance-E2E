@@ -1,0 +1,143 @@
+# Incident and breach reporting deadlines, per law.
+#
+# Used by `aigov incident`, `aigov due` and the app's Incidents page to work out, for one incident,
+# which reports are owed, to whom and by when.
+#
+#   id       stable id, never renamed (incidents record reports against it)
+#   regime   jurisdiction id in jurisdictions/registry.yaml
+#   basis    provisions (requirements/provisions.yaml) or articles of the full legal text
+#            (INSTRUMENT#NODE). The rule binds a system when any basis applies to it in its
+#            current build; "upcoming" means it will bind from that date; "needs-decision"
+#            means a reviewer must confirm it (for example the organisation's role).
+#   kinds    incident kinds that trigger the rule (see KINDS in scripts/lifecycle.py)
+#   stages   reports owed. hours: deadline counted from when the organisation became aware
+#            (the incident's "aware" time). No hours: no fixed clock ("without undue delay",
+#            or counted from a later event); the text says what applies.
+#            when: the stage applies only if the incident carries one of these flags.
+#            to: the recipient of this stage, when it differs from the rule's.
+#   verify   true where the deadline or recipient should be checked against the source before relying on it
+#
+# Not covered on purpose: Colorado (law being replaced, confidence low), sector regimes (DORA, banking,
+# medical devices vigilance), and US state data-breach statutes. Add them here with a source when needed.
+# Not legal advice: deadlines can depend on facts (for example whether a breach is "unlikely to result in a risk").
+
+rules:
+  - id: eu-ai-act-art73
+    regime: eu-ai-act
+    title: Serious incident report (high-risk AI system)
+    basis: [eu-ai-act/art-73, eu-ai-act-text#art-73]
+    kinds: [serious-incident]
+    who: Provider of the high-risk AI system (deployers inform the provider immediately, Art. 26(5))
+    to: Market surveillance authority of the Member State where the incident occurred
+    stages:
+      - {id: report, title: "Report", hours: 360, text: "Immediately after establishing a causal link between the system and the incident (or its reasonable likelihood), and not later than 15 days after becoming aware (Art. 73(2)). An initial, incomplete report may be followed by a complete one (Art. 73(5))."}
+      - {id: report-death, title: "Report (death)", hours: 240, when: [death], text: "Not later than 10 days after becoming aware, where the incident may have caused a person's death (Art. 73(4))."}
+      - {id: report-widespread, title: "Report (widespread or critical infrastructure)", hours: 48, when: [widespread, critical-infrastructure], text: "Not later than 2 days after becoming aware of a widespread infringement or a serious and irreversible disruption of critical infrastructure (Art. 73(3))."}
+    source: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+    verify: false
+
+  - id: eu-ai-act-art55
+    regime: eu-ai-act
+    title: Serious incident report (GPAI model with systemic risk)
+    basis: [eu-ai-act/art-55, eu-ai-act-text#art-55]
+    kinds: [serious-incident]
+    who: Provider of the general-purpose AI model with systemic risk
+    to: AI Office and, as appropriate, national competent authorities
+    stages:
+      - {id: report, title: "Report", text: "Keep track of, document and report relevant information about serious incidents and possible corrective measures without undue delay (Art. 55(1)(c))."}
+    source: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+    verify: false
+
+  - id: eu-gdpr-art33
+    regime: eu-gdpr-ai
+    title: Personal data breach notification (GDPR)
+    basis: [eu-gdpr-ai/art-33, eu-gdpr-text#art-33]
+    kinds: [personal-data-breach]
+    who: Controller (a processor informs the controller without undue delay, Art. 33(2))
+    to: Lead supervisory authority
+    stages:
+      - {id: authority, title: "Notify the supervisory authority", hours: 72, text: "Without undue delay and, where feasible, not later than 72 hours after becoming aware, unless the breach is unlikely to result in a risk to individuals. Give reasons for any delay; record every breach (Art. 33(1), 33(5))."}
+      - {id: individuals, title: "Tell the people affected", to: "The people affected", when: [high-risk-to-individuals], text: "Without undue delay where the breach is likely to result in a high risk to their rights and freedoms (Art. 34)."}
+    source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    verify: false
+
+  - id: uk-gdpr-art33
+    regime: uk
+    title: Personal data breach notification (UK GDPR)
+    basis: [uk-gdpr-text#art-33]
+    kinds: [personal-data-breach]
+    who: Controller (a processor informs the controller without undue delay)
+    to: Information Commissioner (the Information Commission once the DUAA 2025 changes commence)
+    stages:
+      - {id: authority, title: "Notify the regulator", hours: 72, text: "Without undue delay and, where feasible, not later than 72 hours after becoming aware, unless the breach is unlikely to result in a risk to individuals (UK GDPR Art. 33)."}
+      - {id: individuals, title: "Tell the people affected", to: "The people affected", when: [high-risk-to-individuals], text: "Without undue delay where the breach is likely to result in a high risk to their rights and freedoms (UK GDPR Art. 34)."}
+    source: https://www.legislation.gov.uk/eur/2016/679/contents
+    verify: false
+
+  - id: eu-cra-art14
+    regime: eu-adjacent
+    title: Actively exploited vulnerability or severe incident (Cyber Resilience Act)
+    basis: [eu-cra-text#art-14]
+    kinds: [security-incident, exploited-vulnerability]
+    who: Manufacturer of the product with digital elements
+    to: CSIRT designated as coordinator, through the ENISA single reporting platform; inform users (Art. 14(8))
+    stages:
+      - {id: early-warning, title: "Early warning", hours: 24, text: "Within 24 hours of becoming aware (Art. 14(2)(a), 14(4)(a))."}
+      - {id: notification, title: "Notification", hours: 72, text: "Within 72 hours of becoming aware, with the general information available (Art. 14(2)(b), 14(4)(b))."}
+      - {id: final, title: "Final report", text: "Vulnerability: within 14 days after a corrective or mitigating measure is available. Severe incident: within one month after the notification (Art. 14(2)(c), 14(4)(c))."}
+    source: https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+    verify: true
+
+  - id: eu-nis2-art23
+    regime: eu-adjacent
+    title: Significant incident (NIS2, as transposed nationally)
+    basis: [eu-nis2-text#art-23]
+    kinds: [security-incident]
+    who: Essential or important entity
+    to: National CSIRT or competent authority (national transposition decides)
+    stages:
+      - {id: early-warning, title: "Early warning", hours: 24, text: "Within 24 hours of becoming aware of the significant incident (Art. 23(4)(a))."}
+      - {id: notification, title: "Incident notification", hours: 72, text: "Within 72 hours of becoming aware (Art. 23(4)(b))."}
+      - {id: final, title: "Final report", text: "Not later than one month after the incident notification (Art. 23(4)(d))."}
+    source: https://eur-lex.europa.eu/eli/dir/2022/2555/oj
+    verify: true
+
+  - id: us-ca-sb53
+    regime: us-ca
+    title: Critical safety incident (California SB 53)
+    basis: [us-ca/sb53, us-ca-sb53-text#s-bpc-22757.13.c]
+    kinds: [critical-safety-incident]
+    who: Frontier developer
+    to: California Office of Emergency Services; an appropriate authority where there is an imminent risk
+    stages:
+      - {id: oes, title: "Report to Cal OES", hours: 360, text: "Within 15 days of discovering the critical safety incident."}
+      - {id: imminent, title: "Imminent risk", hours: 24, when: [imminent-risk], text: "Within 24 hours to an appropriate authority where the incident poses an imminent risk of death or serious physical injury."}
+    source: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53
+    verify: true
+
+  - id: us-ny-raise
+    regime: us-ny
+    title: Critical safety incident (New York RAISE Act)
+    basis: [us-ny-raise-text#s-1422.3]
+    kinds: [critical-safety-incident]
+    who: Large frontier developer
+    to: The office designated by the Act; an appropriate authority where there is an imminent risk
+    stages:
+      - {id: office, title: "Report to the office", hours: 72, text: "Within 72 hours of learning of the critical safety incident."}
+      - {id: imminent, title: "Imminent risk", hours: 24, when: [imminent-risk], text: "Within 24 hours to an appropriate authority where there is an imminent risk of death or serious injury."}
+    source: https://www.nysenate.gov/legislation/bills/2025/S6953/amendment/B
+    verify: true
+
+  - id: us-hipaa-breach
+    regime: us-federal
+    title: Breach of unsecured protected health information (HIPAA)
+    basis: [us-hipaa-rules-text#sec-164.404]
+    kinds: [personal-data-breach]
+    who: Covered entity (a business associate notifies the covered entity, 45 CFR 164.410)
+    to: Affected individuals; HHS; the media where more than 500 residents of a state are affected
+    stages:
+      - {id: individuals, title: "Notify individuals", to: "The people affected", hours: 1440, text: "Without unreasonable delay and no later than 60 calendar days after discovery (45 CFR 164.404)."}
+      - {id: hhs, title: "Notify HHS", to: "HHS Office for Civil Rights", text: "Breaches affecting 500 or more people: at the same time as individuals. Smaller breaches: within 60 days of the end of the calendar year (45 CFR 164.408)."}
+      - {id: media, title: "Notify the media", to: "Prominent media outlets in the state", when: [over-500-in-a-state], text: "Without unreasonable delay and within 60 days where more than 500 residents of a state or jurisdiction are affected (45 CFR 164.406)."}
+    source: https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D
+    verify: false

@@ -1,0 +1,17 @@
+{
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02002L0058-20091219",
+  "fetched_from": "https://publications.europa.eu/resource/celex/02002L0058-20091219",
+  "celex": "02002L0058-20091219",
+  "version": "consolidated 2009-12-19",
+  "licence": "© European Union, https://eur-lex.europa.eu. Reuse authorised under Commission Decision 2011/833/EU. Only the Official Journal text is authentic.",
+  "id": "eu-eprivacy-text",
+  "regime": "eu-gdpr-ai",
+  "title": "Directive 2002/58/EC (ePrivacy Directive)",
+  "retrieved": "2026-12-04T10:10:16+00:00",
+  "sha256": "c2924162f0a6faf98ed18dda78655a2b0ce8c4e80403e1b5db08e76f6915f502",
+  "counts": {
+    "act": 1,
+    "article": 23,
+    "paragraph": 58
+  }
+}

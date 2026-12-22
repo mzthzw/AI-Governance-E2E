@@ -1,0 +1,43 @@
+# Triage of the TAKE IT DOWN Act, Pub. L. 119-12 (S. 146), approved 19 May 2025, as enacted
+# (GPO govinfo USLM). Format: laws/README.md. Sec. 2 inserts 47 U.S.C. 223(h) (criminal
+# offences, in force on enactment); sec. 3 is codified at 47 U.S.C. 223a (notice-and-removal
+# duties of covered platforms, which must have the process in place "not later than 1 year
+# after the date of enactment", i.e. by 19 May 2026); sec. 4 definitions.
+# Who is bound: sec. 2 binds any person who knowingly publishes NCII or digital forgeries via
+# an interactive computer service (screen generative image/video features for enabling it);
+# sec. 3 binds "covered platforms" (public-facing services that primarily host user-generated
+# content, or regularly publish NCII), excluding email, broadband providers and services whose
+# content is mainly preselected by the provider (sec. 4(3)). A reviewer decides whether the
+# service is a covered platform: tags for user-generated content and generated media filter it.
+instrument: us-take-it-down-text
+rules:
+  root: {kind: reference}
+
+  s-1: {kind: final}
+  s-2:
+    kind: prohibition
+    applies_if: [generates-media]
+    decide: reviewer
+    controls: [SAF-01, GOV-03]
+    provisions: [us-federal/take-it-down]
+    note: "Federal crimes (47 U.S.C. 223(h)): knowingly publishing, or threatening to publish, non-consensual intimate images or AI 'digital forgeries' of identifiable adults (with intent or resulting harm) or minors. Screen image and video generation for the ability to produce intimate depictions of real, identifiable people, and block it."
+  s-2.b: {kind: amending}
+  s-2.c: {kind: amending}
+  s-3:
+    kind: obligation
+    applies_if: [user-to-user-service, online-platform, generates-media]
+    decide: reviewer
+    applies_from: 2026-05-19
+    controls: [SAF-01, INC-01]
+    provisions: [us-federal/take-it-down]
+    note: "Covered platforms: a notice-and-removal process for identifiable individuals, a clear and conspicuous notice of it, removal of the depiction and reasonable efforts to remove known identical copies within 48 hours of a valid request. Date: 1 year after enactment (sec. 3(a)(1)(A))."
+  s-3.b: {kind: enforcement, note: "Failure to reasonably comply is a violation of an FTC trade regulation rule (civil penalties); FTC jurisdiction extends to non-profits."}
+  s-4: {kind: definitions}
+  s-4.3:
+    kind: classification
+    applies_if: [user-to-user-service, online-platform, generates-media]
+    decide: reviewer
+    controls: [GOV-02]
+    provisions: [us-federal/take-it-down]
+    note: "Covered platform: a public website, online service or app that primarily provides a forum for user-generated content, or regularly publishes or hosts NCII; excludes broadband providers, email and services with mostly provider-preselected content where interactivity is incidental. A generative AI app that lets users share outputs publicly may qualify."
+  s-5: {kind: final}

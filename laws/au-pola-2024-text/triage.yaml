@@ -1,0 +1,26 @@
+# Triage of the Privacy and Other Legislation Amendment Act 2024 (Cth) (No. 128, 2024), as made
+# (assent 10 Dec 2024), Federal Register of Legislation. Format: laws/README.md.
+#
+# An amending Act. Its Schedule 1 Parts 1-14 and Schedule 2 (statutory tort) are already in the
+# Privacy Act compilation (laws/au-privacy-act-text). It is imported for Schedule 1 Part 15
+# (automated decisions, APP 1.7-1.9), which commences on 10 December 2026 (s. 2 table item 7: the
+# day after 24 months from assent) and is not yet in the compiled Privacy Act (Compilation No. 104,
+# 4 June 2026). Once the Register publishes the 10 Dec 2026 compilation, triage APP 1.7-1.9 in
+# au-privacy-act-text#sch-1.app-1 and reduce this instrument to `amending`.
+instrument: au-pola-2024-text
+rules:
+  root: {kind: amending}
+  s-1: {kind: final}
+  s-2: {kind: final, note: "Commencement table: Sch. 1 Parts 1-14 on 11 Dec 2024; Sch. 1 Part 15 on 10 Dec 2026; Sch. 2 by Proclamation or 6 months after assent; Sch. 3 on 11 Dec 2024."}
+  s-3: {kind: final}
+  s-4: {kind: authorities}
+  sch-1.item-87: {kind: enforcement, applies_from: 2026-12-10, note: "Makes APP 1.7 an infringement-notice civil penalty provision (s. 13K(1)(b)(iia))."}
+  sch-1.item-88:
+    kind: obligation
+    applies_if: [consequential-decisions]
+    requires: [personal-data]
+    applies_from: 2026-12-10
+    controls: [TRN-05, ADM-01]
+    provisions: [au/app-1-adm]
+    note: "Inserts APP 1.7-1.9: the APP privacy policy must state the kinds of personal information used, and the kinds of decisions made solely by, or substantially and directly assisted by, computer programs where the decision could reasonably be expected to significantly affect an individual's rights or interests. Binds APP entities (Privacy Act s. 15 gate)."
+  sch-1.item-89: {kind: final, applies_from: 2026-12-10, note: "Applies to decisions made after 10 Dec 2026, whenever the arrangement or the personal information arose."}

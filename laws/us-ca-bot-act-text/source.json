@@ -1,0 +1,17 @@
+{
+  "url": "https://leginfo.legislature.ca.gov/faces/codes.xhtml",
+  "fetched_from": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip (LAW_SECTION_TBL and one XML member per section)",
+  "version": "code sections as currently in force per the Legislative Counsel's pubinfo archive (archive last modified Mon, 30 Nov 2026 05:26:04 GMT); each section ends with its history note",
+  "licence": "Official California Legislative Information published by the Legislative Counsel Bureau (pubinfo bulk download; the XML is marked 'Copyright © Legislative Counsel Bureau, State of California'). No separate reuse licence is stated. Enacted legislative text is not subject to copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).",
+  "id": "us-ca-bot-act-text",
+  "regime": "us-ca",
+  "title": "California BOT Act (SB 1001): Bus. & Prof. Code 17940-17943, current text",
+  "retrieved": "2026-12-04T11:11:14+00:00",
+  "sha256": "65687298587b6b077941a45a48c38e28506843c9036c72eb2aae199a946cb517",
+  "counts": {
+    "act": 1,
+    "chapter": 1,
+    "section": 4,
+    "paragraph": 13
+  }
+}

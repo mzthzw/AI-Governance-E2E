@@ -1,0 +1,16 @@
+# Triage of California AB 3030 (Stats. 2024, ch. 848), Health & Saf. Code 1339.75, in force
+# 1 Jan 2025 (publisher's history note; no operative-date clause in the section).
+instrument: us-ca-ab3030-text
+rules:
+  root: {kind: reference}
+  s-1339.75:
+    kind: obligation
+    applies_if: [healthcare]
+    roles: [deployer, operator]
+    decide: reviewer
+    controls: [TRN-01, SAF-03, HOV-01]
+    provisions: [us-ca/ab3030]
+    note: "Health facilities, clinics, physician's offices and group practices using GenAI for patient communications about clinical information: AI disclaimer (start of letters/emails, throughout chat and video, start and end of audio) and instructions to reach a human; not required if a licensed provider read and reviewed the message (b). Reviewer confirms the organisation is such a provider."
+  s-1339.75.b: {kind: scope}
+  s-1339.75.c: {kind: definitions}
+  s-1339.75.d: {kind: enforcement}

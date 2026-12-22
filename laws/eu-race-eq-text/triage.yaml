@@ -1,0 +1,47 @@
+# Triage of Directive 2000/43/EC (Racial Equality Directive), consolidated text of 19 Jun 2026.
+# Art. 13 (equality bodies) was deleted by Directive (EU) 2024/1499 from 19 Jun 2026; equality
+# bodies are now governed by that directive. The principle of equal treatment binds employers,
+# education and social-protection bodies and providers of goods and services available to the
+# public (incl. housing), via national transposition. Format: laws/README.md.
+instrument: eu-race-eq-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Chapter I
+  art-1: {kind: scope}
+  art-2:
+    kind: prohibition
+    applies_if: [employment, recruitment, platform-work, consumer-facing, credit, insurance, housing, education, healthcare, public-sector]
+    controls: [FAI-01, DAT-04, GOV-04]
+    decide: reviewer
+    note: "No direct or indirect discrimination on racial or ethnic origin in the Art. 3 fields. Indirect discrimination covers neutral criteria (e.g. postcode or name proxies in a model) unless objectively justified. Instructing discrimination counts (para. 4)."
+  art-2.3:
+    kind: prohibition
+    applies_if: [employment, recruitment, platform-work, consumer-facing, education, healthcare, public-sector]
+    controls: [SAF-01, FAI-01]
+    decide: reviewer
+    note: "Harassment related to racial or ethnic origin, incl. degrading AI outputs to users in the covered fields."
+  art-3: {kind: scope, note: "Employment, vocational training, social protection, social advantages, education, and goods and services available to the public incl. housing. Not nationality."}
+  art-4: {kind: scope, note: "Genuine and determining occupational requirement exception, if transposed."}
+  art-5: {kind: scope, note: "Positive action permitted."}
+  art-6: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter II
+  art-7: {kind: enforcement}
+  art-8: {kind: enforcement, note: "Burden shifts to the respondent once facts suggest discrimination: keep bias testing and model documentation as evidence."}
+  art-9:
+    kind: prohibition
+    applies_if: [employment, recruitment, platform-work, consumer-facing, credit, insurance, housing, education, healthcare, public-sector]
+    decide: reviewer
+    note: "No adverse treatment in reaction to a discrimination complaint or proceedings (victimisation)."
+  art-10: {kind: authorities}
+  art-11: {kind: authorities}
+  art-12: {kind: authorities}
+
+  # ---------------------------------------------------------------- Chapter IV
+  art-14: {kind: authorities, note: "Discriminatory contract terms and internal rules are or may be declared void."}
+  art-15: {kind: enforcement}
+  art-16: {kind: final}
+  art-17: {kind: authorities}
+  art-18: {kind: final}
+  art-19: {kind: final}

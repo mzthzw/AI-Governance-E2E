@@ -1,0 +1,9 @@
+{
+  "name": "ai-gov",
+  "version": "0.1.0",
+  "description": "AI governance and AI-law review for ideas, apps, agents and code bases: EU AI Act, GDPR, UK, US federal and state, China, Korea, Japan, Vietnam, Singapore, India, Australia, Canada, Brazil. The verdict answers whether the system can lawfully operate in each jurisdiction.",
+  "author": {"name": "mzthzw"},
+  "repository": "https://github.com/mzthzw/AI-Governance-E2E",
+  "license": "MIT",
+  "keywords": ["ai-governance", "responsible-ai", "eu-ai-act", "gdpr", "compliance", "agents", "owasp"]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://cppa.ca.gov/regulations/",
+  "fetched_from": "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf",
+  "version": "consolidated CCPA regulations as published by the CPPA, effective 2026-01-01 (Cal. Code Regs., tit. 11, § 7000 et seq.)",
+  "licence": "California Privacy Protection Agency publication; no reuse licence is stated on the document (see https://www.ca.gov/legal/conditions-of-use/ for State of California website terms). The official text is the California Code of Regulations.",
+  "id": "us-ca-ccpa-regs-text",
+  "regime": "us-ca",
+  "title": "California Consumer Privacy Act Regulations (Cal. Code Regs., tit. 11, § 7000 et seq.), incl. cybersecurity audits, risk assessments and ADMT, effective 1 Jan 2026",
+  "retrieved": "2026-12-04T11:11:28+00:00",
+  "sha256": "8d57eba97a7fe13346b7827d0131e1ab84dc110c6ff20daa6fa6ec4a4329d0fe",
+  "counts": {
+    "act": 1,
+    "division": 13,
+    "section": 61,
+    "paragraph": 408
+  }
+}

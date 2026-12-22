@@ -1,0 +1,1298 @@
+{
+"source": {
+"url": "https://www.legislation.gov.au/C2024A00128/asmade/text",
+"fetched_from": "https://www.legislation.gov.au/C2024A00128/asmade/2024-12-10/text/original/word",
+"version": "as made (Privacy and Other Legislation Amendment Act 2024, No. 128, 2024; made 2024-12-10)",
+"licence": "Based on content from the Federal Register of Legislation at 4 December 2026. For the latest information on Australian Government law please go to https://www.legislation.gov.au. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Changes: reformatted into a tree; tables flattened to text; the cover page, table of contents and endnotes of the compilation omitted. Only the authorised version on the Register is authoritative.",
+"id": "au-pola-2024-text",
+"regime": "au",
+"title": "Privacy and Other Legislation Amendment Act 2024 (Cth), as made (incl. APP 1.7-1.9 automated decisions, from 10 Dec 2026)",
+"retrieved": "2026-12-04T10:58:41+00:00",
+"sha256": "17b4676bfd833477bf43985e84d1db82e6d51b7381b02287413dee7f48bf338f",
+"counts": {
+"act": 1,
+"section": 4,
+"paragraph": 107,
+"schedule": 3,
+"part": 15,
+"heading": 24
+}
+},
+"tree": {
+"id": "root",
+"type": "act",
+"num": "",
+"heading": "Privacy and Other Legislation Amendment Act 2024 (Cth), as made (incl. APP 1.7-1.9 automated decisions, from 10 Dec 2026)",
+"text": "",
+"children": [
+{
+"id": "s-1",
+"type": "section",
+"num": "s. 1",
+"heading": "Short title",
+"text": "This Act is the Privacy and Other Legislation Amendment Act 2024.",
+"children": []
+},
+{
+"id": "s-2",
+"type": "section",
+"num": "s. 2",
+"heading": "Commencement",
+"text": "",
+"children": [
+{
+"id": "s-2.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "Each provision of this Act specified in column 1 of the table commences, or is taken to have commenced, in accordance with column 2 of the table. Any other statement in column 2 has effect according to its terms.\nCommencement information\nColumn 1 | Column 2 | Column 3\nProvisions | Commencement | Date/Details\n1. Sections 1 to 4 and anything in this Act not elsewhere covered by this table | The day this Act receives the Royal Assent. | 10 December 2024\n2. Schedule 1, Parts 1 to 7 | The day after this Act receives the Royal Assent. | 11 December 2024\n3. Schedule 1, items 45 and 46 | Immediately after the commencement of the provisions covered by table item 5. | 11 December 2024\n4. Schedule 1, item 47 | The later of: (a) immediately after the commencement of the provisions covered by table item 5; and (b) immediately after the commencement of the Digital ID Act 2024. | 11 December 2024 (paragraph (a) applies)\n5. Schedule 1, items 48 to 58 | The day after this Act receives the Royal Assent. | 11 December 2024\n6. Schedule 1, Parts 9 to 14 | The day after this Act receives the Royal Assent. | 11 December 2024\n7. Schedule 1, Part 15 | The day after the end of the period of 24 months beginning on the day this Act receives the Royal Assent. | 10 December 2026\n8. Schedule 2 | A single day to be fixed by Proclamation. However, if the provisions do not commence within the period of 6 months beginning on the day this Act receives the Royal Assent, they commence on the day after the end of that period. |\n9. Schedule 3 | The day after this Act receives the Royal Assent. | 11 December 2024\nNote: This table relates only to the provisions of this Act as originally enacted. It will not be amended to deal with any later amendments of this Act.",
+"children": []
+},
+{
+"id": "s-2.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "Any information in column 3 of the table is not part of this Act. Information may be inserted in this column, or information in it may be edited, in any published version of this Act.",
+"children": []
+}
+]
+},
+{
+"id": "s-3",
+"type": "section",
+"num": "s. 3",
+"heading": "Schedules",
+"text": "Legislation that is specified in a Schedule to this Act is amended or repealed as set out in the applicable items in the Schedule concerned, and any other item in a Schedule to this Act has effect according to its terms.",
+"children": []
+},
+{
+"id": "s-4",
+"type": "section",
+"num": "s. 4",
+"heading": "Review of operation of amendments made by Schedule 3",
+"text": "",
+"children": [
+{
+"id": "s-4.1",
+"type": "paragraph",
+"num": "(1)",
+"heading": "",
+"text": "The Minister must cause an independent review to be undertaken of the operation of the amendments made by Schedule 3 to this Act.",
+"children": []
+},
+{
+"id": "s-4.2",
+"type": "paragraph",
+"num": "(2)",
+"heading": "",
+"text": "The review must commence as soon as practicable after the end of the period of 24 months starting at the commencement of that Schedule.",
+"children": []
+},
+{
+"id": "s-4.3",
+"type": "paragraph",
+"num": "(3)",
+"heading": "",
+"text": "The persons who undertake the review must give the Minister a written report of the review within 6 months of the commencement of the review.",
+"children": []
+},
+{
+"id": "s-4.4",
+"type": "paragraph",
+"num": "(4)",
+"heading": "",
+"text": "The Minister must cause a copy of the report of the review to be tabled in each House of the Parliament within 15 sitting days of that House after the report is given to the Minister.",
+"children": []
+}
+]
+},
+{
+"id": "sch-1",
+"type": "schedule",
+"num": "Schedule 1",
+"heading": "Privacy reforms",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-1",
+"type": "part",
+"num": "Part 1",
+"heading": "Objects of the Act",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-1.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-1",
+"type": "paragraph",
+"num": "item 1",
+"heading": "Paragraph 2A(a)",
+"text": "Repeal the paragraph, substitute:\n(a) to promote the protection of the privacy of individuals with respect to their personal information; and\n(aa) to recognise the public interest in protecting privacy; and",
+"children": []
+},
+{
+"id": "sch-1.item-2",
+"type": "paragraph",
+"num": "item 2",
+"heading": "Paragraph 2A(h)",
+"text": "Omit “obligation”, substitute “obligations”.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-1.part-2",
+"type": "part",
+"num": "Part 2",
+"heading": "APP codes",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-2.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-3",
+"type": "paragraph",
+"num": "item 3",
+"heading": "Subsection 6(1)",
+"text": "Insert:\ntemporary APP code: see section 26GB.",
+"children": []
+},
+{
+"id": "sch-1.item-4",
+"type": "paragraph",
+"num": "item 4",
+"heading": "Section 26G (at the end of the heading)",
+"text": "Add “—following a request”.",
+"children": []
+},
+{
+"id": "sch-1.item-5",
+"type": "paragraph",
+"num": "item 5",
+"heading": "After section 26G",
+"text": "Insert:\n26GA Development of APP codes by the Commissioner—at the direction of the Minister\nMinister may give direction\n(1) The Minister may, in writing, direct the Commissioner to develop an APP code if the Minister is satisfied that it is in the public interest:\n(a) to develop the code; and\n(b) for the Commissioner to develop the code.\n(2) Without limiting subsection (1), a direction under that subsection may:\n(a) specify one or more matters that the code must deal with; and\n(b) specify the APP entities, or a class of APP entities, that are to be bound by the code.\n(3) A direction under subsection (1) is not a legislative instrument.\nCommissioner must develop and register code\n(4) The Commissioner must develop and register an APP code if the Minister has given the Commissioner a direction under subsection (1) to develop the code.\nMatters covered by code\n(5) Despite paragraph 26C(3)(b), the APP code must not cover an act or practice that is exempt within the meaning of subsection 7B(1), (2) or (3).\nConsultation etc.\n(6) In developing the APP code, the Commissioner may consult any person the Commissioner considers appropriate.\n(7) Before registering the APP code under section 26H, the Commissioner must:\n(a) make a draft of the code publicly available; and\n(b) invite the public to make submissions to the Commissioner about the draft within a specified period (which must run for at least 40 days); and\n(c) give consideration to any submissions made within the specified period.\n26GB Development of APP codes by the Commissioner—temporary APP codes\nMinister may give direction\n(1) The Minister may, in writing, direct the Commissioner to develop an APP code (a temporary APP code) if the Minister is satisfied that:\n(a) it is in the public interest:\n(i) to develop the code; and\n(ii) for the Commissioner to develop the code; and\n(b) the code should be developed urgently.\n(2) Without limiting subsection (1), a direction under that subsection may:\n(a) specify one or more matters that the code must deal with; and\n(b) specify the APP entities, or a class of APP entities, that should be bound by the code.\n(3) A direction under subsection (1) is not a legislative instrument.\nCommissioner must develop and register code\n(4) The Commissioner must develop and register a temporary APP code if the Minister has given the Commissioner a direction under subsection (1) to develop the code.\nMatters covered by code\n(5) However, despite paragraph 26C(3)(b), the temporary APP code must not cover an act or practice that is exempt within the meaning of subsection 7B(1), (2) or (3).\nConsultation etc.\n(6) In developing the temporary APP code, the Commissioner may consult any person the Commissioner considers appropriate.\nPeriod code is in force\n(7) The period set out for the temporary APP code for the purposes of paragraph 26C(2)(c) must not be longer than 12 months.\nNote: Paragraph 26C(2)(c) deals with the period during which the code is in force.\nDisallowance\n(8) Section 42 (disallowance) of the Legislation Act 2003 does not apply to a temporary APP code that is a registered APP code.\nNote: A registered APP code is a legislative instrument: see subsection 26B(2).",
+"children": []
+},
+{
+"id": "sch-1.item-6",
+"type": "paragraph",
+"num": "item 6",
+"heading": "Paragraph 26H(1)(b)",
+"text": "Omit “section 26G”, substitute “section 26G, 26GA or 26GB”.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-1.part-3",
+"type": "part",
+"num": "Part 3",
+"heading": "Emergency declarations",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-3.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-7",
+"type": "paragraph",
+"num": "item 7",
+"heading": "Subsection 80G(1)",
+"text": "Insert:\nentity includes the following:\n(a) a person;\n(b) an agency;\n(c) an organisation.",
+"children": []
+},
+{
+"id": "sch-1.item-8",
+"type": "paragraph",
+"num": "item 8",
+"heading": "Section 80H",
+"text": "Repeal the section.",
+"children": []
+},
+{
+"id": "sch-1.item-9",
+"type": "paragraph",
+"num": "item 9",
+"heading": "Subsections 80J(1) and (2)",
+"text": "After “Minister may”, insert “, by writing,”.",
+"children": []
+},
+{
+"id": "sch-1.item-10",
+"type": "paragraph",
+"num": "item 10",
+"heading": "At the end of section 80J",
+"text": "Add:\n(3) A declaration under this section is a legislative instrument, but section 42 (disallowance) of the Legislation Act 2003 does not apply to the declaration.",
+"children": []
+},
+{
+"id": "sch-1.item-11",
+"type": "paragraph",
+"num": "item 11",
+"heading": "Subsection 80K(1)",
+"text": "After “Minister may”, insert “, in writing,”.",
+"children": []
+},
+{
+"id": "sch-1.item-12",
+"type": "paragraph",
+"num": "item 12",
+"heading": "At the end of section 80K",
+"text": "Add:\n(3) A declaration under this section is a legislative instrument, but section 42 (disallowance) of the Legislation Act 2003 does not apply to the declaration.",
+"children": []
+},
+{
+"id": "sch-1.item-13",
+"type": "paragraph",
+"num": "item 13",
+"heading": "After section 80K",
+"text": "Insert:\n80KA Matters covered by declarations\nMatters that must be specified\n(1) Without limiting section 80J or 80K, an emergency declaration must specify the following matters:\n(a) the kind or kinds of personal information to which the declaration applies;\n(b) the entity or class of entities that may collect, use or disclose the personal information;\n(c) the entity or class of entities that the personal information may be disclosed to;\n(d) one or more permitted purposes of the collection, use or disclosure.\nNote: See section 80P (authorisation of collection, use and disclosure of personal information).\nSpecified entities\n(2) An entity or class of entities specified for the purposes of paragraph (1)(c):\n(a) may include a State or Territory authority; and\n(b) must not be or include a media organisation, the Australian Broadcasting Corporation or the Special Broadcasting Service Corporation.\nSpecified permitted purposes\n(3) A permitted purpose specified for the purposes of paragraph (1)(d) must be a purpose that directly relates to the Commonwealth’s response to an emergency or disaster in respect of which an emergency declaration is in force.\n(4) Without limiting subsection (3), any of the following may be specified as a permitted purpose in relation to an emergency or disaster:\n(a) identifying individuals who:\n(i) are or may be injured, missing or dead as a result of the emergency or disaster; or\n(ii) are or may be at risk of injury, going missing or death as a result of the emergency or disaster; or\n(iii) are or may be otherwise involved in or affected by the emergency or disaster; or\n(iv) are or may be at risk of otherwise being involved in or affected by the emergency or disaster;\n(b) assisting individuals involved in or affected by the emergency or disaster to obtain services such as repatriation services, medical or other treatment, health services and financial or other humanitarian assistance;\n(c) assisting individuals who are or may be at risk of being involved in or affected by the emergency or disaster to obtain services such as repatriation services, medical or other treatment, health services and financial or other humanitarian assistance;\n(d) assisting with law enforcement in relation to the emergency or disaster;\n(e) coordination or management of the response to the emergency or disaster;\n(f) ensuring that responsible persons for individuals who are, or may be, involved in the emergency or disaster are appropriately informed of matters that are relevant to:\n(i) the involvement of those individuals in the emergency or disaster; or\n(ii) the response to the emergency or disaster in relation to those individuals;\n(g) ensuring that responsible persons for individuals who are or may be at risk of being involved in or affected by the emergency or disaster are appropriately informed of matters that are relevant to:\n(i) the involvement of or effect on those individuals in the emergency or disaster; or\n(ii) the response to the emergency or disaster in relation to those individuals.\n(5) Without limiting subsection 33(3A) of the Acts Interpretation Act 1901, or any other provision of this Act, an emergency declaration may provide differently for:\n(a) different kinds of personal information; and\n(b) different entities or classes of entities; and\n(c) different permitted purposes.",
+"children": []
+},
+{
+"id": "sch-1.item-14",
+"type": "paragraph",
+"num": "item 14",
+"heading": "Sections 80L and 80M",
+"text": "Repeal the sections.",
+"children": []
+},
+{
+"id": "sch-1.item-15",
+"type": "paragraph",
+"num": "item 15",
+"heading": "Section 80N (heading)",
+"text": "Omit “cease to have effect”, substitute “cease to be in force”.",
+"children": []
+},
+{
+"id": "sch-1.item-16",
+"type": "paragraph",
+"num": "item 16",
+"heading": "Section 80N",
+"text": "Omit “ceases to have effect at the earliest of”, substitute “ceases to be in force at the earliest of the following”.",
+"children": []
+},
+{
+"id": "sch-1.item-17",
+"type": "paragraph",
+"num": "item 17",
+"heading": "Paragraph 80N(a)",
+"text": "Omit “cease to have effect”, substitute “cease to be in force”.",
+"children": []
+},
+{
+"id": "sch-1.item-18",
+"type": "paragraph",
+"num": "item 18",
+"heading": "Paragraph 80N(a)",
+"text": "Omit “or”.",
+"children": []
+},
+{
+"id": "sch-1.item-19",
+"type": "paragraph",
+"num": "item 19",
+"heading": "Paragraph 80N(b)",
+"text": "Omit “revoked; or”, substitute “repealed;”.",
+"children": []
+},
+{
+"id": "sch-1.item-20",
+"type": "paragraph",
+"num": "item 20",
+"heading": "Paragraph 80N(c)",
+"text": "Repeal the paragraph, substitute:\n(c) the start of the day after the end of the period of 12 months beginning on the day the declaration commences.",
+"children": []
+},
+{
+"id": "sch-1.item-21",
+"type": "paragraph",
+"num": "item 21",
+"heading": "Paragraphs 80P(1)(b) to (e)",
+"text": "Repeal the paragraphs, substitute:\n(b) the collection, use or disclosure is for a permitted purpose specified in the declaration; and\n(c) the information is information of a kind specified in the declaration; and\n(d) the information is disclosed by an entity specified in the declaration, or an entity included in a class of entities specified in the declaration; and\n(e) the information is disclosed to an entity specified in the declaration, or an entity included in a class of entities specified in the declaration; and\n(f) if a matter mentioned in paragraph (b), (c), (d), or (e) is specified in the declaration subject to conditions—those conditions are satisfied.",
+"children": []
+},
+{
+"id": "sch-1.item-22",
+"type": "paragraph",
+"num": "item 22",
+"heading": "Subsection 80P(7) (paragraph (a) of the definition of designated secrecy provision)",
+"text": "After “18B,”, insert “34GF, 35P,”.",
+"children": []
+},
+{
+"id": "sch-1.item-23",
+"type": "paragraph",
+"num": "item 23",
+"heading": "Subsection 80P(7) (paragraph (a) of the definition of designated secrecy provision)",
+"text": "After “92A”, insert “, and subsection 34GE(4),”.",
+"children": []
+},
+{
+"id": "sch-1.item-24",
+"type": "paragraph",
+"num": "item 24",
+"heading": "Subsection 80P(7) (after paragraph (a) of the definition of designated secrecy provision)",
+"text": "Insert:\n(aa) section 15LC of the Crimes Act 1914;",
+"children": []
+},
+{
+"id": "sch-1.item-25",
+"type": "paragraph",
+"num": "item 25",
+"heading": "Subsection 80P(7) (paragraph (c) of the definition of designated secrecy provision)",
+"text": "Omit “and 41 of”, substitute “and 41 of, and clause 9 of Schedule 1 to,”.",
+"children": []
+},
+{
+"id": "sch-1.item-26",
+"type": "paragraph",
+"num": "item 26",
+"heading": "Subsection 80P(7) (after paragraph (ca) of the definition of designated secrecy provision)",
+"text": "Insert:\n(cb) sections 22, 22A and 22B of the Witness Protection Act 1994;",
+"children": []
+},
+{
+"id": "sch-1.item-27",
+"type": "paragraph",
+"num": "item 27",
+"heading": "Subsection 80P(7) (definition of entity)",
+"text": "Repeal the definition.",
+"children": []
+},
+{
+"id": "sch-1.item-28",
+"type": "paragraph",
+"num": "item 28",
+"heading": "After paragraph 80Q(2)(a)",
+"text": "Insert:\n(b) a disclosure for the purposes of carrying out a State’s constitutional functions, powers or duties;\n(ba) a disclosure for the purposes of obtaining or providing legal advice in relation to the operation of this Part;",
+"children": []
+},
+{
+"id": "sch-1.item-29",
+"type": "paragraph",
+"num": "item 29",
+"heading": "Application of amendments",
+"text": "(1) The amendments of sections 80J, 80K, 80N and 80P, the repeal of sections 80H, 80L and 80M, and the insertion of section 80KA, of the Privacy Act 1988 made by this Part apply in relation to declarations made on or after the commencement of this item.\n(2) The amendments of section 80Q of the Privacy Act 1988 made by this Part apply in relation to the disclosure of information by a person on or after the commencement of this item, whether the information was first disclosed to that person before or after that commencement.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-1.part-4",
+"type": "part",
+"num": "Part 4",
+"heading": "Children’s privacy",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-4.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-30",
+"type": "paragraph",
+"num": "item 30",
+"heading": "Subsection 6(1)",
+"text": "Insert:\nchild means an individual who has not reached 18 years.\nChildren’s Online Privacy Code: see section 26GC.",
+"children": []
+},
+{
+"id": "sch-1.item-31",
+"type": "paragraph",
+"num": "item 31",
+"heading": "After subsection 26C(4)",
+"text": "Insert:\n(4A) Without limiting subsection 33(3A) of the Acts Interpretation Act 1901, an APP code may provide differently for different:\n(a) classes of entities; and\n(b) classes of personal information; and\n(c) classes of activities of entities.",
+"children": []
+},
+{
+"id": "sch-1.item-32",
+"type": "paragraph",
+"num": "item 32",
+"heading": "Before section 26H",
+"text": "Insert:\n26GC Development of APP codes by the Commissioner—Children’s Online Privacy Code\nChildren’s Online Privacy Code\n(1) The Commissioner must develop an APP code (the Children’s Online Privacy Code) about online privacy for children.\n(2) The other provisions of this Division (including section 26C) apply in relation to the Children’s Online Privacy Code subject to this section.\nNote: Section 26C deals with requirements for APP codes generally.\nMatters covered by code\n(3) For the purposes of paragraph 26C(2)(a), the Children’s Online Privacy Code must set out how one or more of the Australian Privacy Principles are to be applied or complied with in relation to the privacy of children.\n(4) For the purposes of subsections 26C(3) and (4), the Children’s Online Privacy Code may provide for one or more of the matters mentioned in those subsections in relation to the privacy of children. However, despite paragraph 26C(3)(b), the code must not cover an act or practice that is exempt within the meaning of subsection 7B(1), (2) or (3).\nNote: Codes may provide differently for different things: see subsection 26C(4A).\nEntities bound by code\n(5) Subject to subsection (7), an APP entity is bound by the Children’s Online Privacy Code if:\n(a) all of the following apply:\n(i) the entity is a provider of a social media service, relevant electronic service or designated internet service (all within the meaning of the Online Safety Act 2021);\n(ii) the service is likely to be accessed by children;\n(iii) the entity is not providing a health service; or\n(b) the entity is an APP entity, or an APP entity in a class of entities, specified in the code for the purposes of this paragraph.\nNote: In relation to subparagraph (a)(ii), see subsection (11).\n(6) Paragraph 26C(2)(b) does not apply in relation to the Children’s Online Privacy Code.\nSpecified entities not bound by code\n(7) Despite subsection (5), an APP entity is not bound by the Children’s Online Privacy Code if the entity is an APP entity, or an APP entity in a class of entities, specified in the code for the purposes of this subsection.\nRequirements\n(8) In developing the Children’s Online Privacy Code, the Commissioner may:\n(a) consult with:\n(i) children; and\n(ii) relevant organisations or bodies concerned with children’s welfare; and\n(iia) industry organisations or bodies representing the interests of one or more entities that may potentially be bound by the Code;\n(iii) the eSafety Commissioner; and\n(iv) the National Children’s Commissioner; and\n(b) consult any other person the Commissioner considers appropriate.\n(9) Before registering the Children’s Online Privacy Code under section 26H, the Commissioner must:\n(a) make a draft of the code publicly available; and\n(b) invite the public to make submissions to the Commissioner about the draft within a specified period (which must run for at least 60 days); and\n(c) give consideration to any submissions made within the specified period; and\n(d) consult with:\n(i) the eSafety Commissioner; and\n(ii) the National Children’s Commissioner.\nTime by which code must be made\n(10) The Commissioner must develop and register the Children’s Online Privacy Code within the period of 24 months beginning on the day the Privacy and Other Legislation Amendment Act 2024 receives the Royal Assent.\nServices likely to be accessed by children\n(11) The Commissioner may make written guidelines to assist entities to determine if a service is likely to be accessed by children for the purposes of subparagraph (5)(a)(ii).\n(12) The Commissioner may publish any such guidelines on the Commissioner’s website.\n(13) Guidelines under subsection (11) are not a legislative instrument.",
+"children": []
+},
+{
+"id": "sch-1.item-33",
+"type": "paragraph",
+"num": "item 33",
+"heading": "After paragraph 26H(1)(b)",
+"text": "Insert:\n; or (c) the Commissioner develops a Children’s Online Privacy Code under section 26GC;",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-1.part-5",
+"type": "part",
+"num": "Part 5",
+"heading": "Security, retention and destruction",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-5.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-34",
+"type": "paragraph",
+"num": "item 34",
+"heading": "At the end of clause 11 of Schedule 1",
+"text": "Add:\n11.3 For the purposes of subclauses 11.1 and 11.2, without limiting those subclauses or any other provision of this Act, such steps include technical and organisational measures.",
+"children": []
+},
+{
+"id": "sch-1.item-35",
+"type": "paragraph",
+"num": "item 35",
+"heading": "Application of amendment",
+"text": "The amendment of clause 11 of Schedule 1 to the Privacy Act 1988 made by this Part applies in relation to information held after the commencement of this Part, regardless of whether the information was acquired or created before or after that commencement.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-1.part-6",
+"type": "part",
+"num": "Part 6",
+"heading": "Overseas data flows",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-6.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-36",
+"type": "paragraph",
+"num": "item 36",
+"heading": "After subsection 100(1)",
+"text": "Insert:\n(1A) Before the Governor-General makes regulations for the purposes of Australian Privacy Principle 8.3 prescribing a country or binding scheme, the Minister must be satisfied that:\n(a) the laws of the country, or the binding scheme, has the effect of protecting personal information about an individual in a way that, overall, is at least substantially similar to the way in which the Australian Privacy Principles protect the information; and\n(b) there are mechanisms that the individual can access to take action to enforce that protection.\n(1B) The regulations may prescribe a country or binding scheme for the purposes of Australian Privacy Principle 8.3 subject to:\n(a) conditions in relation to a specified entity or class of entities; and\n(b) conditions in relation to a specified kind or kinds of personal information.",
+"children": []
+},
+{
+"id": "sch-1.item-37",
+"type": "paragraph",
+"num": "item 37",
+"heading": "After paragraph 8.2(a) of Schedule 1",
+"text": "Insert:\n(aa) subclause 8.3 applies in relation to the disclosure of the information; or",
+"children": []
+},
+{
+"id": "sch-1.item-38",
+"type": "paragraph",
+"num": "item 38",
+"heading": "At the end of clause 8 of Schedule 1 (after the note)",
+"text": "Add:\n8.3 This subclause applies in relation to the disclosure of personal information (the relevant personal information) about an individual by an APP entity to an overseas recipient if:\n(a) the recipient of the relevant personal information is:\n(i) subject to the laws of a country that is prescribed by the regulations; or\n(ii) a participant in a binding scheme that is prescribed by the regulations; and\n(b) if the country or binding scheme is prescribed subject to conditions—those conditions are satisfied.\nNote: There are prerequisites that must be satisfied before the matters mentioned in this subclause are prescribed: see subsection 100(1A).",
+"children": []
+},
+{
+"id": "sch-1.item-39",
+"type": "paragraph",
+"num": "item 39",
+"heading": "Application of amendments",
+"text": "The amendments of clause 8 of Schedule 1 to the Privacy Act 1988 made by this Part apply in relation to information disclosed after the commencement of this Part, regardless of whether the information was acquired or created before or after that commencement.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-1.part-7",
+"type": "part",
+"num": "Part 7",
+"heading": "Eligible data breaches",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-7.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-40",
+"type": "paragraph",
+"num": "item 40",
+"heading": "Subsection 6(1)",
+"text": "Insert:\neligible data breach declaration means a declaration under subsection 26X(1).",
+"children": []
+},
+{
+"id": "sch-1.item-41",
+"type": "paragraph",
+"num": "item 41",
+"heading": "Section 26WA (heading)",
+"text": "Repeal the heading, substitute:\n26WA Guide to this Part",
+"children": []
+},
+{
+"id": "sch-1.item-42",
+"type": "paragraph",
+"num": "item 42",
+"heading": "At the end of section 26WA",
+"text": "Add:\n• This Part also deals with the collection, use and disclosure of personal information involved in eligible data breaches.",
+"children": []
+},
+{
+"id": "sch-1.item-43",
+"type": "paragraph",
+"num": "item 43",
+"heading": "At the end of Part IIIC",
+"text": "Add:\nDivision 5—Dealing with personal information involved in eligible data breaches\nSubdivision A—Eligible data breach declaration\n26X Eligible data breach declaration\nMinister may make eligible data breach declaration\n(1) The Minister may, by writing, make a declaration under this subsection if:\n(a) there is an eligible data breach of an entity; and\n(b) the Minister is satisfied that making the declaration is:\n(i) necessary or appropriate to prevent; or\n(ii) necessary or appropriate to reduce;\na risk of harm arising from a misuse of personal information about one or more individuals following unauthorised access to, or unauthorised disclosure of, that personal information from the eligible data breach of the entity.\nNote: A declaration under this subsection is relevant for the operation of section 26XB (authorisation of collection, use and disclosure of personal information) and related provisions.\nMatters covered by declaration\n(2) Without limiting subsection (1), the declaration must specify the following matters:\n(a) the kind or kinds of personal information to which the declaration applies;\n(b) the entity or class of entities that may collect, use or disclose the personal information;\n(c) the entity or class of entities that the personal information may be disclosed to;\n(d) one or more permitted purposes of the collection, use or disclosure.\nSpecified entities\n(3) An entity or class of entities specified for the purposes of paragraph (2)(c):\n(a) may include a State or Territory authority; and\n(b) must not be or include a media organisation, the Australian Broadcasting Corporation or the Special Broadcasting Service Corporation.\nSpecified permitted purposes\n(4) A permitted purpose specified for the purposes of paragraph (2)(d) in relation to an eligible data breach must be a purpose that is directly related to preventing or reducing a risk of harm mentioned in paragraph (1)(b) to one or more individuals at risk from the eligible data breach.\n(5) Without limiting subsection (4), any of the following things may be specified as a permitted purpose in relation to an eligible data breach, to the extent that it is directly related to preventing or reducing a risk of harm mentioned in paragraph (1)(b):\n(a) preventing a cyber security incident (within the meaning of the Security of Critical Infrastructure Act 2018), fraud, scam activity or identity theft;\n(b) responding to a cyber security incident, fraud, scam activity or identity theft;\n(c) responding to the consequences of a cyber security incident, fraud, scam activity, identity crime and misuse, financial loss, emotional and psychological harm, family violence and physical harm or intimidation;\n(d) addressing malicious cyber activity.\n(6) Without limiting subsection 33(3A) of the Acts Interpretation Act 1901, or any other provision of this Act, an eligible data breach declaration may provide differently for:\n(a) different kinds of personal information; and\n(b) different entities or classes of entities; and\n(c) different permitted purposes.\nConditions\n(7) The declaration may specify a matter mentioned in subsection (2) subject to conditions.\nConsultation\n(8) Before the Minister makes a declaration under subsection (1), the Minister may consult with any person or body, including the Commissioner and the Director-General of the Australian Signals Directorate.\n(9) Despite subsection 29(1) of the Australian Information Commissioner Act 2010 and any provision of this Act, the Commissioner may disclose information to the Minister for the purposes of consultation under subsection (8).\nDeclaration is a legislative instrument\n(10) A declaration under subsection (1) is a legislative instrument, but section 42 (disallowance) of the Legislation Act 2003 does not apply to the declaration.\n26XA When declarations cease to be in force\nAn eligible data breach declaration ceases to be in force at the earliest of the following:\n(a) if a time at which the declaration will cease to be in force is specified in the declaration—at that time;\n(b) the time at which the declaration is repealed;\n(c) the start of the day after the end of the period of 12 months beginning on the day the declaration commences.\nSubdivision B—Provisions dealing with the collection, use and disclosure of personal information\n26XB Authorisation of collection, use and disclosure of personal information\n(1) At any time when an eligible data breach declaration is in force in relation to an eligible data breach, an entity may collect, use or disclose personal information about an individual if:\n(a) the entity reasonably believes that the individual may be at risk from the eligible data breach; and\n(b) the collection, use or disclosure is for a permitted purpose specified in the declaration; and\n(c) the information is information of a kind or kinds specified in the declaration; and\n(d) the information is disclosed by an entity specified in the declaration, or an entity included in a class of entities specified in the declaration; and\n(e) the information is disclosed to an entity specified in the declaration, or an entity included in a class of entities specified in the declaration; and\n(f) if a matter mentioned in paragraph (b), (c), (d) or (e) is specified in the declaration subject to conditions—those conditions are satisfied.\n(2) An entity is not liable to any proceedings for contravening a secrecy provision in respect of a use or disclosure of personal information authorised by subsection (1) unless the secrecy provision is a designated secrecy provision (see subsection (6)).\n(3) An entity is not liable to any proceedings for contravening a duty of confidence in respect of a disclosure of personal information authorised by subsection (1).\n(4) An entity does not breach an Australian Privacy Principle, a registered APP code that binds the entity or a rule issued under section 17 (rules relating to tax file number information) in respect of a collection, use or disclosure of personal information authorised by subsection (1).\n(5) A collection, use or disclose of personal information by an officer or employee of an agency in the course of duty as an officer or employee is authorised by subsection (1) only if the officer or employee is authorised by the agency to collect, use or disclose the personal information.\n(6) In this section:\ndesignated secrecy provision means any of the following:\n(a) sections 18, 18A, 18B, 34GF, 35P, 92 and 92A, and subsection 34GE(4), of the Australian Security Intelligence Organisation Act 1979;\n(b) section 15LC of the Crimes Act 1914;\n(c) section 34 of the Inspector-General of Intelligence and Security Act 1986;\n(d) sections 39, 40C, 40D and 41 of, and clause 9 of Schedule 1 to, the Intelligence Services Act 2001;\n(e) sections 42 and 44 of the Office of National Intelligence Act 2018;\n(f) sections 22, 22A and 22B of the Witness Protection Act 1994;\n(g) a provision of a Commonwealth law prescribed by the regulations for the purposes of this paragraph;\n(h) a provision of a Commonwealth law of a kind prescribed by the regulations for the purposes of this paragraph.\nsecrecy provision means a provision of a Commonwealth law (including a provision of this Act) that prohibits or regulates the use or disclosure of personal information, whether the provision relates to the use or disclosure of personal information generally or in specified circumstances.\nSubdivision C—Other matters\n26XC Disclosure of information—offence\n(1) A person (the first person) commits an offence if:\n(a) personal information that relates to an individual is disclosed to the first person because of the operation of this Division; and\n(b) the first person subsequently discloses the personal information.\nPenalty: 60 penalty units or imprisonment for 1 year, or both.\n(2) Subsection (1) does not apply to the following disclosures:\n(a) if the first person is an APP entity—a disclosure permitted under an Australian Privacy Principle, a registered APP code that binds the person or a rule issued under section 17 (rules relating to tax file number information);\n(b) a disclosure for the purposes of carrying out a State’s constitutional functions, powers or duties;\n(c) a disclosure for the purposes of obtaining or providing legal advice in relation to the operation of this Division;\n(d) a disclosure permitted under section 26XB;\n(e) a disclosure made with the consent of the individual to whom the personal information relates;\n(f) a disclosure to the individual to whom the personal information relates;\n(g) a disclosure to a court;\n(h) a disclosure prescribed by the regulations.\nNote: A defendant bears an evidential burden in relation to a matter in this subsection (see subsection 13.3(3) of the Criminal Code).\n(3) If a disclosure of personal information is covered by subsection (2), the disclosure is authorised by this section.\n(4) For the purposes of paragraph (2)(g), court includes any tribunal, authority or person having power to require the production of documents or the answering of questions.\n26XD Division not limited by secrecy provisions\n(1) The operation of this Division is not limited by a secrecy provision of any other Commonwealth law (whether made before or after the commencement of this Act) except to the extent that the secrecy provision expressly excludes the operation of this section.\nNote: Section 3 provides for the concurrent operation of State and Territory laws.\n(2) Nothing in this Division is to be taken to require an entity to collect, use or disclose personal information.\n(3) In this section:\nsecrecy provision means a provision of a Commonwealth law (including a provision of this Act) that prohibits or regulates the use or disclosure of personal information, whether the provision relates to the use or disclosure of personal information generally or in specified circumstances.\n26XE Constitutional basis of this Division\nThis Division relies on the Commonwealth’s legislative powers under paragraph 51(xxix) (external affairs) of the Constitution as it relates to giving effect to Australia’s obligations under relevant international agreements, in particular Article 17 of the International Covenant on Civil and Political Rights done at New York on 16 December 1966 ([1980] ATS 23).\nNote: The Covenant is in Australian Treaty Series 1980 No. 23 ([1980] ATS 23) and could in 2024 be viewed in the Australian Treaties Library on the AustLII website (http://www.austlii.edu.au).\n26XF Additional operation of this Division\n(1) In addition to section 26XE, this Division also has effect as provided by this section.\nCorporations\n(2) This Division also has the effect it would have if a reference to a collection, use or disclosure were expressly confined to a collection, use or disclosure by a corporation to which paragraph 51(xx) of the Constitution applies.\nBanking\n(3) This Division also has the effect it would have if a reference to a collection, use or disclosure were expressly confined to a collection, use or disclosure that occurs in the course of, or in relation to, the carrying on of the business of banking (within the meaning of paragraph 51(xiii) of the Constitution), other than State banking not extending beyond the limits of the State concerned.\nInsurance\n(4) This Division also has the effect it would have if a reference to a collection, use or disclosure were expressly confined to a collection, use or disclosure that occurs in the course of, or in relation to, the carrying on of the business of insurance (within the meaning of paragraph 51(xiv) of the Constitution), other than State insurance not extending beyond the limits of the State concerned.\nTrade and commerce\n(5) This Division also has the effect it would have if a reference to a collection, use or disclosure were expressly confined to a collection, use or disclosure that occurs in the course of, or in relation to, trade or commerce:\n(a) between Australia and places outside Australia; or\n(b) among the States; or\n(c) within a Territory, between a State and a Territory or between 2 Territories.\nCommunications\n(6) This Division also has the effect it would have if a reference to a collection, use or disclosure were expressly confined to a collection, use or disclosure using a postal, telegraphic, telephonic or other like service (within the meaning of paragraph 51(v) of the Constitution).\nTerritories\n(7) This Division also has the effect it would have if a reference to a collection, use or disclosure were expressly confined to a collection, use or disclosure taking place in a Territory.\nAliens\n(8) This Division also has the effect it would have if a reference to a collection, use or disclosure were expressly confined to:\n(a) a collection, use or disclosure by an alien (within the meaning of paragraph 51(xix) of the Constitution); or\n(b) a collection, use or disclosure of personal information about an alien (within the meaning of paragraph 51(xix) of the Constitution).\nExternal affairs\n(9) This Division also has the effect it would have if a reference to a collection, use or disclosure were expressly confined to a collection, use or disclosure taking place outside Australia.\nExecutive power\n(10) This Division also has the effect it would have if a reference to a collection, use or disclosure were expressly confined to a collection, use or disclosure by a Commonwealth entity (within the meaning of the Public Governance, Performance and Accountability Act 2013) for the purposes of the Commonwealth entity performing its functions or duties or exercising its powers.\n26XG Interaction with section 12B\nTo avoid doubt, section 12B does not apply in relation to this Division.\n26XH Compensation for acquisition of property\n(1) If the operation of this Division would result in an acquisition of property (within the meaning of paragraph 51(xxxi) of the Constitution) from a person otherwise than on just terms (within the meaning of that paragraph), the Commonwealth is liable to pay a reasonable amount of compensation to the person.\n(2) If the Commonwealth and the person do not agree on the amount of the compensation, the person may institute proceedings in the Federal Court of Australia or the Supreme Court of a State or Territory for the recovery from the Commonwealth of such reasonable amount of compensation as the court determines.",
+"children": []
+},
+{
+"id": "sch-1.item-44",
+"type": "paragraph",
+"num": "item 44",
+"heading": "Application provision",
+"text": "Division 5 of Part IIIC of the Privacy Act 1988, as inserted by this Part, applies in relation to:\n(a) eligible data breaches that happen on or after the commencement of this Part; and\n(b) information collected, used or disclosed after the commencement of this Part, regardless of whether the information was acquired or created before or after that commencement.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-1.part-8",
+"type": "part",
+"num": "Part 8",
+"heading": "Penalties for interference with privacy",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-8.h-data-availability-and-transparency-act-2",
+"type": "heading",
+"num": "",
+"heading": "Data Availability and Transparency Act 2022",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-45",
+"type": "paragraph",
+"num": "item 45",
+"heading": "Paragraph 16F(1)(b)",
+"text": "Omit “sections 13 and 13G”, substitute “sections 13, 13G and 13H”.",
+"children": []
+},
+{
+"id": "sch-1.item-46",
+"type": "paragraph",
+"num": "item 46",
+"heading": "Subsection 16F(3)",
+"text": "Omit “section 13G”, substitute “sections 13G and 13H”.",
+"children": []
+}
+]
+},
+{
+"id": "sch-1.part-8.h-digital-id-act-2024",
+"type": "heading",
+"num": "",
+"heading": "Digital ID Act 2024",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-47",
+"type": "paragraph",
+"num": "item 47",
+"heading": "Paragraphs 37(2)(b) and 38(1)(b)",
+"text": "Omit “sections 13 and 13G”, substitute “sections 13, 13G and 13H”.",
+"children": []
+}
+]
+},
+{
+"id": "sch-1.part-8.h-identity-verification-services-act-2023",
+"type": "heading",
+"num": "",
+"heading": "Identity Verification Services Act 2023",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-48",
+"type": "paragraph",
+"num": "item 48",
+"heading": "Paragraph 10A(2)(b)",
+"text": "Omit “sections 13 and 13G”, substitute “sections 13, 13G and 13H”.",
+"children": []
+}
+]
+},
+{
+"id": "sch-1.part-8.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-49",
+"type": "paragraph",
+"num": "item 49",
+"heading": "Section 13G (heading)",
+"text": "Repeal the heading, substitute:\n13G Civil penalty provision for serious interference with privacy of an individual",
+"children": []
+},
+{
+"id": "sch-1.item-50",
+"type": "paragraph",
+"num": "item 50",
+"heading": "Subsection 13G(1)",
+"text": "Repeal the subsection, substitute:\nCivil penalty provision\n(1) An entity contravenes this subsection if:\n(a) the entity does an act, or engages in a practice, that is an interference with the privacy of an individual; and\n(b) the interference with privacy is serious.\nNote: The court may determine that an entity has contravened section 13H if the court is satisfied of paragraph (a) but not paragraph (b) (see section 13J).",
+"children": []
+},
+{
+"id": "sch-1.item-51",
+"type": "paragraph",
+"num": "item 51",
+"heading": "After subsection 13G(1A)",
+"text": "Insert:\nFactors that may be taken into account in determining if interference with privacy is serious\n(1B) In determining whether an interference with privacy is serious, a court may have regard to any of the following matters:\n(a) the particular kind or kinds of information involved in the interference with privacy;\n(b) the sensitivity of the personal information of the individual;\n(c) the consequences, or potential consequences, of the interference with privacy for the individual;\n(d) the number of individuals affected by the interference with privacy;\n(e) whether the individual affected by the interference with privacy is a child or person experiencing vulnerability;\n(f) whether the act was done, or the practice engaged in, repeatedly or continuously;\n(g) whether the contravening entity failed to take steps to implement practices, procedures and systems to comply with their obligations in relation to privacy in a way that contributed to the interference with privacy;\n(h) any other relevant matter.",
+"children": []
+},
+{
+"id": "sch-1.item-52",
+"type": "paragraph",
+"num": "item 52",
+"heading": "Before subsection 13G(2)",
+"text": "Insert:\nMaximum pecuniary penalty",
+"children": []
+},
+{
+"id": "sch-1.item-53",
+"type": "paragraph",
+"num": "item 53",
+"heading": "Subsection 13G(3)",
+"text": "Omit “greater”, substitute “greatest”.",
+"children": []
+},
+{
+"id": "sch-1.item-54",
+"type": "paragraph",
+"num": "item 54",
+"heading": "Before subsection 13G(5)",
+"text": "Insert:\nMeaning of adjusted turnover",
+"children": []
+},
+{
+"id": "sch-1.item-55",
+"type": "paragraph",
+"num": "item 55",
+"heading": "Before subsection 13G(7)",
+"text": "Insert:\nMeaning of breach turnover period",
+"children": []
+},
+{
+"id": "sch-1.item-56",
+"type": "paragraph",
+"num": "item 56",
+"heading": "At the end of Division 1 of Part III",
+"text": "Add:\n13H Civil penalty provision for interference with privacy of individuals\nCivil penalty provision\n(1) An entity contravenes this subsection if the entity does an act, or engages in a practice, that is an interference with the privacy of an individual.\n(2) Subsection (1) is a civil penalty provision.\nNote: Section 80U deals with civil penalty provisions in this Act.\nMaximum pecuniary penalty\n(3) The amount of the penalty payable by a person in respect of a contravention of subsection (1) must not exceed 2,000 penalty units.\n13J Alternative orders\nIf, in proceedings for an order in relation to a contravention of section 13G, the court:\n(a) is satisfied that the entity has done an act, or engaged in a practice, that is an interference with the privacy of an individual; but\n(b) is not satisfied that the interference with privacy is serious;\nthe court may make a pecuniary penalty order against the entity for contravening section 13H, instead of section 13G.\n13K Civil penalty provision for which infringement notices or compliance notices can be issued\nCivil penalty provision for breaching Australian Privacy Principles\n(1) An entity contravenes this subsection if:\n(a) the entity does an act, or engages in a practice; and\n(b) the act or practice breaches any of the following Australian Privacy Principles:\n(i) Australian Privacy Principle 1.3 (requirement to have APP privacy policy);\n(ii) Australian Privacy Principle 1.4 (contents of APP privacy policy);\n(iii) Australian Privacy Principle 2.1 (individuals may choose not to identify themselves in dealing with entities);\n(iv) Australian Privacy Principle 6.5 (written notice of certain uses or disclosures);\n(v) Australian Privacy Principle 7.2(c) or 7.3(c) (simple means for individuals to opt out of direct marketing communications);\n(vi) Australian Privacy Principle 7.3(d) (requirement to draw attention to ability to opt out of direct marketing communications);\n(vii) Australian Privacy Principle 7.7(a) (giving effect to request in reasonable period);\n(viii) Australian Privacy Principle 7.7(b) (notification of source of information);\n(ix) Australian Privacy Principle 13.5 (dealing with requests);\n(x) any other Australian Privacy Principle prescribed by the regulations.\nNote: Conduct that contravenes this section may also contravene section 13G or 13H.\nCivil penalty provision for non-compliant eligible data breach statement\n(2) An entity contravenes this subsection if:\n(a) the entity prepares a statement under section 26WK (eligible data breaches); and\n(b) the statement does not comply with subsection 26WK(3).\nCivil penalty provisions\n(3) Subsections (1) and (2) are civil penalty provisions.\nNote: Section 80U deals with civil penalty provisions in this Act.\nMaximum pecuniary penalty\n(4) The amount of the penalty payable by a person in respect of a contravention of subsection (1) or (2) must not exceed 200 penalty units.",
+"children": []
+},
+{
+"id": "sch-1.item-57",
+"type": "paragraph",
+"num": "item 57",
+"heading": "Subsection 80UB(1)",
+"text": "Repeal the subsection, substitute:\nProvisions subject to an infringement notice\n(1) The following provisions are subject to an infringement notice under Part 5 of the Regulatory Powers Act:\n(a) subsections 13K(1) and (2) (civil penalty provision for which infringement notices or compliance notices can be issued);\n(b) subsection 66(1) (failure to give information);\n(c) subsection 80UC(4) (failure to comply with a compliance notice).\nNote: Part 5 of the Regulatory Powers Act creates a framework for using infringement notices in relation to provisions.\nAmount to be stated in an infringement notice for listed companies—section 13K\n(1A) Despite subsection 104(2) of the Regulatory Powers Act, if an infringement notice relates to only one alleged contravention of subsection 13K(1) or (2), or 80UC(4), by a listed corporation (within the meaning of the Corporations Act 2001), the amount to be stated in the notice for the purposes of paragraph 104(1)(f) of the Regulatory Powers Act is 200 penalty units.\n(1B) Despite subsection 104(3) of the Regulatory Powers Act, if an infringement notice relates to more than one alleged contravention of subsection 13K(1) or (2), or 80UC(4), by a listed corporation (within the meaning of the Corporations Act 2001), the amount to be stated in the notice for the purposes of paragraph 104(1)(f) of the Regulatory Powers Act is the number of penalty units worked out by multiplying the number of alleged contraventions by 200.",
+"children": []
+},
+{
+"id": "sch-1.item-57a",
+"type": "paragraph",
+"num": "item 57A",
+"heading": "After Division 1A of Part VIB",
+"text": "Insert:\nDivision 1B—Compliance notices\n80UC Compliance notices\nGiving a compliance notice\n(1) Any of the following persons may give an entity a notice if the person reasonably believes that the entity has contravened subsection 13K(1) or (2) (civil penalty provision for which infringement notices or compliance notices can be issued):\n(a) the Commissioner;\n(b) a member of the staff of the Commissioner who holds, or is acting in, an office or position that is equivalent to an SES employee.\nNote: The notice may be varied or revoked under subsection 33(3) of the Acts Interpretation Act 1901.\n(2) The notice must:\n(a) set out the name of the entity to whom the notice is given; and\n(b) set out details of the contravention; and\n(c) specify either or both of the following:\n(i) action the entity must take, or refrain from taking, within a reasonable period specified in the notice, to address the contravention;\n(ii) steps the entity must take, within a reasonable period specified in the notice, to ensure that the conduct constituting the contravention is not repeated or continued; and\n(d) explain that a failure to comply with the notice may contravene a civil penalty provision; and\n(e) explain that the entity may apply to the Federal Court or the Federal Circuit and Family Court of Australia (Division 2) for a review of the notice on either or both of the following grounds:\n(i) the entity has not committed the contravention set out in the notice;\n(ii) the notice does not comply with this subsection.\n(3) The notice may also require the entity to produce, within a reasonable period specified in the notice, reasonable evidence of compliance with the notice.\nEntity must comply with compliance notice\n(4) An entity contravenes this subsection if:\n(a) the entity is given a notice under subsection (1); and\n(b) the entity fails to comply with the notice.\n(5) Subsection (4) is a civil penalty provision.\nNote: Section 80U deals with civil penalty provisions in this Act.\n(6) The amount of the penalty payable by a person in respect of a contravention of subsection (4) must not exceed 200 penalty units.\nEffect of complying with a compliance notice\n(7) An entity that complies with a notice given under subsection (1) in relation to a contravention of subsection 13K(1) or (2) is not taken by that compliance:\n(a) to have admitted to contravening that subsection; or\n(b) to have been found to have contravened that subsection.\nRelationship with civil penalty provisions\n(8) The Commissioner must not apply for an order under Part 4 of the Regulatory Powers Act in relation to a contravention of subsection 13G(1), 13H(1) or 13K(1) or (2) of this Act constituted by particular conduct engaged in by an entity, if:\n(a) the entity has been given a notice under subsection (1) of this section in relation to a contravention constituted by the same conduct; and\n(b) either of the following subparagraphs applies:\n(i) the notice has not been withdrawn, and the entity has complied with the notice;\n(ii) the entity has made an application under section 80UD of this Act in relation to the notice and the application has not been completely dealt with.\nRelationship with infringement notices\n(9) A notice must not be given under subsection (1) to an entity in relation to a contravention if:\n(a) the entity has been given an infringement notice under Part 5 of the Regulatory Powers Act in relation to the contravention; and\n(b) the infringement notice has not been withdrawn.\n(10) An infringement notice must not be given to an entity under Part 5 of the Regulatory Powers Act in relation to a contravention of subsection 13K(1) or (2) of this Act if the entity has been given a notice under subsection (1) of this section, in relation to the contravention, that has not been withdrawn or cancelled.\nRelationship with enforceable undertakings\n(11) A notice must not be given under subsection (1) to an entity in relation to a contravention if:\n(a) the Commissioner has accepted an undertaking from the entity under Part 6 of the Regulatory Powers Act in relation to the contravention; and\n(b) the undertaking has not been withdrawn or cancelled.\n80UD Review of compliance notices\n(1) An entity that has been given a notice under subsection 80UC(1) may apply to the Federal Court or the Federal Circuit and Family Court of Australia (Division 2) for a review of the notice on either or both of the following grounds:\n(a) the entity has not committed the contravention set out in the notice;\n(b) the notice does not comply with subsection 80UC(2).\n(2) At any time after the application has been made, the court may stay the operation of the notice on the terms and conditions that the court considers appropriate.\n(3) The court may confirm, cancel or vary the notice after reviewing it.",
+"children": []
+},
+{
+"id": "sch-1.item-58",
+"type": "paragraph",
+"num": "item 58",
+"heading": "Application of amendments",
+"text": "(1) The amendments of section 13G of the Privacy Act 1988 made by this Part apply in relation to acts done, or practices engaged in, after the commencement of this item.\n(2) Sections 13H, 13J, 13K, 80UC and 80UD of the Privacy Act 1988, as inserted by this Part, and the amendments of section 80UB of the Privacy Act 1988 made by this Part, apply in relation to acts done, or practices engaged in, after the commencement of this item.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-1.part-9",
+"type": "part",
+"num": "Part 9",
+"heading": "Federal court orders",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-9.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-59",
+"type": "paragraph",
+"num": "item 59",
+"heading": "At the end of Division 1 of Part VIB",
+"text": "Add:\n80UA Powers of court to make other orders\n(1) The Federal Court, or the Federal Circuit and Family Court of Australia (Division 2), may make an order under this section in proceedings if, in the proceedings, the Court has determined, or will determine, under the Regulatory Powers Act that an entity has contravened a civil penalty provision of this Act (other than Part IIIA).\n(2) Without limiting subsection (1), examples of orders the Court may make under this section include the following:\n(a) an order directing the entity to perform any reasonable act, or carry out any reasonable course of conduct, to redress the loss or damage suffered, or likely to be suffered, by any individual as a result of the contravention;\n(b) an order directing the entity to pay damages to any individual by way of compensation for any loss or damage suffered, or likely to be suffered, by any individual as a result of the contravention;\n(c) an order directing the entity to engage, or not to engage, in any act or practice to avoid repeating or continuing the contravention;\n(d) an order directing the entity to publish, or otherwise communicate, a statement about the contravention.\n(3) The Court may make an order under subsection (1) whether or not the Court is to make, or has made, a civil penalty order under subsection 82(3) of the Regulatory Powers Act against the entity in relation to the contravention.\n(4) The Court may exercise the power under subsection (1):\n(a) on its own initiative, during proceedings before the Court; or\n(b) on application, made within the period of 6 years of the contravention, by either of the following persons:\n(i) an individual who has suffered, or is likely to suffer, loss or damage as a result of the contravention;\n(ii) the Commissioner.\nRecovery of compensation as a debt\n(5) If the Court makes an order that the entity pay an amount to an individual, the individual may recover the amount as a debt due to the individual.",
+"children": []
+},
+{
+"id": "sch-1.item-60",
+"type": "paragraph",
+"num": "item 60",
+"heading": "Application of amendments",
+"text": "Section 80UA of the Privacy Act 1988, as inserted by this Part, applies in relation to proceedings instituted after the commencement of this Part, whether the contravention to which the proceedings relate is alleged to have occurred before, on or after that commencement.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-1.part-10",
+"type": "part",
+"num": "Part 10",
+"heading": "Commissioner to conduct public inquiries",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-10.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-61",
+"type": "paragraph",
+"num": "item 61",
+"heading": "Subsection 33(1)",
+"text": "Omit “or 32”, substitute “, 32 or 33J”.",
+"children": []
+},
+{
+"id": "sch-1.item-62",
+"type": "paragraph",
+"num": "item 62",
+"heading": "Subsection 33(3)",
+"text": "Omit “or monitoring”, substitute “, monitoring or inquiry”.",
+"children": []
+},
+{
+"id": "sch-1.item-63",
+"type": "paragraph",
+"num": "item 63",
+"heading": "After Division 3A of Part IV",
+"text": "Insert:\nDivision 3B—Public inquiries\n33E Inquiries by Commissioner\nMinister may give direction or approval for public inquiry\n(1) The Minister may, in writing, direct the Commissioner to conduct, or approve the Commissioner conducting, a public inquiry into a specified matter or specified matters relating to privacy.\n(2) The direction or approval must specify:\n(a) the acts or practices in relation to which the inquiry is to be held; and\n(b) the types of personal information in relation to which the inquiry is to be held.\n(3) The direction or approval may also specify any one or more of the following:\n(a) the date by which the inquiry is to be completed;\n(b) any directions in relation to the manner in which the inquiry is to be conducted;\n(c) one or more APP entities that are to be the subject of the inquiry;\n(d) one or more classes of APP entities that are to be the subject of the inquiry;\n(e) any matters to be taken into consideration in the inquiry.\n(4) The Minister may vary a direction or approval.\nConduct of inquiry\n(5) The Commissioner must conduct a public inquiry in accordance with a direction or approval given under subsection (1).\n(6) Subject to any directions given by the Minister in accordance with paragraph (3)(b), the Commissioner may conduct the inquiry in such manner as the Commissioner thinks fit.\nStatus of inquiries, directions and approvals\n(7) To avoid doubt, an inquiry does not constitute an investigation under section 40 nor a preliminary inquiry under section 42.\n(8) A direction or approval given under subsection (1) is not a legislative instrument.\n33F Commissioner may invite submissions\nThe Commissioner may invite submissions on matters that are the subject of a public inquiry.\nNote: Under subsection 33E(6), the Commissioner may require submissions to be in writing.\n33G Commissioner not bound by the rules of evidence\nThe Commissioner is not bound by the rules of evidence and may inform themselves on any matter in such manner as the Commissioner thinks fit.\n33H Commissioner’s powers\nSections 44 (power to obtain information or documents) and 45 (power to examine witnesses) apply for the purposes of a public inquiry in the same way as those provisions apply to an investigation under Part V.\nNote 1: Other provisions may apply on their own terms, such as section 33B (Commissioner may disclose certain information if in the public interest etc.).\n33J Reporting on public inquiries\nCommissioner to report on public inquiries\n(1) After completing a public inquiry, the Commissioner must prepare a written report on the inquiry and give the report to the Minister.\nRequirement to give report to APP entity\n(2) If a direction or approval specifies one or more entities under paragraph 33E(3)(c), the Commissioner must give the entities a copy of the report on the day the Commissioner gives the report to the Minister under subsection (1) of this section.\nContents of report\n(3) The report may include findings and recommendations in relation to any matter included in the report.\n(4) The report must not:\n(a) make any finding or recommendation that a specific act or practice is an interference with the privacy of an individual; or\n(b) include any matter which the Commissioner thinks it is desirable to exclude under section 33.\nNote: For paragraph (a), the report may include previously made findings or recommendations that specific acts or practices interfere with the privacy of individuals.\nMaking report public\n(5) The Minister must table a copy of the report before each House of the Parliament within 15 sitting days of that House after the day on which the Minister receives the report.\n(6) Unless the Minister otherwise directs, the Commissioner must make the report publicly available.\nNote: The Commissioner may, under section 33B, publish other information relating to the inquiry if it is in the public interest to do so.",
+"children": []
+},
+{
+"id": "sch-1.item-64",
+"type": "paragraph",
+"num": "item 64",
+"heading": "Application of amendments",
+"text": "Division 3B of Part IV of the Privacy Act 1988, as inserted by this Part, applies in relation to public inquiries commenced on or after the commencement of this Part, whether the matter to which the inquiry relates arose, before or after that commencement.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-1.part-11",
+"type": "part",
+"num": "Part 11",
+"heading": "Determinations following investigations",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-11.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-65",
+"type": "paragraph",
+"num": "item 65",
+"heading": "Subparagraph 52(1)(b)(ii)",
+"text": "After “damage suffered”, insert “, or to prevent or reduce any reasonably foreseeable loss or damage that is likely to be suffered,”.",
+"children": []
+},
+{
+"id": "sch-1.item-66",
+"type": "paragraph",
+"num": "item 66",
+"heading": "Paragraph 52(1A)(c)",
+"text": "After “damage suffered”, insert “, or to prevent or reduce any reasonably foreseeable loss or damage that is likely to be suffered,”.",
+"children": []
+},
+{
+"id": "sch-1.item-67",
+"type": "paragraph",
+"num": "item 67",
+"heading": "Application of amendments",
+"text": "The amendments of section 52 of the Privacy Act 1988 made by this Part apply in relation to determinations made after the commencement of this Part.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-1.part-12",
+"type": "part",
+"num": "Part 12",
+"heading": "Annual reports",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-12.h-australian-information-commissioner-act-",
+"type": "heading",
+"num": "",
+"heading": "Australian Information Commissioner Act 2010",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-68",
+"type": "paragraph",
+"num": "item 68",
+"heading": "Paragraph 32(1)(a)",
+"text": "After “performance”, insert “during the year”.",
+"children": []
+},
+{
+"id": "sch-1.item-69",
+"type": "paragraph",
+"num": "item 69",
+"heading": "Paragraph 32(1)(b)",
+"text": "After “made”, insert “during the year”.",
+"children": []
+},
+{
+"id": "sch-1.item-70",
+"type": "paragraph",
+"num": "item 70",
+"heading": "At the end of subsection 32(1)",
+"text": "Add:\n; (c) a statement including details about the number of complaints made under section 36 of the Privacy Act 1988 during the year;\n(d) a statement including details about the number of complaints made under section 36 of the Privacy Act 1988 in relation to which the Commissioner has decided during the year under section 41 of that Act not to investigate, or not to investigate further, and the relevant grounds for the decision.",
+"children": []
+},
+{
+"id": "sch-1.item-71",
+"type": "paragraph",
+"num": "item 71",
+"heading": "Application of amendments",
+"text": "The amendments of section 32 of the Australian Information Commissioner Act 2010 made by this Part apply in relation to an annual report for a period beginning after the commencement of this Part.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-1.part-13",
+"type": "part",
+"num": "Part 13",
+"heading": "External dispute resolution",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-13.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-72",
+"type": "paragraph",
+"num": "item 72",
+"heading": "Paragraph 41(1)(dc)",
+"text": "After “is being dealt with”, insert “, or has been dealt with,”.",
+"children": []
+},
+{
+"id": "sch-1.item-73",
+"type": "paragraph",
+"num": "item 73",
+"heading": "Application of amendments",
+"text": "The amendment of section 41 of the Privacy Act 1988 made by this Part applies in relation to any complaint made:\n(a) before the commencement of this Part if the complaint has not been finalised by the Commissioner by that commencement; and\n(b) after the commencement of this Part.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-1.part-14",
+"type": "part",
+"num": "Part 14",
+"heading": "Monitoring and investigation",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-14.h-competition-and-consumer-act-2010",
+"type": "heading",
+"num": "",
+"heading": "Competition and Consumer Act 2010",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-74",
+"type": "paragraph",
+"num": "item 74",
+"heading": "Subsection 56ET(3) (at the end of the note)",
+"text": "Add “The Information Commissioner also has the power, under Division 1AC of Part VIB of the Privacy Act 1988, to investigate contraventions of civil penalty provisions in Division 5 of Part IVD of this Act.”.",
+"children": []
+},
+{
+"id": "sch-1.item-75",
+"type": "paragraph",
+"num": "item 75",
+"heading": "Subsection 56ET(4) (item 5 of the table)",
+"text": "Repeal the item.",
+"children": []
+},
+{
+"id": "sch-1.item-76",
+"type": "paragraph",
+"num": "item 76",
+"heading": "Subsection 56ET(4) (note 1)",
+"text": "Omit “Note 1”, substitute “Note”.",
+"children": []
+},
+{
+"id": "sch-1.item-77",
+"type": "paragraph",
+"num": "item 77",
+"heading": "Subsection 56ET(4) (note 2)",
+"text": "Repeal the note.",
+"children": []
+}
+]
+},
+{
+"id": "sch-1.part-14.h-crimes-act-1914",
+"type": "heading",
+"num": "",
+"heading": "Crimes Act 1914",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-78",
+"type": "paragraph",
+"num": "item 78",
+"heading": "Subsection 85ZZG(1)",
+"text": "Omit “68”, substitute “67”.",
+"children": []
+},
+{
+"id": "sch-1.item-79",
+"type": "paragraph",
+"num": "item 79",
+"heading": "At the end of subsection 85ZZG(1)",
+"text": "Add:\nNote: In addition, under subsection 80TB(1) of the Privacy Act 1988, the Commissioner has the power to monitor, under the Regulatory Powers Act, compliance with Divisions 2 and 3 of this Part.",
+"children": []
+}
+]
+},
+{
+"id": "sch-1.part-14.h-data-matching-program-assistance-and-tax",
+"type": "heading",
+"num": "",
+"heading": "Data-matching Program (Assistance and Tax) Act 1990",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-80",
+"type": "paragraph",
+"num": "item 80",
+"heading": "Subsection 13(7)",
+"text": "Add:\nNote: In addition, under paragraphs 80TB(1)(b) and (3)(b) of the Privacy Act 1988, the Commissioner has the power to monitor, under the Regulatory Powers Act, compliance with this Act or rules issued under section 12. See also paragraph 33C(1)(d) of that Act.",
+"children": []
+}
+]
+},
+{
+"id": "sch-1.part-14.h-national-health-act-1953",
+"type": "heading",
+"num": "",
+"heading": "National Health Act 1953",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-81",
+"type": "paragraph",
+"num": "item 81",
+"heading": "Subsection 135AB(3)",
+"text": "After “Part V”, insert “, and Division 1AC of Part VIB,”.",
+"children": []
+}
+]
+},
+{
+"id": "sch-1.part-14.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-82",
+"type": "paragraph",
+"num": "item 82",
+"heading": "Subsection 6(1)",
+"text": "Insert:\nmember of the staff of the Commissioner means a person referred to in section 23 of the Australian Information Commissioner Act 2010.",
+"children": []
+},
+{
+"id": "sch-1.item-83",
+"type": "paragraph",
+"num": "item 83",
+"heading": "Sections 68 and 68A",
+"text": "Repeal the sections.",
+"children": []
+},
+{
+"id": "sch-1.item-84",
+"type": "paragraph",
+"num": "item 84",
+"heading": "Part VIB (heading)",
+"text": "Repeal the heading, substitute:\nPart VIB—Compliance and enforcement",
+"children": []
+},
+{
+"id": "sch-1.item-85",
+"type": "paragraph",
+"num": "item 85",
+"heading": "Before Division 1 of Part VIB",
+"text": "Insert:\nDivision 1AA—Introduction\n80TA Simplified outline of this Part\nCertain provisions, information and matters are subject to monitoring under Part 2 of the Regulatory Powers Act.\nCertain provisions are subject to investigation under Part 3 of the Regulatory Powers Act.\nCivil penalty orders may be sought under Part 4 of the Regulatory Powers Act from a relevant court in relation to contraventions of civil penalty provisions. If a relevant court has determined, or will determine, under the Regulatory Powers Act that an entity has contravened certain civil penalty provisions of this Act, the court may make other orders in the proceeding.\nInfringement notices may be given under Part 5 of the Regulatory Powers Act for alleged contraventions of certain provisions.\nUndertakings to comply with the provisions of this Act may be accepted and enforced under Part 6 of the Regulatory Powers Act.\nInjunctions under Part 7 of the Regulatory Powers Act may be used to restrain a person from contravening a provision of this Act or to compel compliance with a provision of this Act.\nDivision 1AB—Monitoring powers\n80TB Monitoring powers\nProvisions subject to monitoring\n(1) The following provisions are subject to monitoring under Part 2 of the Regulatory Powers Act:\n(a) Divisions 2 and 3 of Part VIIC of the Crimes Act 1914 (pardons, and quashed and spent convictions);\n(b) Part 2 of the Data-matching Program (Assistance and Tax) Act 1990, or rules issued under section 12 of that Act.\nNote: Part 2 of the Regulatory Powers Act creates a framework for monitoring whether the provisions mentioned in this subsection have been complied with. It includes powers of entry and inspection.\nInformation subject to monitoring\n(2) Information given in compliance, or purported compliance, with any of the following provisions is subject to monitoring under Part 2 of the Regulatory Powers Act:\n(a) subsection 26WU(3) (power to obtain information and documents relating to eligible data breaches);\n(b) subsection 33C(3) (requirement to provide information relating to an assessment);\n(c) subsection 44(1) (requirement to provide information relating to investigations).\nNote: Part 2 of the Regulatory Powers Act creates a framework for monitoring whether the information is correct. It includes powers of entry and inspection.\nMatters subject to monitoring\n(3) The following matters are subject to monitoring under the Regulatory Powers Act:\n(a) a matter referred to in subsection 28A(1) of this Act in relation to which the Commissioner has a monitoring related function (credit reporting and tax file number monitoring-related functions);\n(b) a matter referred to in subsection 33C(1) of this Act if the Commissioner is undertaking an assessment of the matter (assessments related to Australian Privacy Principles).\nNote: Part 2 of the Regulatory Powers Act creates a framework for monitoring the matters mentioned in this subsection. It includes powers of entry and inspection.\nAuthorised applicant\n(4) For the purposes of Part 2 of the Regulatory Powers Act, each of the following persons is an authorised applicant in relation to the provisions mentioned in subsection (1), the information mentioned in subsection (2), and the matters mentioned in subsection (3):\n(a) the Commissioner;\n(b) a member of the staff of the Commissioner who is an SES employee, or an acting SES employee, or who holds, or is acting in, a position that is equivalent to, or higher than, a position occupied by an SES employee.\nAuthorised person\n(5) For the purposes of Part 2 of the Regulatory Powers Act, each of the following persons is an authorised person in relation to the provisions mentioned in subsection (1), the information mentioned in subsection (2), and the matters mentioned in subsection (3):\n(a) the Commissioner;\n(b) a member of the staff of the Commissioner who is authorised in writing by the Commissioner or a delegate of the Commissioner;\n(c) a consultant who is:\n(i) engaged under section 24 of the Australian Information Commissioner Act 2010 in relation to performance of the functions or the exercise of the powers of the Commissioner; and\n(ii) authorised in writing by the Commissioner or a delegate of the Commissioner.\nIssuing officer\n(6) For the purposes of Part 2 of the Regulatory Powers Act, any judicial officer within the meaning of the Regulatory Powers Act is an issuing officer in relation to the provisions mentioned in subsection (1), the information mentioned in subsection (2), and the matters mentioned in subsection (3).\nRelevant chief executive\n(7) For the purposes of Part 2 of the Regulatory Powers Act, the Commissioner is the relevant chief executive in relation to the provisions mentioned in subsection (1), the information mentioned in subsection (2), and the matters mentioned in subsection (3).\n(8) The relevant chief executive may, in writing, delegate the relevant chief executive’s powers and functions under Part 2 of the Regulatory Powers Act in relation to the provisions mentioned in subsection (1), the information mentioned in subsection (2), and the matters mentioned in subsection (3), to a person who is:\n(a) a member of the staff of the Commissioner; and\n(b) an SES employee, or an acting SES employee, or who holds, or is acting in, a position that is equivalent to, or higher than, a position occupied by an SES employee.\n(9) A person exercising powers or performing functions under a delegation under subsection (8) must comply with any directions of the relevant chief executive.\nRelevant court\n(10) For the purposes of Part 2 of the Regulatory Powers Act, each of the following courts is a relevant court in relation to the provisions mentioned in subsection (1), the information mentioned in subsection (2), and the matters mentioned in subsection (3):\n(a) the Federal Court of Australia;\n(b) the Federal Circuit and Family Court of Australia (Division 2).\nPerson assisting\n(11) An authorised person may be assisted by other persons in exercising powers or performing functions or duties under Part 2 of the Regulatory Powers Act in relation to the provisions mentioned in subsection (1), the information mentioned in subsection (2), and the matters mentioned in subsection (3).\nExtension to external Territories\n(12) Part 2 of the Regulatory Powers Act, as that Part applies in relation to the provisions mentioned in subsection (1), the information mentioned in subsection (2), and the matters mentioned in subsection (3), extends to every external Territory.\nRelationship with other provisions\n(13) Part 2 of the Regulatory Powers Act, as that Part applies in relation to the provisions mentioned in subsection (1), the information mentioned in subsection (2), and the matters mentioned in subsection (3), is subject to section 70 of this Act.\nNote: Section 70 deals with certain documents and information not required to be disclosed.\n80TC Modifications of Part 2 of the Regulatory Powers Act\nUse of force in executing a monitoring warrant\nIn executing a monitoring warrant under Part 2 of the Regulatory Powers Act, as that Part applies in relation to the provisions mentioned in subsection 80TB(1), the information mentioned in subsection 80TB(2), and the matters mentioned in subsection 80TB(3), of this Act:\n(a) an authorised person may use such force against things as is necessary and reasonable in the circumstances; and\n(b) a person assisting the authorised person may use such force against things as is necessary and reasonable in the circumstances.\nDivision 1AC—Investigation powers\n80TD Investigation powers\nProvisions subject to investigation\n(1) A provision is subject to investigation under Part 3 of the Regulatory Powers Act if it is:\n(a) an offence provision, or a civil penalty provision, in this Act; or\n(b) any of the following:\n(i) a civil penalty provision that is enforceable by the Commissioner under the Digital ID Act 2024;\n(ii) a civil penalty provision that is enforceable by the Commissioner under the Healthcare Identifiers Act 2010 or an instrument made under that Act;\n(iii) a civil penalty provision that is enforceable by the Commissioner under the My Health Records Act 2012;\n(iv) a civil penalty provision that is enforceable by the Commissioner under Division 5 of Part IVD of the Competition and Consumer Act 2010; or\n(c) an offence provision of the Crimes Act 1914 or the Criminal Code, to the extent that it relates to an offence provision in this Act.\nNote 1: Part 3 of the Regulatory Powers Act creates a framework for investigating whether a provision has been contravened. It includes powers of entry, search and seizure.\nNote 2: Part 3 of the Regulatory Powers Act is modified by section 80TE.\nNote 3: Subparagraph (1)(b)(iv) is subject to subsection 80TE(2).\nAuthorised applicant\n(2) For the purposes of Part 3 of the Regulatory Powers Act, each of the following persons is an authorised applicant in relation to evidential material that relates to a provision mentioned in subsection (1):\n(a) the Commissioner;\n(b) a member of the staff of the Commissioner who is an SES employee, or an acting SES employee, or who holds, or is acting in, a position that is equivalent to, or higher than, a position occupied by an SES employee.\nAuthorised person\n(3) For the purposes of Part 3 of the Regulatory Powers Act, each of the following persons is an authorised person in relation to evidential material that relates to a provision mentioned in subsection (1):\n(a) the Commissioner;\n(b) a member of the staff of the Commissioner who is authorised in writing by the Commissioner or a delegate of the Commissioner;\n(c) a consultant who is:\n(i) engaged under section 24 of the Australian Information Commissioner Act 2010 in relation to performance of the functions or the exercise of the powers of the Commissioner; and\n(ii) authorised in writing by the Commissioner or a delegate of the Commissioner.\nIssuing officer\n(4) For the purposes of Part 3 of the Regulatory Powers Act, any judicial officer within the meaning of the Regulatory Powers Act is an issuing officer in relation to evidential material that relates to a provision mentioned in subsection (1).\nRelevant chief executive\n(5) For the purposes of Part 3 of the Regulatory Powers Act, the Commissioner is the relevant chief executive in relation to evidential material that relates to a provision mentioned in subsection (1).\n(6) The relevant chief executive may, in writing, delegate the relevant chief executive’s powers and functions under Part 3 of the Regulatory Powers Act in relation to evidential material that relates to a provision mentioned in subsection (1) to a person who is:\n(a) a member of the staff of the Commissioner; and\n(b) an SES employee, or an acting SES employee, or who holds, or is acting in, a position that is equivalent to, or higher than, a position occupied by an SES employee.\n(7) A person exercising powers or performing functions under a delegation under subsection (6) must comply with any directions of the relevant chief executive.\nRelevant court\n(8) For the purposes of Part 3 of the Regulatory Powers Act, each of the following courts is a relevant court in relation to the provisions mentioned in subsection (1):\n(a) the Federal Court of Australia;\n(b) the Federal Circuit and Family Court of Australia (Division 2).\nPerson assisting\n(9) An authorised person may be assisted by other persons in exercising powers or performing functions or duties under Part 3 of the Regulatory Powers Act in relation to evidential material that relates to a provision mentioned in subsection (1).\nExtension to external Territories\n(10) Part 3 of the Regulatory Powers Act, as that Part applies in relation to the provisions mentioned in subsection (1), extends to every external Territory.\nRelationship with other provisions\n(11) Part 3 of the Regulatory Powers Act, as that Part applies in relation to the provisions mentioned in subsection (1), is subject to section 70 of this Act.\nNote: Section 70 deals with certain documents and information not required to be disclosed.\n80TE Modifications of Part 3 of the Regulatory Powers Act\nUse of force in executing an investigation warrant\n(1) In executing an investigation warrant under Part 3 of the Regulatory Powers Act, as that Part applies in relation to evidential material that relates to a provision mentioned in subsection 80TD(1) of this Act:\n(a) an authorised person may use such force against things as is necessary and reasonable in the circumstances; and\n(b) a person assisting the authorised person may use such force against things as is necessary and reasonable in the circumstances.\nLimitation on use of investigation powers in relation to matters under the Competition and Consumer Act\n(2) If a civil penalty provision that is enforceable by the Commissioner under Division 5 of Part IVD of the Competition and Consumer Act 2010 is subject to investigation under Part 3 of the Regulatory Powers Act, the powers under that Part may be exercised in relation to premises only if the premises are occupied by or on behalf of:\n(a) a CDR participant for CDR data; or\n(b) an accredited person who may become an accredited data recipient of CDR data; or\n(c) a designated gateway for CDR data; or\n(d) an action service provider for a type of CDR action who has been, or may be, disclosed CDR data under the consumer data rules;\n(all within the meaning of the Competition and Consumer Act 2010).",
+"children": []
+},
+{
+"id": "sch-1.item-86",
+"type": "paragraph",
+"num": "item 86",
+"heading": "Application of amendments",
+"text": "(1) Divisions 1AB and 1AC of Part VIB of the Privacy Act 1988, as inserted by this Part, apply in relation to monitoring and investigating matters after the commencement of this Part, whether in relation to acts or practices before or after the commencement of this Part.\n(2) The amendment of subsection 135AB(3) of the National Health Act 1953 made by this Part applies in relation to monitoring and investigating matters after the commencement of this Part, whether in relation to acts or practices before or after the commencement of this Part.",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-1.part-15",
+"type": "part",
+"num": "Part 15",
+"heading": "Automated decisions and privacy policies",
+"text": "",
+"children": [
+{
+"id": "sch-1.part-15.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-1.item-87",
+"type": "paragraph",
+"num": "item 87",
+"heading": "After subparagraph 13K(1)(b)(ii)",
+"text": "Insert:\n(iia) Australian Privacy Principle 1.7 (contents of APP privacy policy—automated decisions);",
+"children": []
+},
+{
+"id": "sch-1.item-88",
+"type": "paragraph",
+"num": "item 88",
+"heading": "At the end of clause 1 of Schedule 1",
+"text": "Add:\nAutomated decisions\n1.7 Without limiting subclause 1.3, the APP privacy policy of an APP entity must contain the information covered by subclause 1.8 if:\n(a) the entity has arranged for a computer program to make, or do a thing that is substantially and directly related to making, a decision; and\n(b) the decision could reasonably be expected to significantly affect the rights or interests of an individual; and\n(c) personal information about the individual is used in the operation of the computer program to make the decision or do the thing that is substantially and directly related to making the decision.\n1.8 The information covered by this subclause is:\n(a) the kinds of personal information used in the operation of such computer programs; and\n(b) the kinds of such decisions made solely by the operation of such computer programs; and\n(c) the kinds of such decisions for which a thing, that is substantially and directly related to making the decision, is done by the operation of such computer programs.\n1.9 For the purposes of subclauses 1.7 and 1.8:\n(a) making a decision includes refusing or failing to make a decision; and\n(b) doing a thing includes refusing or failing to do a thing; and\n(c) a decision may affect the rights or interests of an individual, whether the rights or interests of the individual are adversely or beneficially affected; and\n(d) the following are examples of the kinds of decisions that may affect the rights or interests of an individual:\n(i) a decision made under a provision of an Act or a legislative instrument to grant, or to refuse to grant, a benefit to the individual;\n(ii) a decision that affects the individual’s rights under a contract, agreement or arrangement;\n(iii) a decision that affects the individual’s access to a significant service or support.",
+"children": []
+},
+{
+"id": "sch-1.item-89",
+"type": "paragraph",
+"num": "item 89",
+"heading": "Application of amendment",
+"text": "The amendment of clause 1 of Schedule 1 to the Privacy Act 1988 made by this Part applies in relation to decisions made after the commencement of this item, whether:\n(a) the arrangement for a computer program to make the decision, or do a thing that is substantially and directly related to making the decision, was made before or after that commencement; and\n(b) the use of personal information in the operation of the computer program occurred before or after that commencement; and\n(c) the personal information used in the operation of the computer program was acquired or created before or after that commencement.",
+"children": []
+}
+]
+}
+]
+}
+]
+},
+{
+"id": "sch-2",
+"type": "schedule",
+"num": "Schedule 2",
+"heading": "Serious invasions of privacy",
+"text": "",
+"children": [
+{
+"id": "sch-2.h-privacy-act-1988",
+"type": "heading",
+"num": "",
+"heading": "Privacy Act 1988",
+"text": "",
+"children": [
+{
+"id": "sch-2.item-1",
+"type": "paragraph",
+"num": "item 1",
+"heading": "Section 2A",
+"text": "Before “The objects”, insert “(1)”.",
+"children": []
+},
+{
+"id": "sch-2.item-2",
+"type": "paragraph",
+"num": "item 2",
+"heading": "At the end of section 2A",
+"text": "Add:\n(2) This section does not apply to Schedule 2.\nNote: See also clause 1 of Schedule 2 (objects).",
+"children": []
+},
+{
+"id": "sch-2.item-3",
+"type": "paragraph",
+"num": "item 3",
+"heading": "Section 3",
+"text": "Before “It is”, insert “(1)”.",
+"children": []
+},
+{
+"id": "sch-2.item-4",
+"type": "paragraph",
+"num": "item 4",
+"heading": "At the end of section 3",
+"text": "Add:\n(2) This section does not apply to Schedule 2.\nNote: See also clause 21 of Schedule 2 (saving of other laws).",
+"children": []
+},
+{
+"id": "sch-2.item-5",
+"type": "paragraph",
+"num": "item 5",
+"heading": "Section 5A",
+"text": "Before “This Act”, insert “(1)”.",
+"children": []
+},
+{
+"id": "sch-2.item-6",
+"type": "paragraph",
+"num": "item 6",
+"heading": "At the end of section 5A",
+"text": "Add:\n(2) This section does not apply to Schedule 2.",
+"children": []
+},
+{
+"id": "sch-2.item-7",
+"type": "paragraph",
+"num": "item 7",
+"heading": "At the end of section 5B",
+"text": "Add:\nApplication\n(5) This section does not apply to Schedule 2.",
+"children": []
+},
+{
+"id": "sch-2.item-8",
+"type": "paragraph",
+"num": "item 8",
+"heading": "At the end of section 12B",
+"text": "Add:\n(9) This section does not apply to Schedule 2.\nNote: See also clauses 4 and 5 of Schedule 2 (constitutional basis and additional operation).",
+"children": []
+},
+{
+"id": "sch-2.item-9",
+"type": "paragraph",
+"num": "item 9",
+"heading": "Before section 95 of Part IX",
+"text": "Insert:\n94A Schedule 2\n(1) Schedule 2 has effect.\n(2) In determining the meaning of an expression used in a provision of this Act (other than Schedule 2), an expression used in Schedule 2 is to be disregarded.\n(3) In determining the meaning of a provision of this Act (other than Schedule 2), Schedule 2 is to be disregarded.",
+"children": []
+},
+{
+"id": "sch-2.item-10",
+"type": "paragraph",
+"num": "item 10",
+"heading": "At the end of the Act",
+"text": "Add:\nSchedule 2—Statutory Tort for Serious Invasions of Privacy\nPart 1—Preliminary\n1 Objects of this Schedule\nThe objects of this Schedule are to:\n(a) establish a cause of action for serious invasions of privacy; and\n(b) provide for defences, remedies and exemptions in respect of the cause of action; and\n(c) recognise that there is a public interest in protecting privacy; and\n(d) recognise that the public interest in protecting privacy is balanced with other public interests; and\n(e) implement Australia’s international obligations in relation to privacy.\n2 Simplified outline of this Schedule\nThis Schedule establishes a cause of action in tort for serious invasions of privacy.\nAn individual has a cause of action against another person if, among other things, the other person invaded the individual’s privacy by intruding upon their seclusion or misusing information relating to them.\nIt is a defence to the cause of action if the other person acted with lawful authority or in certain circumstances involving consent, necessity or the defence of persons or property. If the invasion of privacy involved the publication of information, the other person may also have access to certain defences that would ordinarily arise in the context of defamation proceedings.\nExemptions apply in relation to intelligence agencies and law enforcement bodies, persons disclosing information to such agencies or bodies, persons using information disclosed by such agencies or bodies, and persons under 18 years of age. Journalists and certain other persons are also exempt in certain circumstances.\nThe court may, during the proceedings, grant an injunction restraining the other person from invading the individual’s privacy. The court may also summarily dismiss the proceedings in certain circumstances.\nThe court may grant remedies including damages.\nThere are time limits on when proceedings under this Schedule may be commenced.\nThis Schedule is intended to be read and construed separately from the rest of this Act.\n3 Crown to be bound\nThis Schedule binds the Crown in each of its capacities.\n4 Constitutional basis of this Schedule\nThis Schedule relies on the Commonwealth’s legislative powers under paragraph 51(xxix) of the Constitution to give effect to Australia’s obligations under the International Covenant on Civil and Political Rights.\n5 Additional operation of this Schedule\n(1) In addition to clause 4, this Schedule also has effect as provided by this clause.\nCommunications\n(2) This Schedule also has the effect it would have if a reference in this Schedule to an invasion of privacy were expressly confined to an invasion of privacy using a service to which paragraph 51(v) of the Constitution applies.\nCorporations\n(3) This Schedule also has the effect it would have if a reference in this Schedule to an invasion of privacy were expressly confined to an invasion of privacy by or on behalf of a corporation to which paragraph 51(xx) of the Constitution applies.\nTerritories\n(4) This Schedule also has the effect it would have if a reference in this Schedule to an invasion of privacy were expressly confined to an invasion of privacy in a Territory.\nTrade and commerce\n(5) This Schedule also has the effect it would have if a reference in this Schedule to an invasion of privacy were expressly confined to an invasion of privacy in the course of trade or commerce:\n(a) between Australia and places outside Australia; or\n(b) among the States; or\n(c) between a State and a Territory; or\n(d) between 2 Territories.\nBanking and insurance\n(6) This Schedule also has the effect it would have if a reference in this Schedule to an invasion of privacy were expressly confined to an invasion of privacy in the course of the carrying on of:\n(a) the business of banking, other than State banking (within the meaning of paragraph 51(xiii) of the Constitution) not extending beyond the limits of the State concerned; or\n(b) the business of insurance, other than State insurance (within the meaning of paragraph 51(xiv) of the Constitution) not extending beyond the limits of the State concerned.\nIncidental\n(7) This Schedule also has the effect it would have if a reference in this Schedule to an invasion of privacy were expressly confined to an invasion of privacy incidental to the execution of any of the legislative powers of the Parliament or the executive power of the Commonwealth.\n6 Interpretation\n(1) In this Schedule:\nagency has the meaning given by subsection 6(1) of this Act.\nASIO affiliate has the same meaning as in the Australian Security Intelligence Organisation Act 1979.\nAustralian Geospatial-Intelligence Organisation means that part of the Defence Department known as the Australian Geospatial-Intelligence Organisation.\nAustralian law has the meaning given by subsection 6(1) of this Act.\ncourt/tribunal order has the meaning given by subsection 6(1) of this Act.\nDefence Department means the Department administered by the Minister administering Part III of the Defence Act 1903.\nDefence Intelligence Organisation means that part of the Defence Department known as the Defence Intelligence Organisation.\nintelligence agency means:\n(a) the agency known as the Australian Criminal Intelligence Commission established by the Australian Crime Commission Act 2002; or\n(b) the Australian Geospatial-Intelligence Organisation; or\n(c) the Australian Secret Intelligence Service; or\n(d) the Australian Security Intelligence Organisation; or\n(e) the Australian Signals Directorate; or\n(f) the Defence Intelligence Organisation; or\n(g) the Office of National Intelligence.\nInternational Covenant on Civil and Political Rights means the International Covenant on Civil and Political Rights done at New York on 16 December 1966, as in force for Australia from time to time.\nNote: The Covenant is in Australian Treaty Series 1980 No. 23 ([1980] ATS 23) and could in 2024 be viewed in the Australian Treaties Library on the AustLII website (http://www.austlii.edu.au).\nintruding upon the seclusion of an individual includes, but is not limited to, the following:\n(a) physically intruding into the person’s private space;\n(b) watching, listening to or recording the person’s private activities or private affairs.\njournalist has the meaning given by subclause 15(2).\njournalistic material has the meaning given by subclause 15(3).\nlaw enforcement body means:\n(a) the Australian Federal Police; or\n(b) the National Anti-Corruption Commissioner; or\n(c) the Australian Crime Commission; or\n(d) a police force or service of a State or a Territory; or\n(e) the New South Wales Crime Commission; or\n(f) the Independent Commission Against Corruption of New South Wales; or\n(g) the Law Enforcement Conduct Commission of New South Wales; or\n(h) the Independent Broad-based Anti-corruption Commission of Victoria; or\n(i) the Crime and Corruption Commission of Queensland; or\n(j) the Corruption and Crime Commission of Western Australia; or\n(k) the Independent Commissioner Against Corruption of South Australia.\nmisusing information that relates to an individual includes, but is not limited to, collecting, using or disclosing information about the individual.\nreckless has the same meaning as in the Criminal Code.\nstaff member of an agency or State or Territory authority (including an intelligence agency or a law enforcement body) includes:\n(a) the head (however described) of the agency or authority, or another person who holds an office or appointment in relation to the agency or authority; and\n(b) a person who is otherwise a member of the staff of the agency or authority (whether an employee of the agency or authority, a consultant or contractor to the agency or authority, or a person who is made available to perform services for the agency or authority by another agency or authority, or another person); and\n(c) in the case of the Australian Federal Police—a member or special member of the Australian Federal Police; and\n(d) in the case of a police force of a State or Territory—a member (however described) of that police force.\nState or Territory authority has the meaning given by section 6C of this Act.\n(2) In determining the meaning of an expression used in a provision of this Schedule, an expression used in the rest of this Act is to be disregarded (unless a provision of this Schedule expressly provides otherwise).\n(3) In determining the meaning of a provision of this Schedule, the rest of this Act is to be disregarded.\nPart 2—Serious invasions of privacy\n7 Cause of action\n(1) An individual (the plaintiff) has a cause of action in tort against another person (the defendant) if:\n(a) the defendant invaded the plaintiff’s privacy by doing one or both of the following:\n(i) intruding upon the plaintiff’s seclusion;\n(ii) misusing information that relates to the plaintiff; and\n(b) a person in the position of the plaintiff would have had a reasonable expectation of privacy in all of the circumstances; and\n(c) the invasion of privacy was intentional or reckless; and\n(d) the invasion of privacy was serious; and\n(e) the public interest in the plaintiff’s privacy outweighed any countervailing public interest.\n(2) The invasion of privacy is actionable without proof of damage.\nCountervailing public interest\n(3) Without limiting what constitutes a countervailing public interest, any of the following matters of public interest may constitute a countervailing public interest:\n(a) freedom of expression, including political communication and artistic expression;\n(b) freedom of the media;\n(c) the proper administration of government;\n(d) open justice;\n(e) public health and safety;\n(f) national security;\n(g) the prevention and detection of crime and fraud.\nReasonable expectation of privacy\n(5) Without limiting the matters that the court may consider in determining whether a person in the position of the plaintiff would have had a reasonable expectation of privacy in all of the circumstances, the court may consider the following:\n(a) the means, including the use of any device or technology, used to invade the plaintiff’s privacy;\n(b) the purpose of the invasion of privacy;\n(c) attributes of the plaintiff including the plaintiff’s age, occupation or cultural background;\n(d) the conduct of the plaintiff, including whether the plaintiff invited publicity or manifested a desire for privacy;\n(e) if the defendant invaded the plaintiff’s privacy by intruding upon the plaintiff’s seclusion—the place where the intrusion occurred;\n(f) if the defendant invaded the plaintiff’s privacy by misusing information that relates to the plaintiff—the following:\n(i) the nature of the information, including whether the information related to intimate or family matters, health or medical matters or financial matters;\n(ii) how the information was held or communicated by the plaintiff;\n(iii) whether and to what extent the information was already in the public domain.\nSeriousness\n(6) Without limiting the matters that the court may consider in determining whether the invasion of privacy was serious, the court may consider the following:\n(a) the degree of any offence, distress or harm to dignity that the invasion of privacy was likely to cause to a person of ordinary sensibilities in the position of the plaintiff;\n(b) whether the defendant knew or ought to have known that the invasion of privacy was likely to offend, distress or harm the dignity of the plaintiff;\n(c) if the invasion of privacy was intentional—whether the defendant was motivated by malice.\nUntrue information\n(7) If the defendant invaded the plaintiff’s privacy by misusing information that relates to the plaintiff, it is immaterial whether the information was true.\n8 Defences\n(1) It is a defence to the cause of action if:\n(a) the invasion of privacy was required or authorised by or under an Australian law or court/tribunal order; or\n(b) the plaintiff, or a person having lawful authority to do so for the plaintiff, expressly or impliedly consented to the invasion of privacy; or\n(c) the defendant reasonably believed that the invasion of privacy was necessary to prevent or lessen a serious threat to the life, health or safety of a person; or\n(d) the invasion of privacy was:\n(i) incidental to the exercise of a lawful right of defence of persons or property; and\n(ii) proportionate, necessary and reasonable.\n(2) It is also a defence to the cause of action if:\n(a) the defendant invaded the plaintiff’s privacy by publishing, within the meaning of an Australian law that deals with defamation, information that relates to the plaintiff; and\n(b) the Australian law provides for a related defence; and\n(c) the defendant would be able to establish the related defence if a reference in the Australian law to the publication of defamatory matter were to include a reference to the invasion of privacy.\n(3) Each of the following is a related defence for the purposes of this clause:\n(a) a defence of absolute privilege;\n(b) a defence for publication of public documents;\n(c) a defence of fair report of proceedings of public concern.\n8A Determination whether exemption applies\n(1) The court may, at any stage of the proceedings, determine whether an exemption in Part 3 applies in relation to the invasion of privacy.\n(2) The court may make the determination on application of a party to the proceedings or on its own motion.\n(3) If a party to the proceedings applies for a determination under this clause before the trial for the proceedings commences, the court is to make the determination as soon as practicable, and before the trial commences, unless satisfied that there are special circumstances justifying the postponement of the determination to a later stage of the proceedings (including during the trial).\n(4) This clause does not limit any powers that the court has apart from this clause.\n9 Injunctions\n(1) The court may, at any stage of the proceedings, grant an injunction restraining the defendant from invading the plaintiff’s privacy.\n(2) If the invasion of privacy involves publishing information that relates to the plaintiff, the court must have particular regard to the public interest in the publication of the information when considering whether to grant the injunction.\n10 Summary judgment\n(1) The court may give judgment for the defendant if the court is satisfied that the plaintiff has no reasonable prospect of successfully prosecuting the proceedings.\n(2) This clause does not limit any powers that the court has apart from this clause.\n11 Damages\n(1) Subject to this clause, the court may award damages to the plaintiff.\n(2) The court must not award aggravated damages.\n(3) The court may award damages for emotional distress.\n(4) The court may award exemplary or punitive damages in exceptional circumstances.\n(5) The sum of:\n(a) any damages awarded for non-economic loss; and\n(b) any exemplary or punitive damages;\nmust not exceed the greater of:\n(c) $478,550; and\n(d) the maximum amount of damages for non-economic loss that may be awarded in defamation proceedings under an Australian law.\n(6) Without limiting the matters that the court may consider in determining the amount of damages, the court may consider the following:\n(a) whether the defendant apologised to the plaintiff;\n(b) if the defendant invaded the plaintiff’s privacy by publishing information that relates to the plaintiff—whether the defendant published a correction;\n(c) whether the plaintiff received or agreed to receive compensation in relation to the invasion of privacy;\n(d) whether the plaintiff or the defendant took reasonable steps to settle the dispute;\n(e) whether the defendant engaged in conduct after the invasion of privacy, including during the proceedings, that was unreasonable and subjected the plaintiff to particular or additional embarrassment, harm, distress or humiliation.\n12 Other remedies\n(1) The court may grant such remedies, in addition to or instead of damages awarded in accordance with clause 11, as the court thinks most appropriate in the circumstances.\n(2) Without limiting subclause (1), those remedies may include one or more of the following:\n(a) an account of profits;\n(b) an injunction;\n(c) an order requiring the defendant to apologise to the plaintiff;\n(d) a correction order;\n(e) an order that any material (including copies):\n(i) that is in the defendant’s possession, or that the defendant is able to retrieve; and\n(ii) that was obtained or made as a result of the invasion of privacy or was misused during the course of the invasion of privacy;\nbe destroyed, be delivered up to the plaintiff or be dealt with as the court directs;\n(f) a declaration that the defendant has seriously invaded the plaintiff’s privacy.\n13 The effect of an apology on liability\nFor the purposes of this Schedule, an apology made by or on behalf of the defendant in connection with the invasion of privacy:\n(a) does not constitute an express or implied admission of fault or liability by the defendant in connection with the invasion of privacy; and\n(b) is not relevant to the determination of fault or liability in connection with the invasion of privacy.\nNote: The court may consider whether the defendant apologised to the plaintiff in determining the amount of damages (if any) to award to the plaintiff (see paragraph 11(6)(a)).\n14 When proceedings must be commenced\n(1) The plaintiff must commence proceedings under this Schedule:\n(a) if the plaintiff was under 18 years of age when the invasion of privacy occurred—before the plaintiff’s 21st birthday; or\n(b) otherwise—before the earlier of:\n(i) the day that is 1 year after the day on which the plaintiff became aware of the invasion of privacy; and\n(ii) the day that is 3 years after the invasion of privacy occurred.\nNote: See also clause 19 (single publication rule).\n(2) However, the plaintiff may apply to the court for an order that, despite subclause (1), the plaintiff may commence proceedings under this Schedule before a day specified in the order.\n(3) The court may make the order if the court is satisfied that it was not reasonable in the circumstances for the plaintiff to have commenced proceedings in accordance with subclause (1) in relation to the invasion of privacy.\n(4) The day specified in the order must not be later than 6 years after the day on which the invasion of privacy occurred.\nPart 3—Exemptions\n15 Journalists etc.\n(1) This Schedule does not apply to an invasion of privacy by any of the following to the extent that the invasion of privacy involves the collection, preparation for publication or publication of journalistic material:\n(a) a journalist;\n(b) an employer of, or a person engaging, a journalist;\n(c) a person assisting a journalist who is employed or engaged by:\n(i) the journalist’s employer; or\n(ii) a person engaging the journalist;\n(d) a person assisting a journalist in the person’s professional capacity.\n(1A) This Schedule does not apply to an invasion of privacy to the extent that the invasion of privacy involves the publication or distribution of journalistic material that was prepared for publication by a journalist.\n(2) A journalist is a person who:\n(a) works in a professional capacity as a journalist; and\n(b) is subject to:\n(i) standards of professional conduct that apply to journalists; or\n(ii) a code of practice that applies to journalists.\n(3) Material is journalistic material if it:\n(a) has the character of news, current affairs or a documentary; or\n(b) consists of commentary or opinion on, or analysis of, news, current affairs or a documentary; or\n(c) consists of editorial content relating to news, current affairs or a documentary.\n(4) For the purposes of this clause, if a journalist invades an individual’s privacy, it is immaterial whether the invasion of privacy breaches the standards or the code of practice to which the journalist is subject.\n16 Agencies and State and Territory authorities (other than intelligence agencies and law enforcement bodies)\nThis Schedule does not apply to an invasion of an individual’s privacy by an agency or a State or Territory authority (other than an intelligence agency or a law enforcement body) to the extent that the agency or authority invades the individual’s privacy, in good faith:\n(a) in the performance or purported performance of a function of the agency or authority; or\n(b) in the exercise or purported exercise of a power of the agency or authority.\n16A Staff members of agencies or State and Territory authorities (other than intelligence agencies and law enforcement bodies)\nThis Schedule does not apply to an invasion of an individual’s privacy by a staff member of an agency or a State or Territory authority (other than a staff member of an intelligence agency or a law enforcement body) to the extent that the staff member invades the individual’s privacy, in good faith:\n(a) in the performance or purported performance of a function of the agency or authority; or\n(b) in the exercise or purported exercise of a power of the agency or authority.\n16B Law enforcement bodies\nThis Schedule does not apply to:\n(a) an invasion of privacy by a law enforcement body; or\n(b) an invasion of privacy by a person who is a staff member of a law enforcement body in the performance of the person’s duties, powers or functions as such a staff member; or\n(c) an invasion of privacy to the extent that it involves a disclosure of information to a law enforcement body; or\n(d) an invasion of privacy to the extent that it involves information that was disclosed by a law enforcement body.\n17 Intelligence agencies\nThis Schedule does not apply to:\n(a) an invasion of privacy by an intelligence agency; or\n(aa) an invasion of privacy by a person who is an ASIO affiliate, or an agent or staff member of an intelligence agency, in the performance of:\n(i) if the person is an ASIO affiliate—functions or services for the Australian Security Intelligence Organisation; or\n(ii) otherwise—the person’s duties, powers or functions as such an agent or staff member; or\n(b) an invasion of privacy to the extent that it involves a disclosure of information to an intelligence agency; or\n(c) an invasion of privacy to the extent that it involves information that was disclosed by an intelligence agency.\n18 Persons under 18\nThis Schedule does not apply to an invasion of privacy by a person who is under 18 years of age.\nPart 4—Miscellaneous\n19 Single publication rule\n(1) This clause applies if:\n(a) a publisher publishes information that relates to an individual to the public (the first publication); and\n(b) the publisher or an associate of the publisher subsequently publishes (whether or not to the public) information that is substantially the same (the subsequent publication); and\n(c) the manner of the subsequent publication is not materially different from the manner of the first publication.\n(2) If an invasion of the individual’s privacy consists of the first publication or the subsequent publication, the invasion of privacy is taken to occur on the day of the first publication for the purposes of this Schedule.\n(3) In determining whether the manner of the subsequent publication is materially different from the manner of the first publication, the court may have regard to:\n(a) the level of prominence that the information is given; and\n(b) the extent of the subsequent publication.\n(4) In this clause:\nassociate, of a publisher, means:\n(a) an employee of the publisher; or\n(b) a person who publishes information as a contractor of the publisher; or\n(c) an associated entity of the publisher; or\n(d) an employee of an associated entity of the publisher; or\n(e) a person who publishes information as a contractor of an associated entity of the publisher.\nassociated entity has the same meaning as in the Corporations Act 2001.\n20 Deceased persons\n(1) A person (including a personal representative of a deceased person) cannot assert, continue or enforce an action under this Schedule in relation to:\n(a) an invasion of the privacy of a deceased person (whether occurring before or after the deceased person’s death); or\n(b) an invasion of privacy by a person who has died.\n(2) Nothing in this clause prevents the court, if it considers it in the interests of justice to do so, from determining the question of costs for proceedings discontinued because of this clause.\n21 Saving of other laws and remedies\nThis Schedule is not intended to exclude or limit the concurrent operation of any law, whether written or unwritten, of a State or a Territory.\n22 Intervention of Information Commissioner\nThe Information Commissioner may, with the leave of the court:\n(a) intervene in proceedings under this Schedule; or\n(b) assist the court as amicus curiae.\n23 Jurisdiction\nFederal and State courts\n(1) Jurisdiction is conferred on the Federal Circuit and Family Court of Australia (Division 2) in relation to matters arising under this Schedule.\nNote: State courts and the Federal Court of Australia also have jurisdiction in relation to matters arising under this Schedule (see subsection 39(2) and paragraph 39B(1A)(c) of the Judiciary Act 1903).\nTerritory courts\n(2) Jurisdiction is conferred on the courts of the Territories in relation to matters arising under this Schedule.\n(3) Jurisdiction is conferred under subclause (2):\n(a) only so far as the Constitution permits; and\n(b) within the limits (other than limits of locality) of the jurisdiction of the court (whether those limits are limits as to subject matter or otherwise).",
+"children": []
+}
+]
+}
+]
+},
+{
+"id": "sch-3",
+"type": "schedule",
+"num": "Schedule 3",
+"heading": "Doxxing offences",
+"text": "",
+"children": [
+{
+"id": "sch-3.h-criminal-code-act-1995",
+"type": "heading",
+"num": "",
+"heading": "Criminal Code Act 1995",
+"text": "",
+"children": [
+{
+"id": "sch-3.item-1",
+"type": "paragraph",
+"num": "item 1",
+"heading": "After section 474.17B of the Criminal Code",
+"text": "Insert:\n474.17C Using a carriage service to make available etc. personal data of one or more individuals\n(1) A person commits an offence if:\n(a) the person uses a carriage service to make available, publish or otherwise distribute information; and\n(b) the information is personal data of one or more individuals; and\n(c) the person engages in the conduct in a way that reasonable persons would regard as being, in all the circumstances, menacing or harassing towards those individuals.\nNote: Publishing the name, image and telephone number of an individual on a website and encouraging others to repeatedly contact the individual with violent or threatening messages is an example of conduct (commonly referred to as doxxing) that is covered by this subsection.\nPenalty: Imprisonment for 6 years.\n(2) For the purposes of paragraph (1)(b), personal data of an individual means information about the individual that enables the individual to be identified, contacted or located, and includes the following:\n(a) the name of the individual;\n(b) a photograph or other image of the individual;\n(c) a telephone number of the individual;\n(d) an email address of the individual;\n(e) an online account of the individual;\n(f) a residential address of the individual;\n(g) a work or business address of the individual;\n(h) a place of education of the individual;\n(i) a place of worship of the individual.\n474.17D Using a carriage service to make available etc. personal data of one or more members of certain groups\n(1) A person commits an offence if:\n(a) the person uses a carriage service to make available, publish or otherwise distribute information; and\n(b) the information is personal data of one or more members of a group; and\n(c) the person engages in the conduct in whole or in part because of the person’s belief that the group is distinguished by race, religion, sex, sexual orientation, gender identity, intersex status, disability, nationality or national or ethnic origin; and\n(d) the person engages in the conduct in a way that reasonable persons would regard as being, in all the circumstances, menacing or harassing towards those members.\nNote: Publishing the names, images and residential addresses of members of a private online religious discussion group across multiple websites and encouraging others to attend those addresses and block entryways, or otherwise harass the members of that group, is an example of conduct (commonly referred to as doxxing) that is covered by this subsection.\nPenalty: Imprisonment for 7 years.\n(2) For the purposes of paragraph (1)(b), personal data of one or more members of a group means information about the members that enables the members to be identified, contacted or located, and includes the following:\n(a) the names of the members;\n(b) photographs or other images of the members;\n(c) telephone numbers of the members;\n(d) email addresses of the members;\n(e) online accounts of the members;\n(f) residential addresses of the members;\n(g) work or business addresses of the members;\n(h) places of education of the members;\n(i) places of worship of the members.\n(3) For the purposes of paragraph (1)(c), it is immaterial whether the group is actually distinguished by race, religion, sex, sexual orientation, gender identity, intersex status, disability, nationality or national or ethnic origin.\n[Minister’s second reading speech made in—\nHouse of Representatives on 12 September 2024\nSenate on 18 November 2024]\n(115/24)",
+"children": []
+}
+]
+}
+]
+}
+]
+}
+}

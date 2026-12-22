@@ -1,0 +1,101 @@
+# Triage of California SB 53 (Stats. 2025, ch. 138), the Transparency in Frontier Artificial
+# Intelligence Act, chaptered text approved 29 Sep 2025. The bill has no effective-date clause, so
+# its code sections took effect on 1 Jan 2026 under the default rule for non-urgency statutes
+# (Cal. Const. art. IV, sec. 8(c)); the publisher's history notes give the same date. Gov. Code
+# 11546.8 (CalCompute) is conditionally operative by its own terms.
+# Scope: "frontier developer" = trained a frontier model (> 10^26 integer or floating-point
+# operations); "large frontier developer" also had > $500M annual gross revenue (22757.11).
+# Those thresholds are facts only a reviewer can confirm, so the large-developer duties carry
+# decide: reviewer; the general frontier-developer duties are conditioned on the frontier tag.
+instrument: us-ca-sb53-text
+rules:
+  root: {kind: reference}
+
+  bill-s1: {kind: reference, note: "Legislative findings."}
+  bill-s2: {kind: reference}
+  s-bpc-22757.10: {kind: reference, note: "Short title."}
+  s-bpc-22757.11: {kind: definitions, note: "Frontier model > 10^26 FLOP of training compute; large frontier developer > $500M revenue; catastrophic risk (> 50 deaths/serious injuries or > $1bn damage from CBRN uplift, autonomous cyberattack or crime, loss of control); critical safety incident."}
+
+  s-bpc-22757.12:
+    kind: obligation
+    applies_if: [frontier]
+    roles: [developer, gpai-provider, provider]
+    applies_from: 2026-01-01
+    controls: [GPAI-01, TRN-04]
+    provisions: [us-ca/sb53]
+    note: "Frontier developers: transparency report before or when deploying a new or substantially modified frontier model (c)(1); no materially false or misleading statements about catastrophic risk (e)(1)(A); redactions must be described (f)."
+  s-bpc-22757.12.a:
+    kind: obligation
+    applies_if: [frontier]
+    roles: [developer, gpai-provider, provider]
+    applies_from: 2026-01-01
+    decide: reviewer
+    controls: [GPAI-01, MON-01, INC-01, GOV-01]
+    provisions: [us-ca/sb53]
+    note: "Large frontier developers only (> $500M revenue): write, implement, comply with and publish a frontier AI framework covering thresholds, mitigations, third-party assessment, weight security, incident response, governance and internal-use risk."
+  s-bpc-22757.12.b:
+    kind: obligation
+    applies_if: [frontier]
+    roles: [developer, gpai-provider, provider]
+    applies_from: 2026-01-01
+    decide: reviewer
+    controls: [GPAI-01]
+    provisions: [us-ca/sb53]
+    note: "Large frontier developers: review the framework annually; publish material modifications with justification within 30 days."
+  s-bpc-22757.12.d:
+    kind: obligation
+    applies_if: [frontier]
+    roles: [developer, gpai-provider, provider]
+    applies_from: 2026-01-01
+    decide: reviewer
+    controls: [GPAI-01, INC-01]
+    provisions: [us-ca/sb53]
+    note: "Large frontier developers: quarterly (or other reasonable schedule) summaries of internal-use catastrophic-risk assessments to Cal OES."
+
+  s-bpc-22757.13: {kind: authorities, note: "Cal OES incident reporting mechanisms, review and annual reports."}
+  s-bpc-22757.13.c:
+    kind: obligation
+    applies_if: [frontier]
+    roles: [developer, gpai-provider, provider]
+    applies_from: 2026-01-01
+    controls: [INC-01]
+    provisions: [us-ca/sb53]
+    note: "Report each critical safety incident to Cal OES within 15 days of discovery; within 24 hours to an appropriate authority if it poses imminent risk of death or serious injury."
+  s-bpc-22757.13.i:
+    kind: scope
+    note: "Optional compliance via a federal standard designated by Cal OES regulation (h); the developer must declare its intent to OES."
+  s-bpc-22757.14: {kind: authorities}
+  s-bpc-22757.15: {kind: enforcement, note: "AG civil action; penalties up to $1,000,000 per violation, scaled to severity (large frontier developers)."}
+  s-bpc-22757.16: {kind: definitions}
+
+  bill-s3: {kind: reference}
+  s-gov-11546.8: {kind: authorities, note: "CalCompute public cloud consortium (Government Operations Agency); conditionally operative on appropriation."}
+
+  bill-s4: {kind: reference}
+  s-lab-1107: {kind: definitions, note: "'Covered employee' = employee responsible for assessing, managing or addressing risk of critical safety incidents."}
+  s-lab-1107.1:
+    kind: obligation
+    applies_if: [frontier]
+    roles: [developer, gpai-provider, provider]
+    applies_from: 2026-01-01
+    controls: [INC-01, GOV-01]
+    provisions: [us-ca/sb53]
+    note: "Whistleblower protections: no rules, policies or contracts preventing or retaliating against covered employees' disclosures of catastrophic-risk dangers or violations (a)-(b); notice of rights to covered employees, posted or annually acknowledged (d)."
+  s-lab-1107.1.e:
+    kind: obligation
+    applies_if: [frontier]
+    roles: [developer, gpai-provider, provider]
+    applies_from: 2026-01-01
+    decide: reviewer
+    controls: [INC-01, GOV-01]
+    provisions: [us-ca/sb53]
+    note: "Large frontier developers: anonymous internal reporting process with monthly status updates to the reporter and quarterly reporting to officers and directors."
+  s-lab-1107.1.f: {kind: enforcement}
+  s-lab-1107.1.g: {kind: enforcement}
+  s-lab-1107.1.h: {kind: enforcement}
+  s-lab-1107.1.i: {kind: enforcement}
+  s-lab-1107.1.j: {kind: scope}
+  s-lab-1107.2: {kind: definitions}
+
+  bill-s5: {kind: final, note: "Severability, construction, federal-contract and preemption carve-outs; preempts local frontier-developer rules adopted on or after 1 Jan 2025."}
+  bill-s6: {kind: final, note: "Findings for the limitation on public access to incident reports."}

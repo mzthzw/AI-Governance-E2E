@@ -1,0 +1,17 @@
+{
+  "url": "https://leginfo.legislature.ca.gov/faces/codes.xhtml",
+  "fetched_from": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip (LAW_SECTION_TBL and one XML member per section)",
+  "version": "code sections as currently in force per the Legislative Counsel's pubinfo archive (archive last modified Mon, 30 Nov 2026 05:26:04 GMT); each section ends with its history note",
+  "licence": "Official California Legislative Information published by the Legislative Counsel Bureau (pubinfo bulk download; the XML is marked 'Copyright © Legislative Counsel Bureau, State of California'). No separate reuse licence is stated. Enacted legislative text is not subject to copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).",
+  "id": "us-ca-ab489-text",
+  "regime": "us-ca",
+  "title": "California AB 489: Health advice from artificial intelligence, Bus. & Prof. Code 4999.8-4999.9, current text",
+  "retrieved": "2026-12-04T11:11:13+00:00",
+  "sha256": "6d11d6ededfc0a74cfa4bf621f96ed705ba5095fb82d87756c64603b992fc6f4",
+  "counts": {
+    "act": 1,
+    "chapter": 1,
+    "section": 2,
+    "paragraph": 9
+  }
+}

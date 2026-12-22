@@ -1,0 +1,278 @@
+# Triage of the Equality Act 2010 (revised text, legislation.gov.uk, publisher update 30 Oct 2026).
+# Format: laws/README.md. Commencement: s. 216 (most provisions by commencement orders, in force since
+# 1 Oct 2010 / 6 Apr 2011 for s. 149). The duties in Part 2 Ch. 2 bite through Parts 3-7 (services,
+# premises, work, education, associations); an AI system's outputs and decisions are the organisation's acts.
+# Extent: England, Wales and Scotland (s. 217); Northern Ireland has its own equality legislation.
+instrument: uk-equality-act-text
+rules:
+  root: {kind: reference}
+
+  # ---------------------------------------------------------------- Part 1 Socio-economic duty
+  s-1:
+    kind: obligation
+    applies_if: [public-sector]
+    decide: reviewer
+    controls: [GOV-04]
+    note: "Due regard to socio-economic inequalities in strategic decisions; commenced only for listed Scottish (2018) and Welsh (2021) authorities, not in England."
+  s-2: {kind: authorities}
+  s-3: {kind: enforcement}
+
+  # ---------------------------------------------------------------- Part 2 Key concepts
+  part-2.chap-1: {kind: definitions, note: "Protected characteristics; s. 6 + Sch. 1 define disability."}
+  part-2.chap-2: {kind: definitions}
+  s-13:
+    kind: prohibition
+    applies_if: [consumer-facing, employment, education, public-sector, credit, insurance, housing, consequential-decisions]
+    decide: reviewer
+    controls: [FAI-01, GOV-03]
+    provisions: [uk/equality]
+    note: "Direct discrimination: less favourable treatment because of a protected characteristic, incl. via proxies the model learns. Unlawful only in a field covered by Parts 3-7."
+  s-14: {kind: reference, note: "Combined (dual) discrimination: never brought into force; confirm before relying on it."}
+  s-15:
+    kind: prohibition
+    applies_if: [consumer-facing, employment, education, public-sector, credit, insurance, housing, consequential-decisions]
+    decide: reviewer
+    controls: [FAI-01]
+    note: "Unfavourable treatment because of something arising from disability (e.g. scoring gaps, speech patterns) unless proportionate; knowledge defence in subs. (2)."
+  s-16: {kind: prohibition, applies_if: [employment], decide: reviewer, controls: [FAI-01], note: "Absence from work for gender reassignment; relevant to attendance-scoring tools."}
+  s-17: {kind: prohibition, applies_if: [consumer-facing, education, public-sector], decide: reviewer, controls: [FAI-01]}
+  s-18: {kind: prohibition, applies_if: [employment], decide: reviewer, controls: [FAI-01], note: "Pregnancy/maternity in work cases, incl. absence-based scoring."}
+  s-19:
+    kind: prohibition
+    applies_if: [consumer-facing, employment, education, public-sector, credit, insurance, housing, consequential-decisions]
+    decide: reviewer
+    controls: [FAI-01, DAT-04, MON-01]
+    provisions: [uk/equality]
+    note: "Indirect discrimination: a model or rule applied to all that puts a protected group at a particular disadvantage, unless a proportionate means of a legitimate aim."
+  s-19a: {kind: prohibition, applies_if: [consumer-facing, employment, education, public-sector, credit, insurance, housing, consequential-decisions], decide: reviewer, controls: [FAI-01], note: "Same-disadvantage claimants who do not share the characteristic (inserted 2024)."}
+  s-20:
+    kind: obligation
+    applies_if: [consumer-facing, employment, education, public-sector]
+    decide: reviewer
+    controls: [FAI-01, ADM-01, HOV-01]
+    provisions: [uk/equality]
+    note: "Reasonable adjustments, incl. auxiliary aids and accessible-format information (subs. 6); e.g. a non-AI or human alternative route. Content per Sch. 2/8/13/15."
+  s-21: {kind: obligation, applies_if: [consumer-facing, employment, education, public-sector], decide: reviewer, controls: [FAI-01, ADM-01], note: "Failure to make a reasonable adjustment is discrimination."}
+  s-22: {kind: authorities}
+  s-26:
+    kind: prohibition
+    applies_if: [consumer-facing, employment, education, public-sector]
+    decide: reviewer
+    controls: [SAF-01, FAI-01]
+    note: "Harassment: unwanted conduct related to a protected characteristic; covers offensive or sexualised outputs a chatbot gives users or staff."
+  s-27: {kind: prohibition, applies_if: [consumer-facing, employment, education, public-sector], decide: reviewer, controls: [FAI-01], note: "Victimisation for doing a protected act (e.g. flagging/de-prioritising users who complained of discrimination)."}
+
+  # ---------------------------------------------------------------- Part 3 Services and public functions
+  s-28: {kind: scope}
+  s-29:
+    kind: obligation
+    applies_if: [consumer-facing, public-sector, credit, insurance, financial-services, online-platform]
+    decide: reviewer
+    controls: [FAI-01, SAF-01, ADM-01]
+    provisions: [uk/equality]
+    note: "Service-providers and public functions must not discriminate, harass or victimise in access, terms or termination; reasonable-adjustment duty (subs. 7). Age not protected for under-18s (s. 28)."
+  s-30: {kind: scope}
+  s-31: {kind: definitions, note: "Exceptions in Sch. 3 (incl. insurance/financial services Part 5)."}
+
+  # ---------------------------------------------------------------- Part 4 Premises
+  s-32: {kind: scope}
+  s-33: {kind: obligation, applies_if: [housing], decide: reviewer, controls: [FAI-01], note: "Disposal/letting of premises, e.g. AI tenant screening."}
+  s-34: {kind: obligation, applies_if: [housing], decide: reviewer, controls: [FAI-01]}
+  s-35: {kind: obligation, applies_if: [housing], decide: reviewer, controls: [FAI-01]}
+  s-36: {kind: obligation, applies_if: [housing], decide: reviewer}
+  s-37: {kind: authorities}
+  s-38: {kind: definitions}
+
+  # ---------------------------------------------------------------- Part 5 Work
+  part-5.chap-1: {kind: obligation, applies_if: [employment, recruitment], decide: reviewer, controls: [FAI-01, FAI-02]}
+  s-39:
+    kind: obligation
+    applies_if: [employment, recruitment]
+    decide: reviewer
+    controls: [FAI-01, FAI-02, ADM-01, HOV-01]
+    provisions: [uk/equality]
+    note: "Employers must not discriminate/victimise in recruitment arrangements (AI screening, ranking, video interviews), terms, promotion, dismissal; reasonable adjustments."
+  s-40: {kind: obligation, applies_if: [employment, recruitment], decide: reviewer, controls: [SAF-01, FAI-01], note: "Harassment of employees/applicants."}
+  s-40a: {kind: obligation, applies_if: [employment], decide: reviewer, controls: [SAF-01], note: "All reasonable steps to prevent sexual harassment of employees (in force 26 Oct 2024)."}
+  s-40b: {kind: authorities}
+  s-41: {kind: obligation, applies_if: [employment], decide: reviewer, controls: [FAI-01], note: "Principals of contract workers, incl. agency workers managed by AI tools."}
+  s-42: {kind: scope}
+  s-43: {kind: definitions}
+  s-44: {kind: obligation, applies_if: [employment], decide: reviewer, controls: [FAI-01], note: "Only for partnerships."}
+  s-45: {kind: obligation, applies_if: [employment], decide: reviewer, controls: [FAI-01], note: "Only for LLPs."}
+  s-46: {kind: definitions}
+  s-47: {kind: obligation, applies_if: [employment, legal-advice], decide: reviewer, note: "Only barristers and clerks."}
+  s-48: {kind: obligation, applies_if: [employment, legal-advice], decide: reviewer, note: "Only advocates (Scotland)."}
+  s-52: {kind: definitions}
+  s-53: {kind: obligation, applies_if: [employment, education], decide: reviewer, controls: [FAI-01], note: "Qualifications bodies conferring work qualifications (e.g. AI-marked assessments)."}
+  s-54: {kind: definitions}
+  s-55: {kind: obligation, applies_if: [employment, recruitment], decide: reviewer, controls: [FAI-01], note: "Employment service-providers, incl. job boards and AI recruitment/matching services."}
+  s-56: {kind: definitions}
+  s-58: {kind: authorities, note: "Local authorities vis-a-vis their members."}
+  s-59: {kind: definitions}
+  s-60:
+    kind: obligation
+    applies_if: [employment, recruitment]
+    decide: reviewer
+    controls: [FAI-02, DAT-05]
+    note: "No pre-offer questions about health/disability, incl. by AI recruiting chatbots or forms, save subs. (6) exceptions; enforceable by EHRC."
+  s-60a: {kind: prohibition, applies_if: [employment, recruitment], decide: reviewer, controls: [FAI-02, SAF-02], note: "Public discriminatory statements about recruitment decisions (e.g. generated job ads). Enforceable by EHRC."}
+  part-5.chap-2: {kind: obligation, applies_if: [employment], decide: reviewer, controls: [FAI-01], note: "Only trustees/managers of occupational pension schemes."}
+  part-5.chap-3: {kind: obligation, applies_if: [employment], decide: reviewer, controls: [FAI-01], note: "Equality of terms (equal pay); relevant where AI sets or recommends pay."}
+  s-64: {kind: scope}
+  s-65: {kind: definitions}
+  s-69: {kind: scope, note: "Material-factor defence."}
+  s-70: {kind: scope}
+  s-77: {kind: right, applies_if: [employment], decide: reviewer, note: "Pay-secrecy terms unenforceable; pay disclosures are protected acts."}
+  s-78: {kind: obligation, applies_if: [employment], decide: reviewer, note: "Gender pay gap reporting under regulations, employers with 250+ employees."}
+  s-78a: {kind: obligation, applies_if: [employment], decide: reviewer, note: "Equality action plans for 250+ employers: inserted by the Employment Rights Act 2025; applies only once regulations are made, commencement unclear."}
+  s-79: {kind: definitions}
+  s-80: {kind: definitions}
+  part-5.chap-4: {kind: scope}
+
+  # ---------------------------------------------------------------- Part 6 Education
+  part-6: {kind: obligation, applies_if: [education], decide: reviewer, controls: [FAI-01, ADM-01]}
+  s-84: {kind: scope}
+  s-85:
+    kind: obligation
+    applies_if: [education]
+    decide: reviewer
+    controls: [FAI-01, ADM-01, HOV-01]
+    provisions: [uk/equality]
+    note: "School responsible bodies: admissions, treatment, exclusion of pupils (e.g. AI proctoring, grading, behaviour analytics)."
+  s-87: {kind: enforcement}
+  s-88: {kind: obligation, applies_if: [education], decide: reviewer, note: "Accessibility plans (Sch. 10)."}
+  s-89: {kind: definitions}
+  s-90: {kind: scope}
+  s-91:
+    kind: obligation
+    applies_if: [education]
+    decide: reviewer
+    controls: [FAI-01, ADM-01, HOV-01]
+    provisions: [uk/equality]
+    note: "FE/HE institutions: admissions, treatment and exclusion of students."
+  s-94: {kind: definitions}
+  s-95: {kind: scope}
+  s-96: {kind: obligation, applies_if: [education], decide: reviewer, controls: [FAI-01], note: "General qualifications bodies (exam boards), incl. AI-assisted marking."}
+  s-97: {kind: definitions}
+  s-99: {kind: reference, note: "Educational charities and endowments (Sch. 14)."}
+
+  # ---------------------------------------------------------------- Part 7 Associations
+  part-7: {kind: obligation, applies_if: [consumer-facing], decide: reviewer, controls: [FAI-01], note: "Only associations of 25+ members with membership selection (s. 107); not ordinary services."}
+  s-100: {kind: scope}
+  s-104: {kind: obligation, applies_if: [elections], decide: reviewer, note: "Registered political parties' candidate selection."}
+  s-105: {kind: final, note: "s. 104(7) (all-women shortlists) expires at the end of 2030 unless extended."}
+  s-106: {kind: reference, note: "Diversity reporting by political parties; not brought into force."}
+  s-107: {kind: definitions}
+
+  # ---------------------------------------------------------------- Part 8 Ancillary
+  s-108: {kind: prohibition, applies_if: [consumer-facing, employment, education, public-sector], decide: reviewer, controls: [FAI-01], note: "Discrimination/harassment after the relationship has ended."}
+  s-109: {kind: reference, note: "Employer/principal liability for staff and agents; 'all reasonable steps' defence (subs. 4) is where governance controls matter."}
+  s-110: {kind: reference, note: "Personal liability of employees and agents."}
+  s-111:
+    kind: prohibition
+    decide: reviewer
+    applies_if: [consumer-facing, employment, education, public-sector, credit, insurance, housing]
+    controls: [FAI-01, GOV-05]
+    note: "Instructing, causing or inducing a basic contravention, e.g. configuring a vendor or agent to filter out a protected group."
+  s-112:
+    kind: prohibition
+    decide: reviewer
+    roles: [provider, developer]
+    controls: [FAI-01, TRN-04]
+    note: "Knowingly helping another's contravention, e.g. an AI vendor supplying a tool knowing it will be used to discriminate."
+
+  # ---------------------------------------------------------------- Part 9 Enforcement
+  part-9: {kind: enforcement, note: "Courts/tribunals, burden of proof (s. 136), time limits, remedies."}
+
+  # ---------------------------------------------------------------- Part 10 Contracts
+  part-10: {kind: reference, note: "Discriminatory contract terms unenforceable; contracting-out void. Check AI service T&Cs do not rely on such terms."}
+  s-148: {kind: definitions}
+
+  # ---------------------------------------------------------------- Part 11 Advancement of equality
+  s-149:
+    kind: obligation
+    applies_if: [public-sector]
+    decide: reviewer
+    controls: [GOV-04, FAI-01, MON-01]
+    provisions: [uk/equality]
+    note: "PSED: public authorities, and others when exercising public functions (subs. 2), must have due regard (assess equality impact) before and while using AI."
+  s-150: {kind: definitions, note: "Public authorities are those in Sch. 19."}
+  s-151: {kind: authorities}
+  s-152: {kind: authorities}
+  s-153: {kind: authorities, note: "Specific duties regulations (e.g. publish equality information/objectives) bind listed authorities."}
+  s-154: {kind: authorities}
+  s-155: {kind: authorities}
+  s-156: {kind: enforcement}
+  s-157: {kind: definitions}
+  part-11.chap-2: {kind: scope, note: "Positive action is permitted, not required."}
+
+  # ---------------------------------------------------------------- Part 12 Transport
+  part-12: {kind: reference, note: "Accessibility regime for taxis, PSVs and rail vehicles; binds drivers, operators and vehicle owners, not AI systems as such."}
+
+  # ---------------------------------------------------------------- Part 13 Disability: misc.
+  s-189: {kind: reference, note: "Points to Sch. 21."}
+  s-190: {kind: obligation, applies_if: [housing], decide: reviewer, note: "Landlords must not unreasonably withhold consent to disability improvements."}
+
+  # ---------------------------------------------------------------- Parts 14-16
+  part-14: {kind: scope, note: "General exceptions: statutory authority, national security, charities, sport, age."}
+  part-15: {kind: reference, note: "Family property law reforms."}
+  s-200: {kind: amending}
+  s-202: {kind: amending}
+  s-203: {kind: authorities}
+  s-204: {kind: authorities}
+  s-205: {kind: scope}
+  s-206: {kind: scope, note: "Information society services: Sch. 25."}
+  s-207: {kind: authorities}
+  s-208: {kind: authorities}
+  s-209: {kind: authorities}
+  s-210: {kind: authorities}
+  s-211: {kind: amending}
+  s-212: {kind: definitions}
+  s-213: {kind: definitions}
+  s-214: {kind: definitions}
+  s-215: {kind: final}
+  s-216: {kind: final}
+  s-217: {kind: final}
+  s-218: {kind: final}
+
+  # ---------------------------------------------------------------- Schedules
+  sch-1: {kind: definitions}
+  sch-2:
+    kind: obligation
+    applies_if: [consumer-facing, public-sector]
+    decide: reviewer
+    controls: [FAI-01, ADM-01, HOV-01]
+    note: "Anticipatory duty to disabled people generally; para. 2(3) allows a reasonable alternative method of providing the service (e.g. human channel)."
+  sch-2.para-1: {kind: scope}
+  sch-3: {kind: scope, note: "Exceptions to s. 29, incl. Part 5: age-based financial-services risk assessment and disability in insurance only on relevant, reliable information."}
+  sch-4: {kind: obligation, applies_if: [housing], decide: reviewer}
+  sch-5: {kind: scope}
+  sch-6: {kind: scope}
+  sch-7: {kind: scope}
+  sch-8: {kind: obligation, applies_if: [employment, recruitment], decide: reviewer, controls: [FAI-01, FAI-02, ADM-01], note: "Work reasonable adjustments, incl. for AI-led recruitment steps; knowledge limitation in Part 3."}
+  sch-9: {kind: scope}
+  sch-10: {kind: obligation, applies_if: [education], decide: reviewer, note: "Schools' accessibility plans."}
+  sch-10.para-1: {kind: authorities, note: "Local authority accessibility strategies."}
+  sch-10.para-2: {kind: authorities}
+  sch-10.para-4: {kind: authorities}
+  sch-10.para-5: {kind: authorities}
+  sch-10.para-6: {kind: definitions}
+  sch-11: {kind: scope}
+  sch-12: {kind: scope}
+  sch-13: {kind: obligation, applies_if: [education], decide: reviewer, controls: [FAI-01, ADM-01], note: "Education reasonable adjustments (schools, FE/HE, qualifications bodies)."}
+  sch-14: {kind: reference}
+  sch-15: {kind: obligation, applies_if: [consumer-facing], decide: reviewer, note: "Associations only (see Part 7)."}
+  sch-16: {kind: scope}
+  sch-17: {kind: enforcement}
+  sch-18: {kind: scope}
+  sch-19: {kind: definitions, note: "List of public authorities bound by s. 149."}
+  sch-20: {kind: reference, note: "Repealed (rail vehicle accessibility)."}
+  sch-21: {kind: reference, note: "Landlord consent to adjustments; supplementary."}
+  sch-22: {kind: scope}
+  sch-23: {kind: scope}
+  sch-24: {kind: scope}
+  sch-25: {kind: scope, note: "ISS country-of-origin and mere conduit/caching/hosting exceptions; EEA references may be outdated post-Brexit (unapplied effects)."}
+  sch-26: {kind: amending}
+  sch-27: {kind: final}
+  sch-28: {kind: definitions}

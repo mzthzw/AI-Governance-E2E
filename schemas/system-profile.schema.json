@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mzthzw/AI-Governance-E2E/schemas/system-profile.schema.json",
+  "title": "AI System Profile",
+  "description": "Structured description of the system under review. Produced in Phase 1 (profiling) and used to select applicable jurisdictions and controls.",
+  "type": "object",
+  "required": ["name", "review_target_type", "intended_purpose", "roles", "tags", "jurisdictions_in_scope"],
+  "properties": {
+    "name": {"type": "string"},
+    "review_target_type": {"enum": ["idea", "design-doc", "codebase", "deployed-system", "vendor-product"]},
+    "intended_purpose": {"type": "string", "description": "What the system is for, in one or two sentences, including who uses it and who is affected."},
+    "foreseeable_misuse": {"type": "array", "items": {"type": "string"}},
+    "roles": {
+      "type": "array",
+      "description": "The organisation's role(s) under the law, e.g. EU AI Act provider/deployer.",
+      "items": {"enum": ["provider", "deployer", "gpai-provider", "importer", "distributor", "controller", "processor", "developer", "operator"]}
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "vendor": {"type": "string"},
+          "hosting": {"enum": ["vendor-api", "self-hosted", "cloud-managed", "on-device", "unknown"]},
+          "fine_tuned": {"type": "boolean"}
+        }
+      }
+    },
+    "users": {"type": "array", "items": {"type": "string"}, "description": "Who interacts with it (employees, consumers, children, professionals...)."},
+    "affected_persons": {"type": "array", "items": {"type": "string"}, "description": "Who is affected by outputs, including non-users (candidates, borrowers, message recipients)."},
+    "deployment_locations": {"type": "array", "items": {"type": "string"}, "description": "Countries/states where it is offered or where outputs are used."},
+    "data_categories": {"type": "array", "items": {"type": "string"}},
+    "tags": {
+      "type": "array",
+      "description": "Capability and context tags. Controls in controls/control-catalog.yaml use these in applies_if.",
+      "items": {
+        "enum": [
+          "uses-llm", "agentic", "tools", "code-execution", "memory", "rag", "multi-agent", "outbound-communications",
+          "chatbot", "voice", "companion", "mental-health", "consumer-facing", "children",
+          "personal-data", "special-category-data", "biometrics",
+          "generates-media", "generates-text-public",
+          "consequential-decisions", "employment", "credit", "insurance", "education", "healthcare", "housing",
+          "legal-advice", "public-sector", "critical-infrastructure", "law-enforcement", "migration", "elections",
+          "personalisation", "pricing",
+          "trains-models", "gpai-provider", "frontier", "high-risk",
+          "online-platform", "intermediary-service", "user-to-user-service", "search-service", "connected-product", "digital-product",
+          "medical-device", "device-access", "direct-marketing", "platform-work", "essential-entity", "eaa-service", "financial-services",
+          "consumer-reporting-agency", "uses-consumer-reports", "furnishes-credit-data", "telephone-outreach",
+          "recruitment", "employee-monitoring", "hipaa-covered", "federal-financial-assistance", "federal-institution",
+          "age-restricted-social-media"
+        ]
+      }
+    },
+    "autonomy_level": {"enum": ["none", "suggest-only", "human-approves-each-action", "human-on-the-loop", "fully-autonomous"]},
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "capability": {"type": "string"},
+          "side_effects": {"enum": ["read-only", "reversible-write", "irreversible", "external-communication", "financial", "code-execution"]},
+          "approval_required": {"type": "boolean"},
+          "evidence": {"type": "string", "description": "file:line"}
+        }
+      }
+    },
+    "jurisdictions_in_scope": {"type": "array", "items": {"type": "string"}, "description": "Registry ids (jurisdictions/registry.yaml)."},
+    "jurisdiction_rationale": {"type": "object", "additionalProperties": {"type": "string"}},
+    "unknowns": {"type": "array", "items": {"type": "string"}, "description": "Facts that could change the analysis and must be confirmed by the team."}
+  }
+}

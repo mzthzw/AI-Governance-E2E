@@ -1,0 +1,17 @@
+{
+  "url": "http://public.leginfo.state.ny.us/lawssrch.cgi?NVLWO:",
+  "fetched_from": "http://public.leginfo.state.ny.us/lawssrch.cgi?NVLWO: (form POST per section; article 47, article 48, GBS)",
+  "version": "Consolidated Laws of New York, GBS, current text as published by the NY Legislative Retrieval System (database current through 2026 chapters 1-416)",
+  "licence": "New York State Legislature, Legislative Bill Drafting Commission (LRS); no reuse licence is stated. Enacted legislative text is not subject to copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).",
+  "id": "us-ny-companions-text",
+  "regime": "us-ny",
+  "title": "New York AI companion models (General Business Law Article 47, §§ 1700-1704) and unsafe AI companion features for minors (Article 48, §§ 1800-1805), current text",
+  "retrieved": "2026-12-04T11:11:33+00:00",
+  "sha256": "d3d8b987beb61b56a87880d712246c45716f8b163899c9a7dd0bc910c5847ac3",
+  "counts": {
+    "act": 1,
+    "division": 2,
+    "section": 11,
+    "paragraph": 40
+  }
+}

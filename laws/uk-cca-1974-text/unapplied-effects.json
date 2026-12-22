@@ -1,0 +1,50 @@
+[
+ {
+  "Type": "words substituted",
+  "AffectedProvisions": "s. 25(1C)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2013/3115",
+  "AffectingProvisions": "Sch. 2 para. 32"
+ },
+ {
+  "Type": "inserted",
+  "AffectedProvisions": "s. 25(2A)(b) (ia)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2010/28",
+  "AffectingProvisions": "Sch. 2 para. 36"
+ },
+ {
+  "Type": "inserted",
+  "AffectedProvisions": "s. 51A 51B",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2010/28",
+  "AffectingProvisions": "s. 15(2)"
+ },
+ {
+  "Type": "modified",
+  "AffectedProvisions": "s. 51A",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2010/28",
+  "AffectingProvisions": "s. 15(4)"
+ },
+ {
+  "Type": "words inserted",
+  "AffectedProvisions": "Sch. 1",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2010/28",
+  "AffectingProvisions": "s. 15(3)"
+ },
+ {
+  "Type": "restricted",
+  "AffectedProvisions": "s. 174",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2003/20",
+  "AffectingProvisions": "s. 115"
+ },
+ {
+  "Type": "words substituted",
+  "AffectedProvisions": "s. 174",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/2003/20",
+  "AffectingProvisions": "Sch. 2 para. 19(d)"
+ },
+ {
+  "Type": "words repealed",
+  "AffectedProvisions": "s. 16(1)(ff)",
+  "AffectingURI": "http://www.legislation.gov.uk/id/ukpga/1996/52",
+  "AffectingProvisions": "Sch. 19 Pt. 14"
+ }
+]

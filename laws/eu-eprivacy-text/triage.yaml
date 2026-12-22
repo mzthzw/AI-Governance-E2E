@@ -1,0 +1,65 @@
+# Triage of Directive 2002/58/EC (ePrivacy Directive), consolidated text of 19 December 2009.
+# Format: laws/README.md. A directive: obligations bind organisations through national
+# transposing law (deadlines 31 Oct 2003 and 25 May 2011 for the 2009 amendments, both past).
+# Most articles bind providers of publicly available electronic communications services or
+# networks (telecoms) only; they are kept as reference with a note. Art. 5(3) (device access)
+# and Art. 13 (unsolicited communications) bind any organisation, incl. AI app operators.
+instrument: eu-eprivacy-text
+rules:
+  root: {kind: reference}
+
+  art-1: {kind: scope}
+  art-2: {kind: definitions, note: "'Electronic mail' (2(h)) includes SMS, voice and image messages stored in the network or terminal."}
+  art-3: {kind: scope, note: "Public electronic communications services and networks; Arts. 5(3) and 13 reach beyond telecoms providers."}
+  art-4: {kind: reference, note: "Security and breach notification duties of public electronic communications service providers only. Assess only if the operator is such a provider."}
+
+  art-5:
+    kind: prohibition
+    applies_if: [voice, outbound-communications]
+    controls: [DAT-01]
+    decide: reviewer
+    note: "Via national law. Interception, recording or surveillance of communications over public networks without users' consent (e.g. AI call recording/transcription of third parties)."
+  art-5.2: {kind: scope, note: "Lawful business-practice recording of commercial communications."}
+  art-5.3:
+    kind: obligation
+    applies_if: [device-access]
+    controls: [DAT-01, TRN-05]
+    note: "Via national law. Prior informed consent to store or read information on a user's device (cookies, local storage, SDKs, fingerprinting) unless strictly necessary for the requested service."
+
+  art-6: {kind: reference, note: "Traffic data: binds public network and electronic communications service providers only."}
+  art-7: {kind: reference, note: "Itemised billing: telecoms providers only."}
+  art-8: {kind: reference, note: "Calling/connected line identification: telecoms providers only."}
+  art-9: {kind: reference, note: "Network location data: providers and third-party value-added services using it. Assess only if the system obtains location data from a network operator."}
+  art-10: {kind: reference, note: "Override procedures for providers and emergency services."}
+  art-11: {kind: reference, note: "Automatic call forwarding: Member States and telecoms providers."}
+  art-12: {kind: reference, note: "Public subscriber directories: Member States and directory providers."}
+
+  art-13:
+    kind: obligation
+    applies_if: [outbound-communications, telephone-outreach]
+    requires: [direct-marketing]
+    controls: [DAT-01, ADM-03]
+    decide: reviewer
+    note: "Via national law. Automated calls, fax and email/SMS direct marketing to natural persons need prior consent; soft opt-in for own similar products (13(2)); opt-out on every message. Decide whether recipients are natural persons (13(5)) and which national rules apply."
+  art-13.4:
+    kind: prohibition
+    applies_if: [outbound-communications, telephone-outreach]
+    requires: [direct-marketing]
+    controls: [SAF-02, ADM-03]
+    note: "No marketing email disguising or concealing the sender, or without a valid opt-out address."
+  art-13.5: {kind: scope, note: "13(1) and (3) protect natural-person subscribers; national law protects legal persons."}
+  art-13.6: {kind: enforcement}
+
+  art-14: {kind: authorities}
+  art-14a: {kind: authorities}
+  art-15: {kind: scope, note: "Member State restrictions for security and crime (data retention)."}
+  art-15.1b: {kind: reference, note: "Telecoms providers' procedures for authority access requests."}
+  art-15.2: {kind: enforcement}
+  art-15.3: {kind: authorities}
+  art-15a: {kind: enforcement}
+  art-16: {kind: final}
+  art-17: {kind: final}
+  art-18: {kind: authorities}
+  art-19: {kind: final}
+  art-20: {kind: final}
+  art-21: {kind: final}
